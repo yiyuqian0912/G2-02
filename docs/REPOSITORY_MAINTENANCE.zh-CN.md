@@ -2,7 +2,7 @@
 
 更新：2026-11-04。
 
-GitHub保存正式源码、配置、测试、团队文献、原proposal、方法与紧凑结果证据。根README提供当前推荐入口；完整研究演进集中在 [研究链路报告](RIND_RESEARCH_CHAIN.zh-CN.md)，实验状态由 [PROJECT_STATUS](PROJECT_STATUS.zh-CN.md)维护，Phase2的历史流程由 [文档索引](../Phase2_Multi_Source/docs/README.zh-CN.md)导航。
+GitHub保存正式源码、配置、测试、方法与紧凑结果证据。根README提供当前推荐入口；完整研究演进集中在 [研究链路报告](RIND_RESEARCH_CHAIN.zh-CN.md)，实验状态由 [PROJECT_STATUS](PROJECT_STATUS.zh-CN.md)维护，Phase2的历史流程由 [文档索引](../Phase2_Multi_Source/docs/README.zh-CN.md)导航。
 
 ## 保留什么
 
@@ -17,7 +17,9 @@ GitHub保存正式源码、配置、测试、团队文献、原proposal、方法
 - README中相互冲突、过期的“当前下一步”与重复实验描述；历史结论在对应文档/报告保留。
 - 重复导出源码树、临时服务器副本、重复传输包不作为正式源码提交。
 
-本次不通过 `git clean -fdx` 清理项目，也不把数据、权重或研究结果当垃圾删除。已有 `.local/cleanup_20261028/` 是历史保留区，不进入源码包。
+本次不通过 `git clean -fdx` 清理项目，也不把数据、权重或研究结果当垃圾删除。
+
+2026-12-03：团队文献综述 `Literature_Review/`、课程原proposal `G2_02_Initial_Proposal.pdf`，以及中转压缩包、服务器存储报告、`tmp/`、`output/`、重复导出和原 `.local/cleanup_20261028/` 已移出仓库，在本地单独存放；前两项仍可从Git历史恢复。服务器地址只通过 `RIND_SSH_HOST`、`RIND_SSH_PORT` 环境变量提供，不写入仓库。
 
 ## 后续规则
 

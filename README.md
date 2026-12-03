@@ -60,7 +60,6 @@ See the [v6 guide](Phase2_Multi_Source/docs/SEQUENTIAL_COUNT_SHAPE.zh-CN.md), [P
 | `Phase4_Multi_Source_3D/` | RIND3D-100K: generator, certified posterior labels (tau-pencil, FastLabel), 100K dataset pipeline, Student research |
 | `docs/` | Research chain, status and compact numerical evidence |
 | `tools/` | Repository checks and reproducible server packages |
-| `Literature_Review/` | Team literature reviews |
 
 Phase1's `part_e/` and legacy student adapter remain runtime dependencies. Raw datasets, environments, caches, model weights and detailed outputs remain local and are excluded from Git.
 
