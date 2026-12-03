@@ -1,0 +1,59 @@
+% Sec. 3.1 -- problem statement, notation unified with Figs. 1-4 (caption_snippet.tex).
+%
+% Notation used across the paper and figures
+%   Omega=[0,D]^3, G          scene domain, obstacle region (incl. surfaces)
+%   K, k, s_k, a_k             number of sources, source index, position, strength
+%   p, y(p), V_G(p,s)          receiver, response, binary visibility
+%   B, p_0                     observation budget (voxels), start point      -- the only inputs
+%   t, W_t, y_{W_t}, U_t       observation step, window, local response, measured voxels
+%   \mathcal A, s              candidate grid, candidate position
+%   \widehat P_t, \widehat P_B hypothesis map at step t, output map at the stop
+%   j, \hat R, M_j, P_j        layer index, layer count, unit mask, location field   (Figs. 1-3)
+%   M^\star_j, P^\star         teacher targets (Teacher I, Teacher II)
+%   i, P_i                     measured tile, its location field                     (Fig. 4)
+%   f_\theta, \pi_\phi, v_\phi locator, policy, critic; u_t action, x_t state
+
+\subsection{Problem statement}\label{problem-statement}
+
+We study how local response observations can be used to locate driving sources in a
+three-dimensional scene. The scene occupies a cubic domain $\Omega=[0,D]^3$, where $D>0$ is
+its side length, and contains opaque obstacles that block propagation from sources to
+receivers. We denote the region occupied by these obstacles, including their surfaces, by
+$G\subseteq\Omega$.
+
+Within the remaining space, the scene contains an unknown number $K$ of driving sources.
+Source $k\in\{1,\ldots,K\}$ has position $s_k\in\Omega\setminus G$ and normalized strength
+$a_k\in(0,1]$. At a receiver voxel center $p\in\Omega\setminus G$, the measured response
+$y(p)$ is the sum of contributions from the sources whose paths to $p$ are clear of the
+obstacles:
+\[
+y(p)=\sum_{k=1}^{K}a_k\,V_G(p,s_k).
+\]
+This dependence on the obstacles is expressed by the binary visibility function
+\[
+V_G(p,s)=
+\begin{cases}
+1, & [s,p]\cap G=\varnothing,\\
+0, & [s,p]\cap G\neq\varnothing,
+\end{cases}
+\]
+where $[s,p]$ is the closed line segment connecting a point $s\in\Omega\setminus G$ and the
+receiver $p$. We assume no distance attenuation, reflection, clipping, or measurement noise.
+
+The model receives only an observation budget $B$, defined as the maximum number of distinct
+voxels it may measure, and a starting location $p_0\in\Omega\setminus G$. It observes the
+scene sequentially. At step $t$ it holds an observation window $W_t\subseteq\Omega\setminus G$,
+a connected set of voxels, together with the local response $y_{W_t}=(y(p))_{p\in W_t}$. The
+initial window $W_0$ is the fixed-size block of voxels containing $p_0$; at each subsequent
+step the model selects which neighbouring voxels to add to, or remove from, its window. Let
+$U_t\supseteq W_t$ denote all voxels measured up to step $t$; the budget requires
+$|U_t|\le B$ throughout. From the collected observations, the model infers a global
+three-dimensional probability map of the source locations,
+\[
+\widehat P_B:\mathcal A\to[0,1],
+\qquad
+\sum_{s\in\mathcal A}\widehat P_B(s)=1.
+\]
+Here, $\mathcal A\subseteq\Omega\setminus G$ is the finite grid of candidate source
+locations, and $\widehat P_B(s)$ is the predicted probability mass assigned to candidate
+position $s$ using the observations acquired within budget $B$.

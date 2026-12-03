@@ -30,6 +30,7 @@ class TileProposals:
 
 class FrontierEnv:
     mode = 'frontier'
+    state_uncertainty = False
 
     def __init__(self, world, tile, initial, budget, max_steps=256):
         if (tile < 1 or world % tile or initial.size != tile or
@@ -123,16 +124,16 @@ class FrontierEnv:
 
 class SpatialActorCritic(nn.Module):
     """One action logit per tile, retaining spatial content at tile resolution."""
-    def __init__(self, hidden=128):
+    def __init__(self, hidden=128, channels=6, scalars=6, action_types=1):
         super().__init__()
         width = max(32, hidden // 2)
         groups = math.gcd(8, width)
         self.encoder = nn.Sequential(
-            nn.Conv2d(6, width, 3, padding=1), nn.GroupNorm(groups, width), nn.GELU(),
+            nn.Conv2d(channels, width, 3, padding=1), nn.GroupNorm(groups, width), nn.GELU(),
             nn.Conv2d(width, width, 3, padding=2, dilation=2), nn.GroupNorm(groups, width), nn.GELU(),
             nn.Conv2d(width, width, 3, padding=4, dilation=4), nn.GroupNorm(groups, width), nn.GELU())
-        self.state = nn.Sequential(nn.Linear(width + 6, hidden), nn.GELU(), nn.Linear(hidden, width))
-        self.tile_score = nn.Sequential(nn.Conv2d(2 * width, width, 1), nn.GELU(), nn.Conv2d(width, 1, 1))
+        self.state = nn.Sequential(nn.Linear(width + scalars, hidden), nn.GELU(), nn.Linear(hidden, width))
+        self.tile_score = nn.Sequential(nn.Conv2d(2 * width, width, 1), nn.GELU(), nn.Conv2d(width, action_types, 1))
         self.stop_score = nn.Linear(width, 1)
         nn.init.constant_(self.stop_score.bias, -2.)
         self.critic = nn.Linear(width, 1)
@@ -149,16 +150,30 @@ class SpatialActorCritic(nn.Module):
 
 
 def make_env(config, world, window, budget):
+    if config.get('environment')=='connected_view':
+        from .connected_view import ConnectedViewEnv
+        steps=min(config['max_steps'],config.get('edit_step_multiplier',2)*(budget//config['tile_size']**2))
+        return ConnectedViewEnv(world,config['tile_size'],window,budget,steps)
     cls = FrontierEnv if config.get('environment') == 'frontier' else TileEnv
-    return cls(world, config['tile_size'], window, budget, config['max_steps'])
+    env = cls(world, config['tile_size'], window, budget, config['max_steps'])
+    if config.get('state_uncertainty'):
+        env.state_uncertainty = True
+    return env
 
 
 def make_policy(config):
+    if config.get('environment')=='connected_view':
+        from .connected_view import connected_policy
+        return connected_policy(config['hidden'])
     cls = SpatialActorCritic if config.get('environment') == 'frontier' else ActorCritic
+    if config.get('environment') == 'frontier':
+        return cls(config['hidden'], channels=6 + bool(config.get('state_uncertainty')))
     return cls(config['hidden'])
 
 
 def policy_names(config):
+    if config.get('environment')=='connected_view':
+        return ('ppo','random','compact','boundary','random_edit','initial_policy')
     if config.get('environment') == 'frontier':
         return ('ppo', 'random', 'compact', 'boundary', 'initial_policy')
     return ('ppo', 'random', 'grow', 'initial_policy')
@@ -182,7 +197,10 @@ def frontier_inputs(contexts, locator):
     current_xy = torch.tensor([[c.env.window.y // locator.tile, c.env.window.x // locator.tile]
                                for c in contexts], device=device)
     current[torch.arange(len(contexts),device=device),current_xy[:,0],current_xy[:,1]] = 1
-    image = torch.stack((response, coverage, log_field, current, xx.expand_as(current), yy.expand_as(current)), 1)
+    maps = [response, coverage, log_field, current, xx.expand_as(current), yy.expand_as(current)]
+    if contexts[0].env.state_uncertainty:
+        maps.append(torch.stack([c.belief.entropy for c in contexts]))
+    image = torch.stack(maps, 1)
     scalar = torch.tensor([[(c.env.budget - c.env.spent) / c.env.budget, c.env.spent / c.env.budget,
                             c.env.steps / c.env.max_steps, c.env.window.x / locator.world,
                             c.env.window.y / locator.world, c.env.window.size / locator.world]
@@ -195,6 +213,9 @@ def frontier_inputs(contexts, locator):
 @torch.no_grad()
 def boundary_actions(contexts, locator):
     """Heuristic using only acquired neighbouring tiles, never future pixels."""
+    if getattr(contexts[0].env,'mode',None)=='connected_view':
+        from .connected_view import boundary_actions as editable_boundary
+        return editable_boundary(contexts,locator)
     image, _, _, legal = frontier_inputs(contexts, locator)
     response, known = image[:, 0:1], image[:, 1:2]
     kernel = response.new_tensor([[0, 1, 0], [1, 0, 1], [0, 1, 0]])[None, None]

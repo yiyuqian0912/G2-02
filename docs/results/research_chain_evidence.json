@@ -1,6 +1,6 @@
 {
   "schema": "rind-research-chain-evidence-v1",
-  "as_of": "2026-11-04",
+  "as_of": "2026-11-12",
   "phase1": {
     "sources": [
       {
@@ -812,8 +812,79 @@
     }
   },
   "phase2_v6": {
-    "final_evaluation_available": false,
-    "note": "delivered implementation and partial training progress do not establish final validation/test performance"
+    "status": "formal_test_results_recovered",
+    "sources": [
+      {
+        "file": "results/best16/evaluation/seed_0/primary_metrics.json",
+        "sha256": "ed2a70bb3f4c9dfd55ae8f6e19418e8ebac3cd3c0a0dd101441eb10bbfb5d1c5"
+      },
+      {
+        "file": "results/best16/models/seed_0/training.json",
+        "sha256": "a7ef3f28a1d99811f830bbc3f734d6a5de26c308c72ba64cc1a11f9cfe641aa8"
+      }
+    ],
+    "checkpoint": {
+      "source_checkpoint_path": "/home/qq/yiyu/RIND_Phase2_Training_Minimal/Phase2_Multi_Source/outputs/masks_implicit_v6_best16/models/seed_0/best.pt",
+      "source_checkpoint_sha256": "0553bf936fb1b061781689822a2edd43f94e3c3227c6062746b6ccf9d9c4fd0d",
+      "snapshot_path": "/home/qq/yiyu/RIND_Phase2_Training_Minimal/Phase2_Multi_Source/outputs/masks_implicit_v6_best16/diagnostics/.checkpoint_snapshots/0553bf936fb1b061781689822a2edd43f94e3c3227c6062746b6ccf9d9c4fd0d/model.pt",
+      "snapshot_sha256": "ae65d458d707dda3dc58a92a190192f3918297c7a94230067a0fedebcbf0f7c3",
+      "epoch": 46,
+      "model_signature": "9523d1e5b87c2eef8be43bf4a50335f18c72d4f8f93ab6172769154c0130038d",
+      "optimizer_included": false,
+      "checkpoint_role": "current_best",
+      "architecture": "sequential_count_shape_v6",
+      "model_selection": {
+        "metric": "count_shape_equal",
+        "max_single_layer_drop": 0.005,
+        "max_overall_drop": 0.005,
+        "quality_max_drop": {
+          "layer_accuracy": 0.005
+        }
+      }
+    },
+    "test_windows": 12500,
+    "training_records": 345746,
+    "metrics": {
+      "count_accuracy": {
+        "numerator": 11829,
+        "denominator": 12500,
+        "window_weighted": 0.94632,
+        "scene_balanced": 0.9393349840820661,
+        "eligible_scenes": 8481,
+        "window_cluster_95ci": {
+          "lower": 0.9424771030256825,
+          "upper": 0.9504729314056719,
+          "repetitions": 1000,
+          "scene_clusters": 8481
+        },
+        "scene_cluster_95ci": {
+          "lower": 0.9345389694611484,
+          "upper": 0.9442105883740125,
+          "repetitions": 1000,
+          "scene_clusters": 8481
+        }
+      },
+      "layer_accuracy": {
+        "numerator": 18894,
+        "denominator": 21465,
+        "window_weighted": 0.8802236198462614,
+        "scene_balanced": 0.9447890546041858,
+        "eligible_scenes": 8481,
+        "window_cluster_95ci": {
+          "lower": 0.8707585066569953,
+          "upper": 0.8891827053010067,
+          "repetitions": 1000,
+          "scene_clusters": 8481
+        },
+        "scene_cluster_95ci": {
+          "lower": 0.9413187073433197,
+          "upper": 0.9483436085042249,
+          "repetitions": 1000,
+          "scene_clusters": 8481
+        }
+      }
+    },
+    "interpretation": "Counts and per-layer shape fidelity are distinct from conservation acceptance and end-to-end source localization."
   },
   "phase2_v5_final": {
     "as_of": "2026-11-04",
@@ -1185,5 +1256,211 @@
       "evaluation/initial_reference/decomposition_metrics_diagnostics/layers.csv.gz": "ca589ca8b7f28dfd6b0456a11053787cada98c8414228595324b4a5b753f5457",
       "evaluation/initial_reference/decomposition_metrics_diagnostics/windows.csv.gz": "a7670cbde60fabf5533cd3706ae8129ea0c588a313b3ee394842cbc91acfba23"
     }
+  },
+  "phase2_v6_initial_implementation": {
+    "final_evaluation_available": false,
+    "note": "delivered implementation and partial training progress do not establish final validation/test performance"
+  },
+  "single_source_rl_frontier16_full": {
+    "status": "formal_test_complete",
+    "sources": [
+      {
+        "file": "results/single_source_rl_frontier16_minimum_full/evaluation/metrics.json",
+        "sha256": "562709685d9d6cac2d29ae69be22dab7c1e0eb1eaed938d809a2a36dfc156de8"
+      },
+      {
+        "file": "results/single_source_rl_frontier16_minimum_full/training.json",
+        "sha256": "3eab99750b0f62634a10176127c1ea8f9dc0c14bc6a225b11ed0e56faea827ed"
+      }
+    ],
+    "test_scenes": 9872,
+    "test_geometry_groups": 9872,
+    "training_coverage": {
+      "training_scenes": 80000,
+      "started_unique_scenes": 80000,
+      "completed_unique_scenes": 80000,
+      "scenes_reaching_target": 80000,
+      "completed_episodes": 80046,
+      "required_visits": 1,
+      "minimum_completed_visits": 1,
+      "coverage_complete": true
+    },
+    "policy_checkpoint": {
+      "snapshot": "/home/qq/yiyu/RIND_Phase2_Training_Minimal/Phase1_Single_Source_Single_Intensity/outputs/active_rl/single_source_rl_frontier16_minimum_full/evaluation/policy_snapshots/1728c3cd8695e79d8062cb116737fc382ac2b52fe64231836a7ba22284dfbe13.pt",
+      "sha256": "1728c3cd8695e79d8062cb116737fc382ac2b52fe64231836a7ba22284dfbe13",
+      "update": 4320,
+      "training_scene_coverage": {
+        "training_scenes": 80000,
+        "started_unique_scenes": 80000,
+        "completed_unique_scenes": 80000,
+        "scenes_reaching_target": 80000,
+        "completed_episodes": 80046,
+        "required_visits": 1,
+        "minimum_completed_visits": 1,
+        "coverage_complete": true
+      }
+    },
+    "policy_parameters": 103555,
+    "source_epoch": 18,
+    "budget": 65536,
+    "policies_at_budget": {
+      "ppo": {
+        "mass16": 0.0038110400377067383,
+        "mass32": 0.014429326780151753,
+        "map_distance": 307.37803760487316,
+        "expected_distance": 404.8806152513773,
+        "core90_area": 591925.3160453809,
+        "core90_covers_truth": 0.9309157212317666,
+        "spent": 65536.0,
+        "score": -5.38935150010466,
+        "return_value": 1.1259072956235134,
+        "windows": 9872,
+        "recall16": 0.02076580226904376,
+        "recall32": 0.06310777957860617
+      },
+      "random": {
+        "mass16": 0.0024967004291351395,
+        "mass32": 0.009448931490736856,
+        "map_distance": 478.9670067903144,
+        "expected_distance": 453.4463795904595,
+        "core90_area": 662496.8557536467,
+        "core90_covers_truth": 0.9025526742301458,
+        "spent": 65536.0,
+        "score": -5.890455077035501,
+        "return_value": 0.6248037186926729,
+        "windows": 9872,
+        "recall16": 0.009825769854132901,
+        "recall32": 0.03130064829821718
+      },
+      "compact": {
+        "mass16": 0.002295238487037029,
+        "mass32": 0.008696642944862748,
+        "map_distance": 505.6213663820316,
+        "expected_distance": 460.79832503629467,
+        "core90_area": 681281.5559157212,
+        "core90_covers_truth": 0.8949554294975689,
+        "spent": 65536.0,
+        "score": -5.97526261024479,
+        "return_value": 0.5399961854833838,
+        "windows": 9872,
+        "recall16": 0.009116693679092382,
+        "recall32": 0.023500810372771474
+      },
+      "boundary": {
+        "mass16": 0.002785631294725653,
+        "mass32": 0.010657354929799039,
+        "map_distance": 390.97726280649675,
+        "expected_distance": 440.56290103937084,
+        "core90_area": 746293.1604538087,
+        "core90_covers_truth": 0.9565437601296597,
+        "spent": 65536.0,
+        "score": -5.724684529187614,
+        "return_value": 0.7905742665405598,
+        "windows": 9872,
+        "recall16": 0.012358184764991896,
+        "recall32": 0.043354943273905995
+      },
+      "initial_policy": {
+        "mass16": 0.0025776897212722544,
+        "mass32": 0.009756489495185225,
+        "map_distance": 455.35569821731633,
+        "expected_distance": 447.76240866613153,
+        "core90_area": 647632.6223662884,
+        "core90_covers_truth": 0.9166329011345219,
+        "spent": 65536.0,
+        "score": -5.823898606304218,
+        "return_value": 0.6913601894239553,
+        "windows": 9872,
+        "recall16": 0.008914100486223663,
+        "recall32": 0.032921393841166935
+      }
+    },
+    "paired_change_vs_random": {
+      "mass32": {
+        "mean_change": 0.004980395289414897,
+        "ci95": [
+          0.004712653922221419,
+          0.005245003247961931
+        ]
+      },
+      "map_distance": {
+        "mean_change": -171.58896918544121,
+        "ci95": [
+          -177.99939892374923,
+          -165.21638276512573
+        ]
+      },
+      "score": {
+        "mean_change": 0.5011035769308405,
+        "ci95": [
+          0.480117426415365,
+          0.5232063199992698
+        ]
+      }
+    },
+    "interpretation": "Relative policy gains under this fixed single-source protocol; absolute source localization remains poor; not connected_view or multisource results."
+  },
+  "single_source_rl_connected_view": {
+    "status": "training_coverage_complete_formal_evaluation_failed",
+    "sources": [
+      {
+        "file": "results/rl/training.json",
+        "sha256": "5e7b4c23fdca225d948d86c7a6b081ee0beb97ac308fe92e46ec863daf5fdfbe"
+      },
+      {
+        "file": "results/rl/protocol.json",
+        "sha256": "50b833bb53deccbde7ad0ff6095a95f7179e693175512c85bca87349175e13ae"
+      }
+    ],
+    "policy_parameters": 105028,
+    "training_coverage": {
+      "training_scenes": 80000,
+      "started_unique_scenes": 80000,
+      "completed_unique_scenes": 80000,
+      "scenes_reaching_target": 80000,
+      "completed_episodes": 82427,
+      "required_visits": 1,
+      "minimum_completed_visits": 1,
+      "coverage_complete": true
+    },
+    "total_transitions": 9166848,
+    "history_entries": 584,
+    "formal_test_metrics_available": false,
+    "limitation": "Full validation control synchronization timed out; no completed test baseline comparison is present locally."
+  },
+  "illustrative_multisource_example": {
+    "source": {
+      "file": "Phase1_Single_Source_Single_Intensity/figures/architecture_sample_scene3017_view12/metadata.json",
+      "sha256": "a268d1e00e3cb614b3c86ae5cd7506d9f294d6d3ceaaacdd237601eaa8f2844f"
+    },
+    "scene_id": 3017,
+    "view_id": 12,
+    "split": "validation",
+    "K": 3,
+    "R": 3,
+    "predicted_count": 3,
+    "matching": [
+      {
+        "teacher_index_zero_based": 0,
+        "student_slot_zero_based": 1,
+        "student_enabled": true,
+        "iou": 1.0
+      },
+      {
+        "teacher_index_zero_based": 1,
+        "student_slot_zero_based": 0,
+        "student_enabled": true,
+        "iou": 1.0
+      },
+      {
+        "teacher_index_zero_based": 2,
+        "student_slot_zero_based": 2,
+        "student_enabled": true,
+        "iou": 1.0
+      }
+    ],
+    "max_abs_reconstruction_error_vs_float32": 1.637773960894151e-08,
+    "selection": "Outcome-inspected illustrative selection, not representative performance evidence",
+    "location_quality": "Mixed; cannot claim precise source recovery. Finite candidate grid and shadow screening also limit physical teacher coverage."
   }
 }

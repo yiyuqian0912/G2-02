@@ -1,0 +1,159 @@
+% Figure 1 -- RIND overview: two independent training-only teachers (top) supervising the deployed student
+% pipeline (bottom); labels only, explanation in the caption.
+% Build: pdflatex rind_overview.tex   (panels: python3 render_panels.py)
+\documentclass[10pt,border=2pt]{standalone}
+\input{rind_style.tex}
+\begin{document}
+\begin{tikzpicture}[font=\scriptsize]
+\def\sm{0.8cm}
+
+% =====================================================================
+% TEACHERS (training only; independent of each other)
+% =====================================================================
+\def\Ttop{0.55}\def\Tbot{-2.35}\def\ty{-1.0}
+
+% --- Teacher I: residual decoupling sampling of the student's observation y_W ---
+\node[ttl, anchor=west] at (0.3,0.3) {Teacher I: Residual Decoupling Sampling};
+\def\tpI{0.88cm}\def\tyI{-1.05}
+\foreach \t/\x in {0/0.82, 1/2.35, 2/3.88, 3/5.41, 4/6.94}{
+  \node[img] (r\t) at (\x,\tyI) {\includegraphics[width=\tpI]{panels/peel_residual_\t.png}};}
+\foreach \t/\tl in {0/0,1/1,2/2,3/3,4/R^\star}{\node[idx] at (r\t.north west) {$r_{\tl}$};}
+\foreach \a/\b/\t in {0/1/1, 1/2/2, 2/3/3, 3/4/4}{
+  \draw[arr] (r\a.east) -- (r\b.west);
+  \node[img, line width=0.5pt, anchor=south] (tm\t)
+        at ($(r\a.east)!0.5!(r\b.west)+(0,0.07)$) {\includegraphics[width=0.38cm]{panels/peel_mask_\t.png}};
+}
+\foreach \t/\dx/\dy in {1/0/0.2, 2/0.4/0.2, 3/0/-0.2, 4/0.4/-0.2}{
+  \node[img, line width=0.4pt] (o\t) at ({8.1+\dx},{\tyI+\dy}) {\includegraphics[width=0.36cm]{panels/peel_mask_\t.png}};}
+\begin{scope}[on background layer]
+  \node[group, fit=(o1)(o4), inner sep=2pt] (og) {};
+\end{scope}
+\draw[arr] (r4.east) -- (og.west);
+\node[lab, anchor=north] at ($(og.south)+(0,-0.02)$) {$\{M^\star_t\}$};
+\begin{scope}[on background layer]
+  \node[panel=tI, fit={(0.1,\Ttop) (8.85,\Tbot)}, inner sep=0pt] (TI) {};
+\end{scope}
+
+% --- Teacher II: physics-based inversion with full-scene geometry G ---
+\node[ttl, anchor=west] at (9.35,0.3) {Teacher II: Physics-Based Inversion};
+\node[img] (tunit) at (9.95,-0.52) {\includegraphics[width=0.72cm]{panels/teacher_unit_mask.png}};
+\node[lab, anchor=east] at (tunit.west) {$M$};
+\def\ox{11.35}\def\oa{0.62}
+\begin{scope}[shift={(\ox,\ty)}]
+  \pgfmathsetmacro{\h}{\oa/2}\pgfmathsetmacro{\dx}{0.36*\oa}\pgfmathsetmacro{\dy}{0.28*\oa}
+  \filldraw[fill=black!6, draw=black!70, line width=0.35pt] (-\h,\h) -- ++(\dx,\dy) -- ++(\oa,0) -- (\h,\h) -- cycle;
+  \filldraw[fill=black!16, draw=black!70, line width=0.35pt] (\h,-\h) -- ++(\dx,\dy) -- ++(0,\oa) -- (\h,\h) -- cycle;
+  \filldraw[fill=black!2, draw=black!70, line width=0.35pt] (-\h,-\h) rectangle (\h,\h);
+  \draw[black!70, line width=0.3pt] (0,-\h) -- (0,\h) (-\h,0) -- (\h,0);
+  \draw[black!70, line width=0.25pt] ({\h/2},0) -- ({\h/2},\h) (0,{\h/2}) -- (\h,{\h/2});
+  \foreach \px/\py in {-0.28/-0.27,0.12/-0.3,-0.3/0.12,0.09/0.09,0.3/0.3,0.3/0.09}
+    {\fill[ink] ({\px*\oa},{\py*\oa}) circle (0.022);}
+  \node[inner sep=0, minimum width=0.85cm, minimum height=0.8cm] (oct) at ({\dx/2},{\dy/2}) {};
+\end{scope}
+\node[lab, anchor=north] at ({\ox+0.11},{\ty-0.42}) {blocks $B$};
+\node[block=tII, minimum width=1.65cm, minimum height=0.66cm] (probe) at (13.1,\ty) {Probe, render\\$C(s_i)$};
+\node[block=tII, minimum width=1.3cm, minimum height=0.66cm] (dec2) at (14.95,\ty) {$\Delta_B\le\varepsilon_C$?};
+\def\qx{16.45}\def\qa{0.6}
+\begin{scope}[shift={(\qx,\ty)}]
+  \pgfmathsetmacro{\h}{\qa/2}\pgfmathsetmacro{\dx}{0.36*\qa}\pgfmathsetmacro{\dy}{0.28*\qa}
+  \filldraw[fill=frame!25, draw=black!70, line width=0.35pt] (-\h,\h) -- ++(\dx,\dy) -- ++(\qa,0) -- (\h,\h) -- cycle;
+  \filldraw[fill=frame!45, draw=black!70, line width=0.35pt] (\h,-\h) -- ++(\dx,\dy) -- ++(0,\qa) -- (\h,\h) -- cycle;
+  \foreach \i/\j/\c in {0/0/20,1/0/30,2/0/25,3/0/15,0/1/30,1/1/60,2/1/45,3/1/20,0/2/25,1/2/85,2/2/55,3/2/25,0/3/15,1/3/35,2/3/30,3/3/15}
+    {\fill[black!\c!white] ({-\h+\i*\qa/4},{-\h+\j*\qa/4}) rectangle ++({\qa/4},{\qa/4});}
+  \draw[black!70, line width=0.35pt] (-\h,-\h) rectangle (\h,\h);
+  \node[inner sep=0, minimum width=0.8cm, minimum height=0.8cm] (tq) at ({\dx/2},{\dy/2}) {};
+\end{scope}
+\node[lab, anchor=north] at ({\qx+0.1},{\ty-0.42}) {$q(s)$};
+\node[img] (geo) at (9.95,-1.5) {\includegraphics[width=0.72cm]{panels/scene_geometry.png}};
+\node[lab, anchor=east] at (geo.west) {$G$};
+\draw[arr] (geo.east) -- ($(oct.west)+(0,-0.12)$);
+\draw[arr] (tunit.east) -- ($(oct.west)+(0,0.12)$);
+\draw[arr] (oct) -- (probe);
+\draw[arr] (probe) -- (dec2);
+\draw[arr] (dec2) -- node[dim, above] {yes} (tq);
+\draw[arr] (dec2.north) -- ++(0,0.32) -| node[dim, above, pos=0.25] {no: split block} (oct.north);
+\begin{scope}[on background layer]
+  \node[panel=tII, fit={(9.15,\Ttop) (17.05,\Tbot)}, inner sep=0pt] (TII) {};
+\end{scope}
+
+% =====================================================================
+% STUDENT (deployed)
+% =====================================================================
+\begin{scope}[yshift=-2.75cm]
+\node[img] (in) at (0.8,-1.85) {\includegraphics[width=1.5cm]{panels/student_input.png}};
+\node[lab, below=2pt of in] (inlab) {Local response $y_W$};
+
+\node[block, minimum width=1.7cm, minimum height=1.25cm] (dec) at (3.15,-1.85)
+     {Decomposition\\network\\(Fig.~2)};
+\draw[arr] (in.east) -- (dec.west);
+
+\coordinate (fan) at (4.4,-1.85);
+\draw[wire] (dec.east) -- (fan);
+\foreach \i/\y in {1/-0.95,2/-1.85,3/-2.75}{
+  \node[img] (m\i) at (5.6,\y) {\includegraphics[width=\sm]{panels/student_mask_\i.png}};
+  \node[idx] at (m\i.north west) {$M_{\i}$};
+  \draw[arr] (fan) |- (m\i.west);}
+\begin{scope}[on background layer]
+  \node[group, fit=(m1)(m3), inner xsep=4pt, inner ysep=4pt] (mg) {};
+\end{scope}
+\node[lab, below=1pt of mg] {Unit masks $M_r$};
+
+\foreach \i/\y in {1/-0.95,2/-1.85,3/-2.75}{
+  \node[block, minimum width=1.5cm, minimum height=0.55cm] (f\i) at (8.2,\y) {Locator $f_\theta$};
+  \draw[arr] (m\i.east) -- (f\i.west);}
+\draw[densely dotted, draw=flow, line width=0.6pt] (f1.south) -- (f2.north);
+\draw[densely dotted, draw=flow, line width=0.6pt] (f2.south) -- (f3.north);
+\node[dim, anchor=west] at ($(f1.south)!0.5!(f2.north)+(0.05,0)$) {shared weights};
+\node[ttl, above=3pt of f1] {Shared locator (Fig.~3)};
+
+\foreach \i/\y in {1/-0.95,2/-1.85,3/-2.75}{
+  \node[img] (p\i) at (10.15,\y) {\includegraphics[width=\sm]{panels/student_prob_\i.png}};
+  \node[idx] at (p\i.north west) {$p_{\i}$};
+  \draw[arr] (f\i.east) -- (p\i.west);}
+\begin{scope}[on background layer]
+  \node[group, fit=(p1)(p3), inner xsep=4pt, inner ysep=4pt] (pg) {};
+\end{scope}
+\node[lab, below=1pt of pg] {Location fields $p_r(s)$};
+
+\node[op, minimum size=0.78cm] (mx) at (11.3,-1.85) {$\max_r$};
+\draw[arr] (p1.east) -| (mx.north);
+\draw[arr] (p2.east) -- (mx.west);
+\draw[arr] (p3.east) -| (mx.south);
+\node[img] (agg) at (12.75,-1.85) {\includegraphics[width=1.5cm]{panels/student_aggregated.png}};
+\node[lab, below=2pt of agg] (agglab) {Hypothesis map $\bar p(s)$};
+\draw[arr] (mx) -- (agg.west);
+
+\node[block=rl, minimum width=2.25cm, minimum height=0.95cm] (pol) at (15.55,-1.85)
+     {Observation policy $\pi_\phi$\\(Fig.~4)};
+\draw[arr] (agg.east) -- (pol.west);
+\coordinate (yrl) at (0,-3.88);
+\draw[->, line width=1.0pt, rounded corners=4pt]
+   (pol.south) -- (yrl -| pol.south) -- (yrl -| inlab.south) -- (inlab.south);
+\node[fill=white, inner sep=1.5pt, lab] at (8.6,-3.88) {add\,/\,remove tile, or stop};
+\end{scope}
+
+% =====================================================================
+% student-teacher interaction (training signals)
+% =====================================================================
+\draw[arr] (in.north) -- node[lab, right] {$y_W$} (in.north |- r0.south);
+\draw[sup, rounded corners=3pt] ($(og.south)+(0,-0.45)$) -- ($(og.south)+(0,-0.95)$) -| node[lab, left, pos=0.78] {$\mathcal{L}_{\mathrm{count}}+\mathcal{L}_{\mathrm{mask}}$} (mg.north);
+\draw[sup, rounded corners=3pt] ($(tq.south)+(0,-0.5)$) -- ($(tq.south)+(0,-0.95)$) -| node[lab, left, pos=0.78] {$\mathcal{L}_{\mathrm{loc}}$} (pg.north);
+
+% =====================================================================
+% legend
+% =====================================================================
+\def\ly{-7.3}
+\node[anchor=west, inner sep=0] (lr) at (0,\ly) {\includegraphics[width=1.1cm,height=0.15cm]{panels/cbar_resp.png}};
+\node[anchor=west, lab, right=2pt of lr] (lrt) {Response};
+\node[anchor=west, inner sep=0, right=0.35cm of lrt] (lp) {\includegraphics[width=1.1cm,height=0.15cm]{panels/cbar_prob.png}};
+\node[anchor=west, lab, right=2pt of lp] (lpt) {Probability (log)};
+\node[draw=frame, fill=black, minimum size=0.15cm, inner sep=0, right=0.35cm of lpt] (s0) {};
+\node[draw=frame, fill=white, minimum size=0.15cm, inner sep=0, right=0pt of s0] (s1) {};
+\node[lab, right=2pt of s1] (st) {Mask $0/1$};
+\node[draw=frame, fill=obst, minimum size=0.15cm, inner sep=0, right=0.35cm of st] (so) {};
+\node[lab, right=2pt of so] (sot) {Obstacle};
+\draw[sup, draw=muted] ($(sot.east)+(0.35,0)$) -- ++(0.45,0) node[lab, right=1pt] (sl) {Training signal};
+\draw[->, line width=1.0pt] ($(sl.east)+(0.35,0)$) -- ++(0.45,0) node[lab, right=1pt] {Active observation};
+
+\end{tikzpicture}
+\end{document}

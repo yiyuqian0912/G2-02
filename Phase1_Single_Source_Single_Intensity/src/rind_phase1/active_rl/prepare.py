@@ -81,7 +81,7 @@ def prepare(config,output):
         try:ids[split]=select_scenes(available,want,rng)
         except ValueError as error:raise ValueError(f'{split}: {error} after exclusions') from error
     world=dataset.manifest['global_size'];tile=config['tile_size'];initial=config['initial_size']
-    if world%tile or world%config['spacing'] or initial>world or max(config['evaluation_budgets']+[config['budget']])>world**2:
+    if world%tile or world%config['spacing'] or initial>world or max(config['evaluation_budgets']+config.get('train_budgets',[])+[config['budget']])>world**2:
         raise ValueError('budget/grid outside dataset world')
     starts={}
     pixel=config.get('initial_pixel')
@@ -108,8 +108,12 @@ def prepare(config,output):
         selected_scene_counts={k:len(v) for k,v in ids.items()},
         validation_selection_scenes=ids['validation'][:config.get('validation_probe_scenes',len(ids['validation']))],
         truth_usage='training reward and evaluation only; never policy inputs',
-        inference_fusion=('normalized pointwise minimum over informative unique tiles; constant-response tiles neutral; not a posterior'
-            if config.get('fusion_method')=='minimum' else 'fixed disjoint tiles, tempered log opinion pool; not an exact posterior'))
+        acquisition_budget='all unique measured native pixels, including deleted tiles; no refunds',
+        retained_view=('nonempty four-connected editable union of whole tiles' if config.get('environment')=='connected_view' else 'all measured tiles'),
+        inference_fusion=('normalized pointwise minimum over currently retained informative tiles; deletion reverses its evidence; not a posterior'
+            if config.get('environment')=='connected_view' else 'normalized pointwise minimum over informative unique tiles; constant-response tiles neutral; not a posterior'
+            if config.get('fusion_method')=='minimum' else 'normalized pointwise minimum of peak-normalized fields over informative windows that do not contain the candidate; not a posterior'
+            if config.get('fusion_method')=='peak_minimum' else 'fixed disjoint tiles, tempered log opinion pool; not an exact posterior'))
     write_json(target,result)
     print(f'RL prepared | source best={saved["epoch"]} | scenes='+str({k:len(v) for k,v in ids.items()}),flush=True)
     return result

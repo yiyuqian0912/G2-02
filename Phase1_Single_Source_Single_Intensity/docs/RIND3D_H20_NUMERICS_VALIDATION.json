@@ -1,0 +1,89 @@
+{
+  "scientific_source_commit": "5675574c8206aebe13b1a0f4e596d3a72d3a5051",
+  "core_digest": "2d8ae222ba28ce378e1d4e0cbd94db9232a2f49618582b09d1c765822f97f24c",
+  "core_files": 92,
+  "host": "test",
+  "gpu": "NVIDIA H20",
+  "profile": {
+    "NPY_DISABLE_CPU_FEATURES": "X86_V4,AVX512_ICL,AVX512_SPR",
+    "OPENBLAS_CORETYPE": "Haswell"
+  },
+  "evidence_sha256": "71a0fcf16c08161a6523cada1c071d5dc35fe680787ca3ee3ffdf7164fbf293b",
+  "original_strict_work": "/home/qq/yiyu/rind3d_smoke_v3/numerics_20261119T193644Z_3350267/strict_smoke",
+  "strict_smoke_exit_code": 0,
+  "all_original_steps_passed": true,
+  "steps": {
+    "1_environment": {
+      "ok": true,
+      "seconds": 1.24
+    },
+    "2_engine_regression": {
+      "ok": true,
+      "seconds": 138.36
+    },
+    "3_label_fixtures": {
+      "ok": true,
+      "seconds": 54.9
+    },
+    "4_physical_fixtures": {
+      "ok": true,
+      "seconds": 21.85
+    },
+    "4b_physical_fixtures_v2": {
+      "ok": true,
+      "seconds": 39.8
+    },
+    "4c_fastlabel_fixtures_v2": {
+      "ok": true,
+      "seconds": 12.13
+    },
+    "4d_physical_fixtures_v3": {
+      "ok": true,
+      "seconds": 27.53
+    },
+    "4e_fastlabel_fixtures_v3": {
+      "ok": true,
+      "seconds": 15.96
+    },
+    "4f_gate_a_smoke_v3": {
+      "ok": true,
+      "seconds": 43.38
+    },
+    "5_node_run_and_validation": {
+      "ok": true,
+      "seconds": 47.62
+    },
+    "6_journal_recovery": {
+      "ok": true,
+      "seconds": 0.01
+    }
+  },
+  "pytest": {
+    "ok": true,
+    "posterior": {
+      "ok": true,
+      "tail": [
+        "",
+        "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+        "22 passed, 4 skipped, 1 warning in 24.95s"
+      ]
+    },
+    "dataset100k": {
+      "ok": true,
+      "tail": [
+        "........................................................................ [ 92%]",
+        "...........                                                              [100%]",
+        "155 passed in 110.26s (0:01:50)"
+      ]
+    }
+  },
+  "environment": {
+    "ok": true,
+    "numpy": "2.5.4",
+    "numba": "0.68.1",
+    "cupy": "14.2.0",
+    "devices": 1,
+    "nvrtc": "/usr/local/cuda-12.4/targets/x86_64-linux/lib/libnvrtc.so.12.4.99"
+  },
+  "limitation": "One H20 device smoke verified; 8-GPU production throughput and 256-scene canary remain to be measured."
+}

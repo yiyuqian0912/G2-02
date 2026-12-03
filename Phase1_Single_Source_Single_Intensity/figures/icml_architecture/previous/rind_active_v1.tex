@@ -1,0 +1,114 @@
+% Figure -- active observation: connected irregular window, PPO actor-critic, min-fusion.
+% Top: policy / environment loop (connected_view design). Bottom: saved single-source PPO
+% test trajectory (scene 73469, expand-only frontier16 policy). Labels only.
+% Build: pdflatex rind_active.tex   (panels: python3 render_panels.py)
+\documentclass[10pt,border=2pt]{standalone}
+\input{rind_style.tex}
+\begin{document}
+\begin{tikzpicture}[font=\scriptsize]
+
+% =====================================================================
+% policy / environment loop
+% =====================================================================
+\def\yA{-1.15}
+% state: stacked spatial channels + scalars
+\foreach \k/\f in {2/rl_belief_3, 1/rl_window_3, 0/rl_belief_2}{
+  \node[img] (st\k) at ({-0.12+0.14*\k},{\yA+0.14*\k}) {\includegraphics[width=1.05cm]{panels/\f.png}};}
+\node[lab, anchor=north] (stl) at (0.03,{\yA-0.62}) {State $\mathbf{x}_k$};
+\node[dim, anchor=north] at (stl.south) {maps $+$ budget};
+
+% spatial CNN encoder
+\node[lab, anchor=south] at (2.9,-0.32) {Spatial CNN};
+\cuboid{c1}{2.4}{\yA}{0.10}{0.62}{cR}{}
+\cuboid{c2}{2.95}{\yA}{0.16}{0.46}{cR}{}
+\cuboid{c3}{3.45}{\yA}{0.22}{0.32}{cR}{}
+\draw[arr] ($(st0.east)+(0.28,0)$) -- (c1-l);
+\draw[arr] (c1-r) -- (c2-l);\draw[arr] (c2-r) -- (c3-l);
+
+% actor heads and critic
+\coordinate (hf) at (4.6,\yA);
+\draw[wire] (c3-r) -- (hf);
+\tokens{hadd}{5.35}{-0.45}{0.36}{6}{cQ}{}
+\tokens{hrem}{5.35}{-1.05}{0.36}{6}{cQ}{}
+\node[block=rl, minimum width=0.36cm, minimum height=0.3cm, inner sep=1pt] (hstop) at (5.35,-1.6) {};
+\node[op, minimum size=0.38cm] (crit) at (5.35,-2.2) {$V$};
+\foreach \h in {hadd,hrem,hstop,crit}{\draw[arr] (hf) |- (\h.west);}
+\node[lab, anchor=west] at (5.6,-0.45) {Add};
+\node[lab, anchor=west] at (5.6,-1.05) {Remove};
+\node[lab, anchor=west] at (5.6,-1.6) {Stop};
+\node[lab, anchor=north] at (crit.south) {Critic};
+\draw[decorate, decoration={brace, amplitude=3pt}, draw=muted, line width=0.5pt]
+     (6.55,-0.25) -- (6.55,-1.8) node[midway, right=3pt, lab] {Actor $\pi_\phi$};
+
+% action
+\node[block=rl, minimum width=1.35cm, minimum height=0.62cm] (act) at (8.8,-1.05) {Action $a_k$};
+\draw[arr] (7.75,-1.05) -- (act.west);
+
+% environment: window update -> frozen locator -> min-fusion
+\node[block, minimum width=1.55cm, minimum height=0.62cm] (win) at (10.6,-1.05) {Update window\\$U,\;A$};
+\node[block, minimum width=1.55cm, minimum height=0.62cm, densely dashed] (loc) at (12.55,-1.05) {Frozen locator\\$f_\theta$};
+\node[img] (raw) at (14.15,-1.05) {\includegraphics[width=0.85cm]{panels/student_prob_1.png}};
+\node[lab, anchor=north] at (raw.south) {$P_i(s)$};
+\node[op, minimum size=0.6cm] (mn) at (15.32,-1.05) {$\min_A$};
+\node[img] (fus) at (16.45,-1.05) {\includegraphics[width=0.85cm]{panels/rl_belief_5.png}};
+\node[lab, anchor=north] at (fus.south) {$P_A(s)$};
+\draw[arr] (act) -- (win);
+\draw[arr] (win) -- (loc);
+\draw[arr] (loc) -- (raw);
+\draw[arr] (raw) -- (mn);
+\draw[arr] (mn) -- (fus);
+% agent / environment grouping by braces (no frames)
+\draw[decorate, decoration={brace, amplitude=4pt}, draw=muted, line width=0.5pt]
+     (-0.72,-0.02) -- (7.6,-0.02) node[midway, above=4pt, ttl] {\strut Agent};
+\draw[decorate, decoration={brace, amplitude=4pt}, draw=muted, line width=0.5pt]
+     (9.75,-0.02) -- (16.95,-0.02) node[midway, above=4pt, ttl] {\strut Environment};
+
+% closing the loop: reward branch and next state
+\coordinate (yr) at (0,-2.2);
+\coordinate (yl) at (0,-2.95);
+\draw[arr, rounded corners=3pt]
+   ($(fus.south)+(0,-0.3)$) -- (yl -| fus.south) -- (yl -| stl.south) -- ($(stl.south)+(0,-0.3)$);
+\node[fill=white, inner sep=1.5pt, lab] at (8.8,-2.95) {next state $\mathbf{x}_{k+1}$};
+\node[block, minimum width=1.5cm, minimum height=0.5cm] (rew) at (12.55,-2.2) {Reward $\Delta Q$};
+\fill[flow] (yr -| fus.south) circle (1.1pt);
+\draw[arr] (yr -| fus.south) -- (rew.east);
+\draw[sup, draw=flow] (rew.west) -- node[lab, above, pos=0.5] {PPO update} (crit.east);
+
+% =====================================================================
+% saved trajectory: irregular window growth and fused location field
+% =====================================================================
+\def\yW{-4.55}\def\yP{-6.35}\def\iw{1.65cm}
+\node[lab, anchor=east] at (0.53,\yW) {Window $A_k$};
+\node[lab, anchor=east] at (0.53,\yP) {$P_{A_k}(s)$};
+\foreach \j in {0,...,5}{
+  \pgfmathsetmacro{\x}{1.5+2.91*\j}
+  \node[img] (w\j) at (\x,\yW) {\includegraphics[width=\iw]{panels/rl_window_\j.png}};
+  \node[img] (b\j) at (\x,\yP) {\includegraphics[width=\iw]{panels/rl_belief_\j.png}};
+  \draw[white, densely dashed, line width=0.4pt] ($(b\j.north west)+({384/1024*1.65},{-400/1024*1.65})$) rectangle ++({624/1024*1.65},{-624/1024*1.65});
+  % true source (evaluation only): (369.7, 233.0) in a 1024 x 1024 world, y down
+  \draw[white, line width=0.7pt] ($(b\j.north west)+({369.7/1024*1.65},{-233.0/1024*1.65})+(-0.06,-0.06)$) -- ++(0.12,0.12)
+                                  ($(b\j.north west)+({369.7/1024*1.65},{-233.0/1024*1.65})+(-0.06,0.06)$) -- ++(0.12,-0.12);}
+\foreach \a/\b in {0/1,1/2,2/3,3/4,4/5}{
+  \draw[arr] ($(w\a.east)+(0.1,0)$) -- ($(w\b.west)+(-0.1,0)$);
+  \draw[arr] ($(b\a.east)+(0.1,0)$) -- ($(b\b.west)+(-0.1,0)$);}
+\node[lab, anchor=south] at (w0.north) {initial tile};
+\node[lab, anchor=south] at (w5.north) {final window};
+\begin{scope}[on background layer]
+  % (group frame removed)
+\end{scope}
+
+% legend
+\node[draw=frame, fill=black, minimum size=0.15cm, inner sep=0] (l0) at (2.15,-7.55) {};
+\node[draw=frame, fill=white, minimum size=0.15cm, inner sep=0, right=0pt of l0] (l1) {};
+\node[lab, right=2pt of l1] (l1t) {Observed unit response};
+\node[draw=frame, fill={rgb,1:red,0.74;green,0.77;blue,0.82}, minimum size=0.15cm, inner sep=0, right=0.4cm of l1t] (l2) {};
+\node[lab, right=2pt of l2] (l2t) {Unobserved};
+\node[inner sep=0, right=0.4cm of l2t] (l3) {\includegraphics[width=1.1cm,height=0.15cm]{panels/cbar_prob.png}};
+\node[lab, right=2pt of l3] (l3t) {Probability (log)};
+\draw[white!70!black, line width=0.6pt] ($(l3t.east)+(0.4,-0.08)$) rectangle ++(0.16,0.16);
+\node[lab, anchor=west] (l4t) at ($(l3t.east)+(0.62,0)$) {Window outline};
+\draw[black, line width=0.7pt] ($(l4t.east)+(0.35,-0.07)$) -- ++(0.14,0.14) ($(l4t.east)+(0.35,0.07)$) -- ++(0.14,-0.14);
+\node[lab, anchor=west] at ($(l4t.east)+(0.55,0)$) {True source};
+
+\end{tikzpicture}
+\end{document}

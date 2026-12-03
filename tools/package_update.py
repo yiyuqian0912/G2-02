@@ -48,11 +48,21 @@ def build(output, root=ROOT):
     output = Path(output).expanduser().resolve()
     files = source_files(root)
     records = {str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
-    required = ("run_single_source_rl.sh","run_single_source_rl_tmux.sh",
+    required = ("run_r4_masks_tmux.sh",
+                "Phase2_Multi_Source/research/implicit_slots/r4_focus.py",
+                "Phase2_Multi_Source/research/implicit_slots/test_r4_focus.py",
+                "Phase2_Multi_Source/docs/R4_FOCUS_TRAINING.zh-CN.md",
+                "run_single_source_rl.sh","run_single_source_rl_tmux.sh",
                 "Phase1_Single_Source_Single_Intensity/configs/active_rl_frontier16_minimum.json",
                 "Phase1_Single_Source_Single_Intensity/configs/active_rl_frontier16_minimum_full.json",
+                "Phase1_Single_Source_Single_Intensity/configs/active_rl_connected_view_full.json",
+                "Phase1_Single_Source_Single_Intensity/src/rind_phase1/active_rl/connected_view.py",
+                "Phase1_Single_Source_Single_Intensity/tests/test_connected_view.py",
+                "Phase1_Single_Source_Single_Intensity/docs/CONNECTED_VIEW_RL.zh-CN.md",
                 "Phase1_Single_Source_Single_Intensity/src/rind_phase1/active_rl/scene_schedule.py",
                 "Phase1_Single_Source_Single_Intensity/src/rind_phase1/active_rl/runtime.py",
+                "Phase1_Single_Source_Single_Intensity/src/rind_phase1/active_rl/distributed_control.py",
+                "Phase1_Single_Source_Single_Intensity/tests/test_rl_distributed_control.py",
                 "Phase1_Single_Source_Single_Intensity/tests/test_rl_runtime.py",
                 "Phase1_Single_Source_Single_Intensity/tests/test_rl_scene_schedule.py",
                 "Phase1_Single_Source_Single_Intensity/docs/FRONTIER16_MINIMUM_RL.zh-CN.md",

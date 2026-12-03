@@ -17,6 +17,8 @@ export RIND_TMUX_OUTPUT_ROOT="$ROOT/Phase1_Single_Source_Single_Intensity/output
 export RIND_TMUX_RUNNER="$ROOT/run_single_source_rl.sh"
 export RIND_TMUX_TASK="$task"
 export RIND_TMUX_FRONTEND=./run_single_source_rl_tmux.sh
+export RIND_TMUX_CPP_STACKTRACES="${RIND_RL_CPP_STACKTRACES:-0}"
+export TORCH_DISABLE_ADDR2LINE="${TORCH_DISABLE_ADDR2LINE:-1}"
 # Status/logs locate saved output; they must not forward training-only flags.
 if [[ "$action" == start ]];then
   command=("$ROOT/run_implicit_slots_tmux.sh" "$action")

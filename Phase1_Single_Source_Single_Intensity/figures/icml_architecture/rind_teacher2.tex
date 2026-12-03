@@ -1,0 +1,25 @@
+% Source location labels: tau-pencil outer approximation and FastLabel verification.
+% Editable vector schematic; matches methodology.tex, Section 3.4.2.
+% Build: pdflatex rind_teacher2.tex
+\documentclass[10pt,border=3pt]{standalone}
+\input{rind_style.tex}
+\begin{document}
+\begin{tikzpicture}[font=\scriptsize]
+\node[block,fill=white,text width=1.35cm,minimum height=.92cm] (input) at (0,0)
+  {Unit mask $M$\\Window $W$\\Geometry $G$};
+\node[block,fill=cB!9,text width=1.9cm,minimum height=.92cm] (tau) at (2.35,0)
+  {Tau-pencil\\octree rejection\\convex partition};
+\node[block,fill=cR!9,text width=1.9cm,minimum height=.92cm] (outer) at (4.95,0)
+  {Outer region\\$\mathcal H_\ell\supseteq\mathcal F_{G,W}(M)$};
+\node[block,fill=cG!9,text width=2.05cm,minimum height=.92cm] (verify) at (7.65,0)
+  {FastLabel\\uniform sampling\\full-window verification};
+\node[block,fill=white,text width=1.4cm,minimum height=.92cm] (output) at (10.2,0)
+  {Cell masses\\$q_W(s)$};
+\draw[arr] (input) -- (tau);
+\draw[arr] (tau) -- (outer);
+\draw[arr] (outer) -- (verify);
+\draw[arr] (verify) -- node[dim,above] {certified} (output);
+\draw[arr] (verify.south) -- ++(0,-.57) -|
+  node[lab,below,pos=.25] {violated receivers $\mathcal V_\ell$: refine} (tau.south);
+\end{tikzpicture}
+\end{document}

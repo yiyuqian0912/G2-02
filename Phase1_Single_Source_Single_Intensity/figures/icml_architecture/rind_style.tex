@@ -1,0 +1,103 @@
+% Shared style for the RIND figures (\input by rind_overview.tex and rind_networks.tex).
+% Typography: three sizes only -- panel headers (\footnotesize bold), block / image
+% labels (\scriptsize), tensor-shape annotations (\tiny). Text is ink or muted gray;
+% colour is reserved for fills and for teacher / active-observation arrows.
+\usepackage{newtxtext,newtxmath}   % Times, matches the ICML template
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,fit,backgrounds,decorations.pathreplacing}
+
+\definecolor{ink}{HTML}{1F2D3A}
+\definecolor{flow}{HTML}{000000}     % arrows and wires: black
+\definecolor{muted}{HTML}{5F7182}
+\definecolor{frame}{HTML}{AEBBC6}
+\definecolor{obst}{RGB}{185,199,212}
+\definecolor{stu}{HTML}{23685C}     % student modules
+\definecolor{tI}{HTML}{6E4C96}      % teacher I
+\definecolor{tII}{HTML}{2F6FA3}     % teacher II
+\definecolor{rl}{HTML}{B5651D}      % active observation
+\definecolor{cB}{HTML}{2A9D8F}      % boundary features
+\definecolor{cR}{HTML}{4C78A8}      % region / response features
+\definecolor{cG}{HTML}{B08D2E}      % global features
+\definecolor{cQ}{HTML}{8A8F98}      % queries
+
+\tikzset{
+  >={Stealth[length=3.6pt,width=3pt]},
+  img/.style={inner sep=0pt, draw=frame, line width=0.35pt},
+  group/.style={draw=black!40, densely dashed, rounded corners=1.5pt, line width=0.45pt},
+  block/.style={draw=black!60, fill=black!3, rounded corners=1.8pt, line width=0.45pt,
+                align=center, font=\scriptsize, inner sep=2pt, text=ink},
+  block/.default=stu,
+  arr/.style={->, draw=flow, line width=0.6pt, rounded corners=2pt},
+  wire/.style={draw=flow, line width=0.6pt, rounded corners=2pt},
+  sup/.style={->, densely dashed, draw=flow, line width=0.6pt, rounded corners=2pt},
+  tbox/.style={draw=black, fill=white, rounded corners=1.5pt, line width=0.5pt},
+  lab/.style={font=\scriptsize, text=ink, align=center, inner sep=1pt},
+  dim/.style={font=\tiny, text=muted, align=center, inner sep=0.6pt},
+  hdr/.style={font=\footnotesize\bfseries, text=ink, anchor=west, inner sep=0pt},
+  ttl/.style={font=\scriptsize\bfseries, text=ink, align=center, inner sep=1pt},
+  op/.style={circle, draw=flow, fill=white, line width=0.5pt, inner sep=0.2pt,
+             font=\scriptsize, text=ink, minimum size=0.3cm},
+  idx/.style={font=\tiny, text=ink, fill=white, fill opacity=.85, text opacity=1,
+              inner sep=0.8pt, anchor=north west},
+  panel/.style={draw=none, fill=none},
+}
+
+% \cuboid{name}{x}{y}{channel width}{spatial size}{colour}{shape label}
+\newcommand{\cuboid}[7]{%
+  \pgfmathsetmacro{\cw}{#4}\pgfmathsetmacro{\cs}{#5}%
+  \pgfmathsetmacro{\dx}{0.45*\cs}\pgfmathsetmacro{\dy}{0.32*\cs}%
+  \fill[#6!25, draw=#6!75!black, line width=0.3pt]
+    ({#2-\cw/2},{#3+\cs/2}) -- ++(\dx,\dy) -- ++(\cw,0) -- ({#2+\cw/2},{#3+\cs/2}) -- cycle;
+  \fill[#6!85, draw=#6!75!black, line width=0.3pt]
+    ({#2+\cw/2},{#3-\cs/2}) -- ++(\dx,\dy) -- ++(0,\cs) -- ({#2+\cw/2},{#3+\cs/2}) -- cycle;
+  \fill[#6!55, draw=#6!75!black, line width=0.3pt]
+    ({#2-\cw/2},{#3-\cs/2}) rectangle ({#2+\cw/2},{#3+\cs/2});
+  \coordinate (#1-l) at ({#2-\cw/2},#3);
+  \coordinate (#1-r) at ({#2+\cw/2+\dx},{#3+\dy/2});
+  \coordinate (#1-b) at (#2,{#3-\cs/2});
+  \node[dim, anchor=north] at ({#2+\dx/2},{#3-\cs/2-0.01}) {#7};}
+% \tokens{name}{x}{y}{size}{cells}{colour}{shape label}: square token set
+\newcommand{\tokens}[7]{%
+  \fill[#6!18] ({#2-#4/2},{#3-#4/2}) rectangle ({#2+#4/2},{#3+#4/2});
+  \draw[#6!70!black, line width=0.2pt, step={#4/#5}, shift={({#2-#4/2},{#3-#4/2})}]
+    (0,0) grid (#4,#4);
+  \node[inner sep=0, minimum size=#4 cm] (#1) at (#2,#3) {};
+  \node[dim, anchor=north] at (#2,{#3-#4/2-0.01}) {#7};}
+% \stack{name}{x}{y}{width}{height}{colour}{label}: stacked slabs (attention / repeated blocks)
+\newcommand{\stack}[7]{%
+  \foreach \k in {2,1,0}{\filldraw[fill=#6!\the\numexpr 10+16*(2-\k)\relax, draw=#6!75!black,
+      line width=0.3pt, rounded corners=1.2pt]
+      ({#2-#4/2+0.06*\k},{#3-#5/2+0.06*\k}) rectangle ({#2+#4/2+0.06*\k},{#3+#5/2+0.06*\k});}
+  \node[lab, inner sep=0] at (#2,#3) {#7};
+  \node[inner sep=0, minimum width=#4 cm, minimum height=#5 cm] (#1) at (#2,#3) {};}
+% \mlp{name}{x}{y}{width}{input height}{output height}{colour}: trapezoid
+\newcommand{\mlp}[7]{%
+  \filldraw[fill=#7!18, draw=#7!70!black, line width=0.35pt]
+    ({#2-#4/2},{#3-#5/2}) -- ({#2+#4/2},{#3-#6/2}) -- ({#2+#4/2},{#3+#6/2}) -- ({#2-#4/2},{#3+#5/2}) -- cycle;
+  \coordinate (#1-l) at ({#2-#4/2},#3);\coordinate (#1-r) at ({#2+#4/2},#3);}
+% \fourier{name}{x}{y}: sinusoidal feature bar
+\newcommand{\fourier}[3]{%
+  \foreach \i/\c in {0/20,1/45,2/30,3/60,4/25,5/50}{
+    \fill[cQ!\c] ({#2-0.21+0.07*\i},{#3-0.11}) rectangle ({#2-0.14+0.07*\i},{#3+0.11});}
+  \draw[cQ!70!black, line width=0.3pt] ({#2-0.21},{#3-0.11}) rectangle ({#2+0.21},{#3+0.11});
+  \coordinate (#1-l) at ({#2-0.21},#3);\coordinate (#1-r) at ({#2+0.21},#3);}
+% \slotbank{name}{x}{y}: 2 x 8 grid of learned slot queries
+\newcommand{\slotbank}[3]{%
+  \fill[cQ!20] ({#2-0.4},{#3-0.1}) rectangle ({#2+0.4},{#3+0.1});
+  \draw[cQ!75!black, line width=0.2pt, xstep=0.1, ystep=0.1, shift={({#2-0.4},{#3-0.1})}]
+    (0,0) grid (0.8,0.2);
+  \node[inner sep=0, minimum width=0.8cm, minimum height=0.2cm] (#1) at (#2,#3) {};}
+
+% compact tensor-shape label, e.g. \sh{64}{128} -> 64^2 x 128
+\newcommand{\sh}[2]{$#1^2\!\times\!#2$}
+\newcommand{\tk}[2]{$#1\!\times\!#2$}
+
+% \cuboidU: as \cuboid but the shape label sits above the block (for staggering)
+\newcommand{\cuboidU}[7]{%
+  \cuboid{#1}{#2}{#3}{#4}{#5}{#6}{}%
+  \node[dim, anchor=south] at ({#2+0.225*#5},{#3+#5/2+0.32*#5+0.01}) {#7};}
+
+% \stg{n}: filled stage number badge for use inside node text
+\newcommand{\stg}[1]{\tikz[baseline=-0.62ex]\node[circle, fill=ink, text=white, inner sep=0.6pt,
+  minimum size=0.3cm, font=\tiny\bfseries]{#1};}

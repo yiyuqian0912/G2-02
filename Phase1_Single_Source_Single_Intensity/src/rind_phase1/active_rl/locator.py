@@ -7,6 +7,7 @@ from torch.nn import functional as F
 from rind_phase1.train import load_model
 from rind_phase1.sampling import grid_coordinates,require_resolved_sampling
 from .core import potential
+from .field_fusion import PeakMinimum,inside_box
 
 
 class FusionConflictError(RuntimeError):
@@ -97,9 +98,14 @@ class FrozenLocator:
 
 
 class Belief:
-    def __init__(self,locator,discount=.5,method='product'):
-        if method not in ('product','minimum'):raise ValueError('unknown fusion method')
+    def __init__(self,locator,discount=.5,method='product',consistency_threshold=None):
+        """peak_minimum is the methodology fusion; product/minimum reproduce earlier runs."""
+        if method not in ('product','minimum','peak_minimum'):raise ValueError('unknown fusion method')
+        if consistency_threshold is not None and not 0<consistency_threshold<=1:raise ValueError('consistency threshold must lie in (0,1]')
         self.locator=locator;self.discount=discount;self.method=method;self.seen=set();self.logs={}
+        self.consistency_threshold=consistency_threshold;self.conflict=False
+        self.relative=PeakMinimum(len(locator.prior),device=locator.device,dtype=locator.prior.dtype)
+        self.entropy=torch.ones(locator.world//locator.tile,locator.world//locator.tile,device=locator.device)
         self.minimum=torch.full_like(locator.prior,torch.inf)
         self.informative_tiles=0
         self.response=torch.zeros(locator.grid,locator.grid,device=locator.device)
@@ -111,7 +117,14 @@ class Belief:
             if tile in self.seen:continue
             answer=answers[(scene,tile)];lp,response=answer[:2]
             informative=bool(answer[2]) if len(answer)>2 else not torch.equal(lp,self.locator.prior)
-            if self.method=='minimum' and informative:
+            if self.method=='peak_minimum' and informative:
+                if lp.shape!=self.locator.prior.shape:raise ValueError('single-window candidate grid mismatch')
+                if not finite_model_fields and (bool(torch.isnan(lp).any()) or
+                        bool(torch.isposinf(lp).any()) or not bool(torch.isfinite(lp).any())):
+                    raise FusionConflictError('invalid or empty single-window probability field')
+                origin=(tile%n*self.locator.tile,tile//n*self.locator.tile)
+                self.relative.add(lp,inside_box(self.locator.xy,origin,self.locator.tile));self.informative_tiles+=1
+            elif self.method=='minimum' and informative:
                 if lp.shape!=self.locator.prior.shape:raise ValueError('single-window candidate grid mismatch')
                 if not finite_model_fields and (bool(torch.isnan(lp).any()) or
                         bool(torch.isposinf(lp).any()) or not bool(torch.isfinite(lp).any())):
@@ -122,9 +135,17 @@ class Belief:
                 self.minimum=proposed;self.informative_tiles+=1
             elif self.method=='product':self.logs[tile]=lp
             self.seen.add(tile)
+            # Window uncertainty: normalized entropy of its field, maximal without one.
+            if informative:self.entropy[tile//n,tile%n]=-(lp.exp()*torch.where(torch.isfinite(lp),lp,0.)).sum()/math.log(len(lp))
             x,y=(tile%n)*side,(tile//n)*side;self.response[y:y+side,x:x+side]=response
         # Canonical order makes the result independent of visits and overlaps.
-        if self.method=='minimum' and self.informative_tiles:
+        if self.method=='peak_minimum':
+            if self.informative_tiles:
+                fused=self.relative.probability()
+                if fused is None:raise FusionConflictError('no common nonzero support; no uniform fallback')
+                self.probability=fused
+                self.conflict=self.consistency_threshold is not None and self.relative.peak<self.consistency_threshold
+        elif self.method=='minimum' and self.informative_tiles:
             # Keep the RAW per-window minimum. Never recursively take the min
             # against a previously renormalized fused field (order-dependent).
             self.probability=self.minimum.softmax(0)
@@ -138,6 +159,9 @@ class Belief:
 
 def policy_inputs(contexts,locator):
     """Public state only: deliberately does not access context.truth."""
+    if getattr(contexts[0].env,'mode',None)=='connected_view':
+        from .connected_view import connected_inputs
+        return connected_inputs(contexts,locator)
     if getattr(contexts[0].env,'mode',None)=='frontier':
         from .frontier import frontier_inputs
         return frontier_inputs(contexts,locator)

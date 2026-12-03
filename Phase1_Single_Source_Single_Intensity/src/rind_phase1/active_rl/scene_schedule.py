@@ -3,6 +3,7 @@ from collections import deque
 import numpy as np
 import torch
 import torch.distributed as dist
+from .distributed_control import initialize_control_group,control_barrier
 
 
 class SceneSchedule:
@@ -122,11 +123,13 @@ def coverage(schedule, device, world):
     counts = torch.tensor([len(schedule.scenes), len(schedule.started),
         sum(v > 0 for v in schedule.visits.values()),
         sum(v >= schedule.required for v in schedule.visits.values()),
-        sum(schedule.visits.values())], device=device, dtype=torch.long)
-    minimum = torch.tensor(min(schedule.visits.values()), device=device, dtype=torch.long)
+        sum(schedule.visits.values())], device='cpu', dtype=torch.long)
+    minimum = torch.tensor(min(schedule.visits.values()), device='cpu', dtype=torch.long)
     if world > 1:
-        dist.all_reduce(counts)
-        dist.all_reduce(minimum, op=dist.ReduceOp.MIN)
+        control_barrier('scene-coverage')
+        control=initialize_control_group()
+        dist.all_reduce(counts,group=control)
+        dist.all_reduce(minimum, op=dist.ReduceOp.MIN,group=control)
     values = counts.cpu().tolist()
     result = dict(zip(('training_scenes', 'started_unique_scenes', 'completed_unique_scenes',
                        'scenes_reaching_target', 'completed_episodes'), values))

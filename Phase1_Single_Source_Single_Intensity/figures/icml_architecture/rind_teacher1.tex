@@ -1,0 +1,31 @@
+% Figure -- Teacher I (training only): residual decoupling sampling. Example scene 8501 /
+% view 3 (four layers, no obstacles in the window). Produces the unordered target set
+% {M*_j} for the decomposition network. Labels only, explanation in the caption.
+% Build: pdflatex rind_teacher1.tex   (panels: python3 render_panels.py)
+\documentclass[10pt,border=2pt]{standalone}
+\input{rind_style.tex}
+\begin{document}
+\begin{tikzpicture}[font=\scriptsize]
+\def\tpI{0.88cm}
+
+% peeling sequence r*_0 = y_W -> ... -> r*_{R*} = 0, traced support M*_j above each step
+\foreach \t/\x in {0/0.85, 1/2.65, 2/4.45, 3/6.25, 4/8.05}{
+  \node[img] (tr\t) at (\x,0) {\includegraphics[width=\tpI]{panels/peel_residual_\t.png}};}
+\foreach \t/\tl in {0/0,1/1,2/2,3/3,4/R^\star}{\node[idx] at (tr\t.north west) {$r^\star_{\tl}$};}
+\foreach \a/\b/\t in {0/1/1, 1/2/2, 2/3/3, 3/4/4}{
+  \draw[arr] (tr\a.east) -- (tr\b.west);
+  \node[img, line width=0.5pt, anchor=south] (tmk\t)
+        at ($(tr\a.east)!0.5!(tr\b.west)+(0,0.07)$) {\includegraphics[width=0.38cm]{panels/peel_mask_\t.png}};
+  \node[dim, anchor=north] at ($(tr\a.east)!0.5!(tr\b.west)+(0,-0.05)$) {$-a^\star_{\t}M^\star_{\t}$};}
+\node[dim, anchor=north] at (tr0.south) {$r^\star_0=y_W$};
+\node[dim, anchor=north] at (tr4.south) {$r^\star_{R^\star}=0$};
+
+% unordered target set
+\foreach \t/\dx/\dy in {1/0/0.2, 2/0.4/0.2, 3/0/-0.2, 4/0.4/-0.2}{
+  \node[img, line width=0.4pt] (to\t) at ({9.45+\dx},{\dy}) {\includegraphics[width=0.36cm]{panels/peel_mask_\t.png}};}
+\node[inner sep=2pt, fit=(to1)(to4)] (tog) {};   % invisible anchor, no frame
+\draw[arr] (tr4.east) -- (tog.west);
+\node[lab, anchor=north] at ($(tog.south)+(0,-0.02)$) {$\{M^\star_j\}$};
+
+\end{tikzpicture}
+\end{document}

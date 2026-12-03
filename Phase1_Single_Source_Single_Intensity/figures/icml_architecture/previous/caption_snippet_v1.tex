@@ -1,0 +1,97 @@
+% Paste into the ICML paper. All figures span the two columns (figure*).
+% Copy rind_overview.pdf, rind_decomposition.pdf, rind_locator.pdf and rind_active.pdf
+% into figures/. Figures contain labels only; every explanation lives in these captions.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/rind_overview.pdf}
+  \caption{\textbf{Overview of RIND: training-only teachers and the deployed student.}
+  \emph{Bottom (student, deployed):} the student observes only the local response $y_W$ of
+  window $W$ and never the scene geometry $G$ or source positions. A decomposition network
+  (Fig.~\ref{fig:rind-decomposition}) splits $y_W$ into $\hat R$ unit-response masks $M_r$; a
+  shared locator $f_\theta$ (Fig.~\ref{fig:rind-locator}), applied to every mask with identical
+  weights, maps each mask to a global location field $p_r(s)$ over candidate source positions
+  $s$; the fields are combined by a pointwise maximum and normalisation into a
+  source-hypothesis map $\bar p(s)$, a summary of plausible locations rather than a joint
+  multi-source posterior. An observation policy $\pi_\phi$ (Fig.~\ref{fig:rind-active})
+  reads this evidence and edits the observation window tile by tile, or stops, producing a
+  new $y_W$.
+  \emph{Top (teachers, training only):} two independent teachers provide targets.
+  Teacher~I, \emph{Residual Decoupling Sampling}, receives the same $y_W$ as the student
+  (using only the obstacle layout inside the window to check pixel adjacency), repeatedly
+  subtracts the minimum positive residual $a_t$ on its traced support $M^\star_t$ until the
+  residual $r_{R^\star}$ vanishes, and returns the unordered target set $\{M^\star_t\}$; it
+  supervises the decomposition network through
+  $\mathcal{L}_{\mathrm{count}}+\mathcal{L}_{\mathrm{mask}}$ (count and set-matched masks only;
+  peeling order and intermediate residuals are never given to the student).
+  Teacher~II, \emph{Physics-Based Inversion}, alone has access to the full-scene geometry $G$.
+  For a single-layer unit response $M$, it scores a candidate source position $s$ by the
+  mismatch $C(s)$ between $M$ and a unit source rendered at $s$ with $G$, and returns
+  $q(s)\propto\exp(-C(s)/\tau)$, the distillation target of $\mathcal{L}_{\mathrm{loc}}$ for
+  the locator. The candidate space is sampled coarse to fine: $M$ and $G$ enter together at
+  its partition into blocks $B$; each block is probed at a fixed number $m$ of points, each
+  probe rendered with $G$; a block is kept at coarse resolution with its mean cost when the
+  probe range $\Delta_B=\max_i C_i-\min_i C_i$ is within $\varepsilon_C$, and is otherwise
+  split into octants.
+  Teacher~I is shown on scene 8501, view 3; the student panels on validation scene 3017,
+  view 12. Images are unedited arrays; probability panels share one logarithmic colour scale.}
+  \label{fig:rind-overview}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/rind_decomposition.pdf}
+  \caption{\textbf{Decomposition network} (simplified). Cuboids are convolutional feature
+  maps, grids are token sets and stacked slabs are attention blocks. A CNN encoder with a
+  response path and a Sobel-edge path computes, once, a shared context: role memory tokens
+  $\mathcal M$ (boundary, region, global) and a per-pixel embedding $P$. Learned slot queries,
+  offset by an embedding of the window $W$, pass through a Transformer decoder
+  (self-attention, role-specific cross-attention to $\mathcal M$, feed-forward) that is
+  refined with the current reconstruction error, and a count head predicts the number of
+  layers $\hat R$. Layers are then extracted one per step, $t=1,\dots,\hat R$, with the same
+  decoder weights: the memory tokens and pixel keys are refreshed with features of the residual
+  $r_{t-1}$; the query $q_t$ combines a slot query, $W$, statistics of $r_{t-1}$ and the
+  recurrent state $h_{t-1}$; the mask head thresholds at $1/2$ the sigmoid of the inner
+  product between $Uq_t$ and the refreshed pixel keys, restricted to pixels with positive
+  response, to give $M_t$; and the largest feasible strength
+  $a_t=\min_{M_t} r_{t-1}$ is peeled, $r_t=r_{t-1}-a_tM_t$. Residual maps replay this rule on
+  the model's own masks. A non-negative strength refit accepts the result only if it conserves
+  $y_W$.}
+  \label{fig:rind-decomposition}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/rind_locator.pdf}
+  \caption{\textbf{Shared single-response locator $f_\theta$} (simplified), applied to every
+  unit mask $M_r$ with identical weights. Boundary (Sobel edges), region and global CNN
+  branches produce token sets with positional embeddings. Each candidate $s$ forms a query $q$
+  from Fourier features $\gamma(s)$ and the window geometry; role-specific cross-attention
+  modules with 2-D rotary position encoding read the token sets, and an MLP on $q$ (skip
+  connection), the three attended contexts and their gated mixture outputs the energy
+  $E_\theta(s)$, normalised by a softmax over all candidates.}
+  \label{fig:rind-locator}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/rind_active.pdf}
+  \caption{\textbf{Active observation with a connected, irregular window.}
+  \emph{Top:} the observation window is a non-empty, 4-connected set $A$ of
+  fixed-size tiles, and $U\supseteq A$ is the set of tiles ever measured; the cost is the
+  number of distinct measured tiles. The state $\mathbf{x}_k$ stacks spatial maps (observed
+  response, measured and retained tiles, fused log-probability, per-tile prediction entropy,
+  last action, coordinates) with scalars such as the remaining budget. A spatial CNN feeds an
+  actor $\pi_\phi$ that scores adding each edge tile of $A$, removing each retained tile whose
+  removal keeps $A$ connected, or stopping, and a critic $V$. A newly measured tile is passed
+  once through the frozen locator $f_\theta$, giving $P_i(s)$; the fused field
+  $P_A(s)\propto\min_{i\in A}P_i(s)$ is a consensus over the retained, informative tiles
+  (removing a tile undoes its evidence; re-enabling a measured tile is free). The reward is the
+  change $\Delta Q$ of a localisation score combining the MAP error and the probability mass
+  near the true source, minus a small per-action cost; the true source is used only for reward
+  and evaluation, never as policy input. Policy and critic are trained with PPO.
+  \emph{Bottom:} a test trajectory on scene 73469: the window grows from one tile into an
+  irregular region (top row, zoomed to the dashed square), and the fused field $P_{A_k}(s)$
+  concentrates toward the true source (white cross).}
+  \label{fig:rind-active}
+\end{figure*}

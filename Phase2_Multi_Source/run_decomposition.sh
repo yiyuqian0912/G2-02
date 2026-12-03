@@ -2,7 +2,7 @@
 set -euo pipefail
 ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 cd "$ROOT"
-echo 'RIND build: phase2-2026-11-04-best16-bounded-pairwise-oom-fix'
+echo 'RIND build: phase2-2026-11-10-r4-effective-layer-focus'
 task="${1:-}"
 shift || true
 case "$task" in install|bootstrap|prepare|index|train|evaluate|all) ;; *) echo 'Usage: run_decomposition.sh {install|bootstrap|prepare|index|train|evaluate|all} [--gpus auto|N] [--gpu-ids 2,3]' >&2; exit 2 ;; esac
@@ -106,7 +106,10 @@ masks_only="$("$python_bin" -c 'import sys; from train_decomposition import load
 if [[ "$masks_only" == 1 && ( "$task" == prepare || "$task" == all ) ]]; then
   extend_eval="$("$python_bin" -c 'import json,sys; print(int(bool(json.load(open(sys.argv[1])).get("evaluation_expansion"))))' "$config")"
   complex_append="$("$python_bin" -c 'import json,sys; print(int(bool(json.load(open(sys.argv[1])).get("training_expansion"))))' "$config")"
-  if [[ "$inventory_only" == 1 ]]; then
+  r4_focus="$("$python_bin" -c 'import json,sys; print(int(bool(json.load(open(sys.argv[1])).get("r4_focus"))))' "$config")"
+  if [[ "$r4_focus" == 1 ]]; then
+    echo 'R4 focus: use the configured new-only/full-replay training cohort; R1–4 evaluation fixed, R5+ excluded; candidate renders=0.'
+  elif [[ "$inventory_only" == 1 ]]; then
     echo 'Inventory only: metadata catalogue and counts; no model training or train-cache assembly.'
   elif [[ "$complex_append" == 1 ]]; then
     echo 'Appending unique complex training windows; validation/test frozen; local labels only; candidate renders=0.'

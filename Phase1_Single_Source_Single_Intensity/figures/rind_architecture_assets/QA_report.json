@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "original_server_file_hashes_verified": 72,
+  "scientific_arrays_and_panel_pngs_unchanged": true,
+  "student_predictions_traceable_to_actual_trained_checkpoint": true,
+  "teacher_student_matched_masks_pixel_identical": true,
+  "student_max_error_vs_float32_input": 1.637773960894151e-08,
+  "student_max_error_vs_float64_observation": 3.8317613193505906e-08,
+  "student_residual_nonnegative": true,
+  "normalized_max_fusion_max_abs_error": 0.0,
+  "active_observation_is_separate_single_source_prototype": true,
+  "original_server_QA": "provenance/server_QA_report.json"
+}

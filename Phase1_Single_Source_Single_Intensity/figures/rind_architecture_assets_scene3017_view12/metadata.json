@@ -1,0 +1,341 @@
+{
+  "schema": "rind-authentic-architecture-assets-v1",
+  "created_utc": "2026-11-13T00:07:17.545569+00:00",
+  "scene_id": 3017,
+  "view_id": 12,
+  "dataset_root": "/Users/yiyuqian0912/Desktop/G2-02/Phase2_Multi_Source/data/raw/phase2-multi-source",
+  "dataset_version": {
+    "dataset_name": "RIND adaptive additive",
+    "schema_version": 3,
+    "num_scenes": 10000,
+    "global_size": 1024,
+    "min_view_size": 16,
+    "view_capacity": 73,
+    "max_drivers": 4,
+    "candidate_capacity": 6,
+    "master_seed": 20260923,
+    "generation": {
+      "drivers": [
+        1,
+        4
+      ],
+      "min_logical_obstacles": 4,
+      "max_logical_obstacles": 16,
+      "max_primitives_per_scene": 48,
+      "config": {
+        "drivers": {
+          "min_count": 1,
+          "max_count": 4
+        },
+        "min_logical_obstacles": 4,
+        "max_logical_obstacles": 16,
+        "max_primitives_per_scene": 48,
+        "obstacle_generation": {
+          "single_primitive_probability": 0.6,
+          "compound_probability": 0.4
+        },
+        "primitive_family_probabilities": {
+          "rectangle": 0.25,
+          "ellipse": 0.15,
+          "triangle": 0.15,
+          "polygon": 0.45
+        },
+        "compound_probabilities": {
+          "l_shape": 0.18,
+          "t_shape": 0.18,
+          "u_shape": 0.18,
+          "cross": 0.12,
+          "dumbbell": 0.12,
+          "bent_wall": 0.1,
+          "irregular_cluster": 0.12
+        },
+        "rectangle": {
+          "axis_aligned_probability": 0.25,
+          "min_width": 32.0,
+          "max_width": 192.0,
+          "min_height": 32.0,
+          "max_height": 192.0
+        },
+        "ellipse": {
+          "min_diameter_x": 32.0,
+          "max_diameter_x": 192.0,
+          "min_diameter_y": 32.0,
+          "max_diameter_y": 192.0
+        },
+        "triangle": {
+          "min_scale": 32.0,
+          "max_scale": 192.0,
+          "min_area": 256.0
+        },
+        "polygon": {
+          "min_vertices": 5,
+          "max_vertices": 12,
+          "min_scale": 48.0,
+          "max_scale": 200.0,
+          "min_area": 384.0,
+          "concave_probability": 0.75
+        }
+      }
+    },
+    "cell_sampling": "cell-center",
+    "array_indexing": "yx",
+    "bit_order": "little",
+    "response_type": "additive-driver-intensity",
+    "view_boundary_rule": "half-open; split boundaries go right/bottom"
+  },
+  "dataset_manifest_sha256": "ed99427bb48183c0b9dd0f5f97349358befc9548f4fec9563a726b5c40b2893a",
+  "split": "validation",
+  "world_dimensions": [
+    1024,
+    1024
+  ],
+  "window": [
+    0,
+    640,
+    128
+  ],
+  "physical_source_count_K": 3,
+  "teacher_effective_layer_count_R": 3,
+  "student_predicted_layer_count": null,
+  "teacher_effective_strengths": [
+    0.26443101929125523,
+    0.7688754953811866,
+    0.7811878593592058
+  ],
+  "student_fitted_strengths": null,
+  "teacher": {
+    "status": "complete",
+    "reconstruction_max_error": 0.0,
+    "conflict_regions": 1,
+    "unknown_regions": 2,
+    "candidate_renders": 0,
+    "physical_single_source_checked": false
+  },
+  "teacher_physical_witness_diagnostic": [
+    {
+      "exact_generating_source_witness_indices": [
+        2
+      ],
+      "best_true_mask_iou": 1.0,
+      "physically_realizable_by_saved_source": true
+    },
+    {
+      "exact_generating_source_witness_indices": [
+        0
+      ],
+      "best_true_mask_iou": 1.0,
+      "physically_realizable_by_saved_source": true
+    },
+    {
+      "exact_generating_source_witness_indices": [
+        1
+      ],
+      "best_true_mask_iou": 1.0,
+      "physically_realizable_by_saved_source": true
+    }
+  ],
+  "teacher_reconstruction_max_error": 0.0,
+  "physical_teacher": {
+    "computed_for_export": true,
+    "implementation": "layered_residual._phase1_layers_from_one_uniform_pass",
+    "scene_id": 3017,
+    "view_id": 12,
+    "spacing": 16.0,
+    "temperature": 0.05,
+    "alpha": 1.0,
+    "beta": 0.0,
+    "boundary_lambda": 2.0,
+    "boundary_sigma": 1.0,
+    "requested_backend": "numba",
+    "resolved_backend": "numba",
+    "gpu_device": null,
+    "shadow_screening": {
+      "performed": true,
+      "enabled": true,
+      "rule": "reject candidate if its unit visibility is positive at any free observed-zero pixel",
+      "shadow_pixels": 3190,
+      "geometry_valid_candidates": 3659,
+      "retained_candidates": 2521,
+      "rejected_candidates": 1138,
+      "retained_fraction": 0.6889860617655097
+    },
+    "grid": {
+      "candidate_domain": "world_minus_window",
+      "quadtree_prior": false,
+      "source_location_scope": "outside_observation_window",
+      "world_size": 1024,
+      "window": [
+        0,
+        640,
+        128
+      ],
+      "bounds": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "boundary_rule": "half-open; terminal world edges included",
+      "candidate_spacing": 16.0,
+      "grid_origin": [
+        0.0,
+        0.0
+      ],
+      "grid_phase": "half_spacing_cell_centers",
+      "ordering": "row-major: y ascending, then x ascending",
+      "sampling_measure": "equal_mass_per_valid_uniform_grid_point",
+      "target_semantics": "fixed_window_world_discrete_compatibility",
+      "reference_positions_in_support": false
+    },
+    "elapsed_seconds": 5.284731041999294,
+    "physical_source_truth_used_as_target": false,
+    "probability_semantics": "discrete equal-prior Gibbs compatibility mass",
+    "single_source_realizability_check": "finite grid only; exact matches recorded, not continuous proof",
+    "minimum_physical_cost": [
+      0.14011717520342828,
+      0.00797298230219526,
+      0.0
+    ],
+    "exact_grid_matches": [
+      0,
+      0,
+      1
+    ],
+    "probability_sums_float64": [
+      0.9999999999999999,
+      0.9999999999999998,
+      1.0000000000000002
+    ]
+  },
+  "student_decomposition": {
+    "status": "unavailable",
+    "reason": "Actual current Phase2 sequential student checkpoint is not installed locally; archived metrics do not contain masks."
+  },
+  "student_localization": {
+    "status": "unavailable",
+    "reason": "Latest Phase1 100k localization checkpoint is not installed locally; historical weights are not silently substituted."
+  },
+  "aggregation_formula": "P_display(s)=max_r p_r(s)/sum_u max_r p_r(u); repository combine_layer_probabilities",
+  "aggregation_semantics": "source-hypothesis visualization, not an exact multisource joint posterior or source occupancy probability",
+  "coordinate_system": {
+    "array_indexing": "yx",
+    "x": "right",
+    "y": "down",
+    "origin": "top-left",
+    "candidate_centers": "(16*(column+0.5),16*(row+0.5))",
+    "raster_shape": [
+      64,
+      64
+    ]
+  },
+  "candidate_grid": {
+    "positions": "candidate_xy.npy",
+    "raster_indices": "grid_index.npy",
+    "query_mask": "candidate_query_mask.npy",
+    "valid_support": "B_localization_teacher/B2_valid_candidate_support.npy",
+    "queried_positions": 4032,
+    "teacher_valid_positions": 2521,
+    "missing_window_cells": "Unqueried and represented by zero mass in64x64 raster; use query mask to distinguish"
+  },
+  "visualization": {
+    "response_colormap": "magma",
+    "response_vmin": 0,
+    "response_vmax": 1.0333065146724418,
+    "probability_colormap": "viridis",
+    "probability_shared_vmin": 0,
+    "probability_shared_vmax": 0.03816396102801278,
+    "probability_quantity": "discrete probability mass, not density",
+    "explicit_log_view": "*_log.png: log1p(999*p/vmax)/log(1000), arrays unchanged",
+    "binary_mask_colors": {
+      "0": "black",
+      "1": "white",
+      "invalid_obstacle_rgb": [
+        185,
+        199,
+        212
+      ]
+    },
+    "rendering": "integer nearest pixel replication to >=1200px;600dpi; no smoothing or numeric interpolation",
+    "titles_labels_borders_colorbars": "none in panel PNGs; labels on contact sheet only"
+  },
+  "selection": {
+    "type": "outcome-inspected illustrative example, not representative performance evidence",
+    "procedure": "Outcome-inspected replacement for highly overlapping scene769/view26. Among installed first10k frozen best16 K>=3/R3/count3/shape3/conservation-accepted examples, selected validation3017/view12 retaining K3 with pairwise teacher IoU0.1847,0,0. Third layer covers3.60 percent of free pixels. Localization predictions were not used for this choice.",
+    "seed": 20261112,
+    "frozen_index": "/Users/yiyuqian0912/Desktop/G2-02/results/best16/mask_records.json",
+    "frozen_index_sha256": "05a784b631d7897c708aea9d9663f468b3c7eb4b4b078df298dec0d321a2a381",
+    "frozen_teacher_record": {
+      "scene_id": 3017,
+      "view_id": 12,
+      "size": 128,
+      "window": [
+        0.0,
+        640.0,
+        128.0
+      ],
+      "layer_count": 3,
+      "response_offset": 17234944,
+      "obstacle_offset": 2154368,
+      "mask_offset": 4066688,
+      "intensities": [
+        0.26443101929125523,
+        0.7688754953811866,
+        0.7811878593592058
+      ]
+    },
+    "archived_student_evaluation_row": {
+      "scene_id": 3017,
+      "view_id": 12,
+      "size": 128,
+      "layer_count": 3,
+      "predicted_count": 3,
+      "count_correct": true,
+      "shape_correct": 3,
+      "layers": 3,
+      "constraint_accepted": true,
+      "max_abs_conservation_error": 1.637773960894151e-08,
+      "roundoff_tolerance": 9.85437850431481e-07,
+      "executed_layers": 3
+    },
+    "evaluation_rows": "/Users/yiyuqian0912/Desktop/G2-02/results/best16/evaluation/seed_0/validation_primary_metrics_windows.jsonl.gz",
+    "evaluation_rows_sha256": "23a6dee9850b1c15a79b7c6cbd5f0133403fb3b3c11ee8b83bbe03d1ae0ae997",
+    "critical_note": "Saved rowmetrics are evidence of a past evaluation only; never converted into images."
+  },
+  "active_observation": {
+    "status": "not_requested"
+  },
+  "unavailable_outputs": [
+    {
+      "panels": [
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "reason": "Actual current Phase2 sequential student checkpoint is not installed locally; archived metrics do not contain masks."
+    }
+  ],
+  "source_code_sha256": {
+    "Phase1_Single_Source_Single_Intensity/scripts/export_architecture_assets.py": "be024e553b1ef32abb9ef235b169b13b8e0b41f09e65df3ae6448de75da4a52a",
+    "Phase1_Single_Source_Single_Intensity/scripts/rind_assets_decomposition.py": "a36cce07f81029bcd9da907184af0526e08d1b4dee330fad61545743d49b6378",
+    "Phase1_Single_Source_Single_Intensity/scripts/rind_assets_localization.py": "85354c12442ab036784d841b6740d857caa34b6a0c03bee6df975e5f48e1a47a",
+    "Phase1_Single_Source_Single_Intensity/scripts/rind_assets_rl.py": "d4f169dc39602c31595dedb5418c481717e9ab73379b00866ca70350f62608cd",
+    "Phase2_Multi_Source/research/implicit_slots/mask_only_data.py": "db0b520575e6069923cd2663996cef44b0753c59169e8ecf736571c6cdb3f4a6",
+    "Phase2_Multi_Source/research/implicit_slots/sequential_count_shape.py": "126be4f971d071eab10ab40b3056cfa8ee224ab1f5921aec9808c504c25693ea",
+    "Phase2_Multi_Source/research/implicit_slots/sequential_objective.py": "6dc04a9afe662772c61411e3d7e55660ea416fbceef46212d5a04b273ffac3f9",
+    "Phase1_Single_Source_Single_Intensity/src/rind_phase1/physics.py": "e25760b8bee667bc40bcd5eee32646964ffe020626a3fa087e8e23aac38dbc3d",
+    "Phase1_Single_Source_Single_Intensity/src/rind_phase1/teacher.py": "4d4b65e48eaf342a017cdc031efe5bfd590989e5771491bbcdb0930b6ddf1b8f",
+    "Phase1_Single_Source_Single_Intensity/src/rind_phase1/search.py": "b84dd5d7920d5bea64e4e79357dcd5403434b9ae50f49b8c362134958725c33e",
+    "Phase2_Multi_Source/src/rind_phase2/data.py": "8b2204d7be220ac48b4fe0479f6d7ec608249727fe42b8588c82183b0d907003",
+    "Phase2_Multi_Source/src/rind_phase2/physics.py": "b5a825e195cdd37bee54c719de10a7367c0671f99aba60c9aa39b3abf38fe684",
+    "Phase2_Multi_Source/research/layered_residual/layered_residual.py": "c93e89aaaa584c9c3081d567d1d476a91ea823d7c847603f546cdd1f38e2957e",
+    "Phase2_Multi_Source/vendor/rind-dataset/rind_dataset/render.py": "690aad4961553e04ca1ecacef0ae18c1a613a44edea905be389e410893f3fb8b",
+    "Phase2_Multi_Source/vendor/rind-dataset/rind_dataset/constants.py": "e1bce72c3c0a31a3357bfc54fe0ab5275047d0771f6adb44928c72216acc3385",
+    "Phase2_Multi_Source/vendor/rind-dataset/rind_dataset/__init__.py": "5db147aaa43beffd683f3b56cda1ddaef8612b52bd21d34cd6f3ed0adf2d0dc1",
+    "Phase2_Multi_Source/vendor/rind-dataset/rind_dataset/runtime.py": "6d86de374c52479a337b5a5f7836f33f44fc38b64983965fbf9d933f82a34603",
+    "Phase2_Multi_Source/vendor/rind-dataset/rind_dataset/browser.py": "115886f6c954904f01de43f491d6c2caffdc498a77360f57a73b83b20d978e4e",
+    "Phase2_Multi_Source/vendor/rind-dataset/rind_dataset/dataset.py": "507881cf4d404674fdeae4d789301a90e66fc4b9eae2bcaa348943d00784d4b6",
+    "Phase2_Multi_Source/vendor/rind-dataset/rind_dataset/geometry.py": "f1ffc7d205e4bc8440fa93c50d01970af570c554685f2f7b002baeae7fb0d230"
+  },
+  "elapsed_seconds": 7.260839041000509,
+  "training_performed": false
+}

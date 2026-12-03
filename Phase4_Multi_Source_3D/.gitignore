@@ -1,0 +1,2 @@
+# Dedicated local visualization environment; never a dataset-generation environment.
+.viewer-venv/

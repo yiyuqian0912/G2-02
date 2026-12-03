@@ -1,0 +1,6785 @@
+{
+  "schema": "rind-authentic-architecture-assets-v1",
+  "created_utc": "2026-11-13T00:10:12.073048+00:00",
+  "scene_id": 3017,
+  "view_id": 12,
+  "dataset_root": "/home/qq/yiyu/RIND_Phase2_Training_Minimal/Phase2_Multi_Source/data/raw/phase2-merged-110k",
+  "dataset_version": {
+    "schema_version": 3,
+    "dataset_layout": "rind-virtual-union-v1",
+    "dataset_name": "RIND virtual appended multi-source dataset",
+    "num_scenes": 110000,
+    "global_size": 1024,
+    "response_type": "additive-driver-intensity",
+    "cell_sampling": "cell-center",
+    "array_indexing": "yx",
+    "bit_order": "little",
+    "driver_strength_mode": "uniform-0-1",
+    "components": [
+      {
+        "root": "/home/qq/yiyu/RIND_Phase2_Training_Minimal/Phase2_Multi_Source/data/raw/phase2-multi-source",
+        "num_scenes": 10000,
+        "manifest_sha256": "ed99427bb48183c0b9dd0f5f97349358befc9548f4fec9563a726b5c40b2893a",
+        "driver_strength_mode": "uniform-0-1",
+        "view_sampling": "source-free-quadtree"
+      },
+      {
+        "root": "/home/qq/yiyu/RIND_Phase2_Training_Minimal/Phase2_Multi_Source/data/raw/phase2-random-strength-100k",
+        "num_scenes": 100000,
+        "manifest_sha256": "a04a3367d1e1b44b48205b9fd65ef1d935e3104b4aa353a04bdbd05228df01d5",
+        "driver_strength_mode": "uniform-0-1",
+        "view_sampling": "random-informative"
+      }
+    ],
+    "old_scene_ids_preserved": true,
+    "new_scene_offset": 10000,
+    "geometry_group_split": true
+  },
+  "dataset_manifest_sha256": "83391c5b7f243381bfad31c7675402427dc4729e411d7951799a8919515d2662",
+  "split": "validation",
+  "world_dimensions": [
+    1024,
+    1024
+  ],
+  "window": [
+    0,
+    640,
+    128
+  ],
+  "physical_source_count_K": 3,
+  "teacher_effective_layer_count_R": 3,
+  "student_predicted_layer_count": 3,
+  "teacher_effective_strengths": [
+    0.26443101929125523,
+    0.7688754953811866,
+    0.7811878593592058
+  ],
+  "student_fitted_strengths": [
+    0.7688754633204415,
+    0.26443101613356973,
+    0.7811878210415926
+  ],
+  "teacher": {
+    "status": "complete",
+    "reconstruction_max_error": 0.0,
+    "conflict_regions": 1,
+    "unknown_regions": 2,
+    "candidate_renders": 0,
+    "physical_single_source_checked": false
+  },
+  "teacher_physical_witness_diagnostic": [
+    {
+      "exact_generating_source_witness_indices": [
+        2
+      ],
+      "best_true_mask_iou": 1.0,
+      "physically_realizable_by_saved_source": true
+    },
+    {
+      "exact_generating_source_witness_indices": [
+        0
+      ],
+      "best_true_mask_iou": 1.0,
+      "physically_realizable_by_saved_source": true
+    },
+    {
+      "exact_generating_source_witness_indices": [
+        1
+      ],
+      "best_true_mask_iou": 1.0,
+      "physically_realizable_by_saved_source": true
+    }
+  ],
+  "teacher_reconstruction_max_error": 0.0,
+  "physical_teacher": {
+    "computed_for_export": true,
+    "implementation": "layered_residual._phase1_layers_from_one_uniform_pass",
+    "scene_id": 3017,
+    "view_id": 12,
+    "spacing": 16.0,
+    "temperature": 0.05,
+    "alpha": 1.0,
+    "beta": 0.0,
+    "boundary_lambda": 2.0,
+    "boundary_sigma": 1.0,
+    "requested_backend": "cuda",
+    "resolved_backend": "cuda",
+    "gpu_device": "cuda:0",
+    "shadow_screening": {
+      "performed": true,
+      "enabled": true,
+      "rule": "reject candidate if its unit visibility is positive at any free observed-zero pixel",
+      "shadow_pixels": 3190,
+      "geometry_valid_candidates": 3659,
+      "retained_candidates": 2521,
+      "rejected_candidates": 1138,
+      "retained_fraction": 0.6889860617655097
+    },
+    "grid": {
+      "candidate_domain": "world_minus_window",
+      "quadtree_prior": false,
+      "source_location_scope": "outside_observation_window",
+      "world_size": 1024,
+      "window": [
+        0,
+        640,
+        128
+      ],
+      "bounds": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "boundary_rule": "half-open; terminal world edges included",
+      "candidate_spacing": 16.0,
+      "grid_origin": [
+        0.0,
+        0.0
+      ],
+      "grid_phase": "half_spacing_cell_centers",
+      "ordering": "row-major: y ascending, then x ascending",
+      "sampling_measure": "equal_mass_per_valid_uniform_grid_point",
+      "target_semantics": "fixed_window_world_discrete_compatibility",
+      "reference_positions_in_support": false
+    },
+    "elapsed_seconds": 11.10899919300573,
+    "physical_source_truth_used_as_target": false,
+    "probability_semantics": "discrete equal-prior Gibbs compatibility mass",
+    "single_source_realizability_check": "finite grid only; exact matches recorded, not continuous proof",
+    "minimum_physical_cost": [
+      0.14011717520342828,
+      0.007972982302195208,
+      6.837030181170236e-18
+    ],
+    "exact_grid_matches": [
+      0,
+      0,
+      0
+    ],
+    "probability_sums_float64": [
+      0.9999999999999999,
+      1.0,
+      1.0
+    ]
+  },
+  "student_decomposition": {
+    "checkpoint_path": "/home/qq/yiyu/RIND_Phase2_Training_Minimal/Phase2_Multi_Source/outputs/masks_implicit_v6_best16/diagnostics/.checkpoint_snapshots/0553bf936fb1b061781689822a2edd43f94e3c3227c6062746b6ccf9d9c4fd0d/model.pt",
+    "checkpoint_sha256": "ae65d458d707dda3dc58a92a190192f3918297c7a94230067a0fedebcbf0f7c3",
+    "checkpoint_epoch": 46,
+    "architecture": "sequential_count_shape_v6",
+    "checkpoint_signature": "9523d1e5b87c2eef8be43bf4a50335f18c72d4f8f93ab6172769154c0130038d",
+    "predicted_count": 3,
+    "executed_nonzero_layers": 3,
+    "constraint_accepted": true,
+    "constraint_verified": true,
+    "max_abs_reconstruction_error_against_model_input_float32": 1.637773960894151e-08,
+    "constraint_tolerance": 9.85437850431481e-07,
+    "minimum_residual": 0.0,
+    "model_input_dtype": "float32",
+    "device": "cuda:0",
+    "amp_dtype": "bfloat16",
+    "seed": 20261112,
+    "teacher_inputs_used_by_forward": false,
+    "prediction_order": "native student order; no post-inference layer reordering",
+    "matching_protocol": "enabled-shape-only-empty-padding-compacted-v2",
+    "matching": [
+      {
+        "teacher_index_zero_based": 0,
+        "student_slot_zero_based": 1,
+        "student_enabled": true,
+        "iou": 1.0
+      },
+      {
+        "teacher_index_zero_based": 1,
+        "student_slot_zero_based": 0,
+        "student_enabled": true,
+        "iou": 1.0
+      },
+      {
+        "teacher_index_zero_based": 2,
+        "student_slot_zero_based": 2,
+        "student_enabled": true,
+        "iou": 1.0
+      }
+    ],
+    "single_source_realizability_checked": false,
+    "status": "accepted"
+  },
+  "student_localization": {
+    "path": "/home/qq/yiyu/RIND_Phase2_Training_Minimal/Phase1_Single_Source_Single_Intensity/outputs/experiments/phase1_100k_multiscale_h20_memmap/response/seed_0/best.pt",
+    "sha256": "dae5e001acda9f93d4375657df3728d5953123b5d689e3e7d40578f5d29ef616",
+    "epoch": 18,
+    "model_config": {
+      "hidden": 384,
+      "fourier_frequencies": 6,
+      "coordinate_scale": 1024.0,
+      "use_obstacle": false,
+      "pixel_coordinates": true,
+      "normalization_support": "world",
+      "architecture": "multiscale_boundary",
+      "attention_heads": 8
+    },
+    "parameters": 20030020,
+    "interface_version": "phase1-v1",
+    "normalization_support": "world",
+    "candidate_count": 4032,
+    "normalization_count": 4032,
+    "candidate_chunk": 256,
+    "model_input": "unchanged unit binary mask",
+    "probability_semantics": "discrete mass on supplied candidate grid",
+    "probability_sums_float64": [
+      1.0,
+      0.9999999999999993,
+      1.0000000000000007
+    ],
+    "energy_dtype": "float32",
+    "normalization_dtype": "float64",
+    "arrays_postprocessed": false,
+    "map_coordinates": [
+      [
+        264.0,
+        696.0
+      ],
+      [
+        152.0,
+        728.0
+      ],
+      [
+        232.0,
+        408.0
+      ]
+    ],
+    "map_distance_to_nearest_true_source_evaluation_only": [
+      224.30315045639003,
+      199.16342679187628,
+      175.3593668529161
+    ],
+    "teacher_matched_layer_metrics": [
+      {
+        "teacher_index_zero_based": 0,
+        "student_slot_zero_based": 1,
+        "mask_iou": 1.0,
+        "distribution_metrics": {
+          "cross_entropy": 9.020224024609782,
+          "teacher_entropy": 7.768909791837633,
+          "student_entropy": 7.7564173697881404,
+          "forward_kl": 1.251314232772149,
+          "uniform_cross_entropy": 8.302017809751204,
+          "available_information_vs_uniform": 0.5331080179135714,
+          "gain_over_uniform": -0.7182062148585775,
+          "normalized_information_recovery": -1.3472058020613273,
+          "perplexity": 8268.629250229424,
+          "perplexity_reduction_vs_uniform": 0.48762616849559737,
+          "jensen_shannon": 0.3243925169862423,
+          "total_variation": 0.6510914695496803,
+          "overlap": 0.34890853045031966,
+          "squared_l2_distance": 0.000870562128222334,
+          "bhattacharyya_coefficient": 0.5733791322516869,
+          "hellinger_distance": 0.6531622063073713,
+          "cosine_similarity": 0.2607216312377736,
+          "student_mass_on_teacher_valid_candidates": 0.3783841884504138,
+          "student_mass_on_teacher_invalid_candidates": 0.6216158115495857,
+          "top1_grid_agreement": 0.0,
+          "teacher_peak_probability": 0.002450790771299181,
+          "student_peak_probability": 0.003227781500806536,
+          "student_probability_at_teacher_peak": 0.0001042144660461592,
+          "teacher_probability_at_student_peak": 0.0,
+          "teacher_peak_rank_in_student": 2868.0,
+          "reciprocal_rank_of_teacher_peak": 0.0003486750348675035,
+          "student_peak_rank_in_teacher": 3125.0,
+          "peak_coordinate_distance": 300.61270764889497,
+          "probability_mean_coordinate_distance": 286.97284604434697,
+          "student_mass_on_teacher_50pct_set": 0.1301401761431493,
+          "teacher_50pct_set_fraction": 0.283234126984127,
+          "teacher_mass_on_student_50pct_set": 0.03109169810158802,
+          "student_50pct_set_fraction": 0.13516865079365079,
+          "support_precision_50": 0.13577981651376148,
+          "support_recall_50": 0.03763987792472025,
+          "support_dice_50": 0.05894066109119873,
+          "support_iou_50": 0.030365203118588428,
+          "student_mass_in_teacher_region_50": 0.2964008102585886,
+          "teacher_mass_in_student_region_50": 0.031091698101588017,
+          "teacher_region_fraction_50": 0.48759920634920634,
+          "student_region_fraction_50": 0.13516865079365079,
+          "student_mass_on_teacher_90pct_set": 0.3215378368490429,
+          "teacher_90pct_set_fraction": 0.5324900793650794,
+          "teacher_mass_on_student_90pct_set": 0.5517220167209542,
+          "student_90pct_set_fraction": 0.6227678571428571,
+          "support_precision_90": 0.4922341696535245,
+          "support_recall_90": 0.5748837209302325,
+          "support_dice_90": 0.5303582922119717,
+          "support_iou_90": 0.3608759124087591,
+          "student_mass_in_teacher_region_90": 0.32191843470693005,
+          "teacher_mass_in_student_region_90": 0.5517220167209542,
+          "teacher_region_fraction_90": 0.533234126984127,
+          "student_region_fraction_90": 0.6227678571428571,
+          "student_mass_on_teacher_95pct_set": 0.33646954253983147,
+          "teacher_95pct_set_fraction": 0.5652281746031746,
+          "teacher_mass_on_student_95pct_set": 0.7106585806438814,
+          "student_95pct_set_fraction": 0.7299107142857143,
+          "support_precision_95": 0.5429833503227999,
+          "support_recall_95": 0.7011847301448003,
+          "support_dice_95": 0.6120260436614324,
+          "support_iou_95": 0.4409492273730684,
+          "student_mass_in_teacher_region_95": 0.33646954253983147,
+          "teacher_mass_in_student_region_95": 0.7106585806438814,
+          "teacher_region_fraction_95": 0.5652281746031746,
+          "student_region_fraction_95": 0.7299107142857143,
+          "top_10_overlap_fraction": 0.0,
+          "top_10_jaccard": 0.0,
+          "top_100_overlap_fraction": 0.0,
+          "top_100_jaccard": 0.0
+        }
+      },
+      {
+        "teacher_index_zero_based": 1,
+        "student_slot_zero_based": 0,
+        "mask_iou": 1.0,
+        "distribution_metrics": {
+          "cross_entropy": 7.069912526704957,
+          "teacher_entropy": 5.185757213520462,
+          "student_entropy": 7.218895692559289,
+          "forward_kl": 1.884155313184495,
+          "uniform_cross_entropy": 8.302017809751204,
+          "available_information_vs_uniform": 3.1162605962307417,
+          "gain_over_uniform": 1.2321052830462467,
+          "normalized_information_recovery": 0.39537941227910584,
+          "perplexity": 1176.045157204722,
+          "perplexity_reduction_vs_uniform": 3.4284397799685173,
+          "jensen_shannon": 0.40576500904949797,
+          "total_variation": 0.7500002976545043,
+          "overlap": 0.24999970234549573,
+          "squared_l2_distance": 0.016291933601176978,
+          "bhattacharyya_coefficient": 0.4803339869425328,
+          "hellinger_distance": 0.7208786396179784,
+          "cosine_similarity": 0.3582757968771396,
+          "student_mass_on_teacher_valid_candidates": 0.39206677181889954,
+          "student_mass_on_teacher_invalid_candidates": 0.6079332281811005,
+          "top1_grid_agreement": 0.0,
+          "teacher_peak_probability": 0.038163961028012804,
+          "student_peak_probability": 0.004650756250580959,
+          "student_probability_at_teacher_peak": 0.0014513035200539705,
+          "teacher_probability_at_student_peak": 0.030923435523149318,
+          "teacher_peak_rank_in_student": 155.0,
+          "reciprocal_rank_of_teacher_peak": 0.0064516129032258064,
+          "student_peak_rank_in_teacher": 10.0,
+          "peak_coordinate_distance": 681.2694033934006,
+          "probability_mean_coordinate_distance": 102.5550246002459,
+          "student_mass_on_teacher_50pct_set": 0.03850770311025107,
+          "teacher_50pct_set_fraction": 0.004216269841269841,
+          "teacher_mass_on_student_50pct_set": 0.7615662606933019,
+          "student_50pct_set_fraction": 0.07043650793650794,
+          "support_precision_50": 0.05985915492957746,
+          "support_recall_50": 1.0,
+          "support_dice_50": 0.11295681063122924,
+          "support_iou_50": 0.05985915492957746,
+          "student_mass_in_teacher_region_50": 0.03850770311025107,
+          "teacher_mass_in_student_region_50": 0.7615662606933018,
+          "teacher_region_fraction_50": 0.004216269841269841,
+          "student_region_fraction_50": 0.07043650793650794,
+          "student_mass_on_teacher_90pct_set": 0.2358695003548793,
+          "teacher_90pct_set_fraction": 0.3350694444444444,
+          "teacher_mass_on_student_90pct_set": 0.8261906860250773,
+          "student_90pct_set_fraction": 0.3400297619047619,
+          "support_precision_90": 0.39314369073668853,
+          "support_recall_90": 0.23547400611620795,
+          "support_dice_90": 0.29453551912568304,
+          "support_iou_90": 0.17270105735341237,
+          "student_mass_in_teacher_region_90": 0.38542392981563617,
+          "teacher_mass_in_student_region_90": 0.8261906860250774,
+          "teacher_region_fraction_90": 0.5677083333333334,
+          "student_region_fraction_90": 0.3400297619047619,
+          "student_mass_on_teacher_95pct_set": 0.29118896362100644,
+          "teacher_95pct_set_fraction": 0.4771825396825397,
+          "teacher_mass_on_student_95pct_set": 0.8599653087919988,
+          "student_95pct_set_fraction": 0.4732142857142857,
+          "support_precision_95": 0.47431865828092246,
+          "support_recall_95": 0.39536915683704676,
+          "support_dice_95": 0.4312604241124613,
+          "support_iou_95": 0.27490886998784936,
+          "student_mass_in_teacher_region_95": 0.38542392981563617,
+          "teacher_mass_in_student_region_95": 0.8599653087919987,
+          "teacher_region_fraction_95": 0.5677083333333334,
+          "student_region_fraction_95": 0.4732142857142857,
+          "top_10_overlap_fraction": 0.2,
+          "top_10_jaccard": 0.1111111111111111,
+          "top_100_overlap_fraction": 0.29,
+          "top_100_jaccard": 0.1695906432748538
+        }
+      },
+      {
+        "teacher_index_zero_based": 2,
+        "student_slot_zero_based": 2,
+        "mask_iou": 1.0,
+        "distribution_metrics": {
+          "cross_entropy": 8.24079503354382,
+          "teacher_entropy": 7.78986580852736,
+          "student_entropy": 8.159661821621148,
+          "forward_kl": 0.45092922501646004,
+          "uniform_cross_entropy": 8.302017809751204,
+          "available_information_vs_uniform": 0.5121520012238436,
+          "gain_over_uniform": 0.06122277620738359,
+          "normalized_information_recovery": 0.11954024598378024,
+          "perplexity": 3792.554317791875,
+          "perplexity_reduction_vs_uniform": 1.0631357291535206,
+          "jensen_shannon": 0.13056582802526145,
+          "total_variation": 0.30942142605956513,
+          "overlap": 0.6905785739404349,
+          "squared_l2_distance": 0.0001371256915009348,
+          "bhattacharyya_coefficient": 0.8251534194455835,
+          "hellinger_distance": 0.41814660174921486,
+          "cosine_similarity": 0.8206536133399412,
+          "student_mass_on_teacher_valid_candidates": 0.7265374209003779,
+          "student_mass_on_teacher_invalid_candidates": 0.2734625790996227,
+          "top1_grid_agreement": 0.0,
+          "teacher_peak_probability": 0.00075899083854049,
+          "student_peak_probability": 0.000871620949336257,
+          "student_probability_at_teacher_peak": 0.0005773492920726109,
+          "teacher_probability_at_student_peak": 0.0005783954319357843,
+          "teacher_peak_rank_in_student": 42.0,
+          "reciprocal_rank_of_teacher_peak": 0.023809523809523808,
+          "student_peak_rank_in_teacher": 16.0,
+          "peak_coordinate_distance": 57.688820407423826,
+          "probability_mean_coordinate_distance": 103.00011412139365,
+          "student_mass_on_teacher_50pct_set": 0.37773664829558107,
+          "teacher_50pct_set_fraction": 0.2904265873015873,
+          "teacher_mass_on_student_50pct_set": 0.49886222444213946,
+          "student_50pct_set_fraction": 0.32936507936507936,
+          "support_precision_50": 0.8034638554216867,
+          "support_recall_50": 0.5030645921735031,
+          "support_dice_50": 0.618730066685996,
+          "support_iou_50": 0.44794290512174645,
+          "student_mass_in_teacher_region_50": 0.6271518555658203,
+          "teacher_mass_in_student_region_50": 0.4988622244421394,
+          "teacher_region_fraction_50": 0.5260416666666666,
+          "student_region_fraction_50": 0.32936507936507936,
+          "student_mass_on_teacher_90pct_set": 0.6294495577050546,
+          "teacher_90pct_set_fraction": 0.5275297619047619,
+          "teacher_mass_on_student_90pct_set": 0.8597679334071974,
+          "student_90pct_set_fraction": 0.7284226190476191,
+          "support_precision_90": 0.6281920326864147,
+          "support_recall_90": 0.8585388552815263,
+          "support_dice_90": 0.7255210381439245,
+          "support_iou_90": 0.5692687442147485,
+          "student_mass_in_teacher_region_90": 0.6361215687696127,
+          "teacher_mass_in_student_region_90": 0.8597679334071973,
+          "teacher_region_fraction_90": 0.5329861111111112,
+          "student_region_fraction_90": 0.7284226190476191,
+          "student_mass_on_teacher_95pct_set": 0.6665287619142978,
+          "teacher_95pct_set_fraction": 0.5575396825396826,
+          "teacher_mass_on_student_95pct_set": 0.8984979892031617,
+          "student_95pct_set_fraction": 0.8075396825396826,
+          "support_precision_95": 0.6203931203931204,
+          "support_recall_95": 0.8985765124555161,
+          "support_dice_95": 0.7340116279069767,
+          "support_iou_95": 0.5797933409873708,
+          "student_mass_in_teacher_region_95": 0.6665287619142978,
+          "teacher_mass_in_student_region_95": 0.8984979892031617,
+          "teacher_region_fraction_95": 0.5575396825396826,
+          "student_region_fraction_95": 0.8075396825396826,
+          "top_10_overlap_fraction": 0.3,
+          "top_10_jaccard": 0.17647058823529413,
+          "top_100_overlap_fraction": 0.46,
+          "top_100_jaccard": 0.2987012987012987
+        }
+      }
+    ],
+    "metric_implementation": "/home/qq/yiyu/RIND_Phase2_Training_Minimal/Phase2_Multi_Source/research/layered_residual/evaluate_metrics.py"
+  },
+  "aggregation_formula": "P_display(s)=max_r p_r(s)/sum_u max_r p_r(u); repository combine_layer_probabilities",
+  "aggregation_semantics": "source-hypothesis visualization, not an exact multisource joint posterior or source occupancy probability",
+  "coordinate_system": {
+    "array_indexing": "yx",
+    "x": "right",
+    "y": "down",
+    "origin": "top-left",
+    "candidate_centers": "(16*(column+0.5),16*(row+0.5))",
+    "raster_shape": [
+      64,
+      64
+    ]
+  },
+  "candidate_grid": {
+    "positions": "candidate_xy.npy",
+    "raster_indices": "grid_index.npy",
+    "query_mask": "candidate_query_mask.npy",
+    "valid_support": "B_localization_teacher/B2_valid_candidate_support.npy",
+    "queried_positions": 4032,
+    "teacher_valid_positions": 2521,
+    "missing_window_cells": "Unqueried and represented by zero mass in64x64 raster; use query mask to distinguish"
+  },
+  "visualization": {
+    "response_colormap": "magma",
+    "response_vmin": 0,
+    "response_vmax": 1.0333065146724418,
+    "probability_colormap": "viridis",
+    "probability_shared_vmin": 0,
+    "probability_shared_vmax": 0.038163961028012804,
+    "probability_quantity": "discrete probability mass, not density",
+    "explicit_log_view": "*_log.png: log1p(999*p/vmax)/log(1000), arrays unchanged",
+    "binary_mask_colors": {
+      "0": "black",
+      "1": "white",
+      "invalid_obstacle_rgb": [
+        185,
+        199,
+        212
+      ]
+    },
+    "rendering": "integer nearest pixel replication to >=1200px;600dpi; no smoothing or numeric interpolation",
+    "titles_labels_borders_colorbars": "none in panel PNGs; labels on contact sheet only"
+  },
+  "selection": {
+    "type": "outcome-inspected illustrative example, not representative performance evidence",
+    "procedure": "Outcome-inspected illustration replacing highly overlapping scene769/view26. Among installed first10k frozen best16 cases with K>=3, R=3, predicted3, all3 shapes correct and conservation accepted, choose scene3017/view12: K3, teacher pairwise IoU0.1847/0/0; all three masks have exact saved-source witnesses. Third layer covers3.60% of free pixels. No localization probabilities were used to select this replacement.",
+    "seed": 20261112,
+    "frozen_index": "/home/qq/yiyu/RIND_Phase2_Training_Minimal/Phase2_Multi_Source/outputs/masks_implicit_v6_best16/mask_records.json",
+    "frozen_index_sha256": "05a784b631d7897c708aea9d9663f468b3c7eb4b4b078df298dec0d321a2a381",
+    "frozen_teacher_record": {
+      "scene_id": 3017,
+      "view_id": 12,
+      "size": 128,
+      "window": [
+        0.0,
+        640.0,
+        128.0
+      ],
+      "layer_count": 3,
+      "response_offset": 17234944,
+      "obstacle_offset": 2154368,
+      "mask_offset": 4066688,
+      "intensities": [
+        0.26443101929125523,
+        0.7688754953811866,
+        0.7811878593592058
+      ]
+    },
+    "archived_student_evaluation_row": {
+      "scene_id": 3017,
+      "view_id": 12,
+      "size": 128,
+      "layer_count": 3,
+      "predicted_count": 3,
+      "count_correct": true,
+      "shape_correct": 3,
+      "layers": 3,
+      "constraint_accepted": true,
+      "max_abs_conservation_error": 1.637773960894151e-08,
+      "roundoff_tolerance": 9.85437850431481e-07,
+      "executed_layers": 3
+    },
+    "evaluation_rows": "/home/qq/yiyu/RIND_Phase2_Training_Minimal/Phase2_Multi_Source/outputs/masks_implicit_v6_best16/evaluation/seed_0/validation_primary_metrics_windows.jsonl.gz",
+    "evaluation_rows_sha256": "23a6dee9850b1c15a79b7c6cbd5f0133403fb3b3c11ee8b83bbe03d1ae0ae997",
+    "critical_note": "Saved rowmetrics are evidence of a past evaluation only; never converted into images."
+  },
+  "active_observation": {
+    "status": "exported_saved_single_source_prototype",
+    "separate_from_multisource_A_B_C": true,
+    "scene_id": 73469,
+    "physical_source_count": 1,
+    "dataset_root_recorded": "/home/qq/yiyu/RIND_Phase2_Training_Minimal/Phase1_Single_Source_Single_Intensity/data/raw/phase1-single-source-100k",
+    "dataset_manifest_sha256": "ca8f3bc836662c28d27756b0cbb8d7f7afc76115446f2f84a3a26a74cdd21051",
+    "split": [
+      "test"
+    ],
+    "world_size": [
+      1024,
+      1024
+    ],
+    "native_tile_size": 16,
+    "candidate_grid_shape": [
+      64,
+      64
+    ],
+    "candidate_spacing": 16.0,
+    "candidate_coordinates": "(x,y)=(spacing*(column+0.5),spacing*(row+0.5)); row-major; y increases down",
+    "seed": 20261106,
+    "algorithm": "PPO, saved frontier16 prototype",
+    "policy_checkpoint": {
+      "snapshot": "/home/qq/yiyu/RIND_Phase2_Training_Minimal/Phase1_Single_Source_Single_Intensity/outputs/active_rl/single_source_rl_frontier16_minimum_full/evaluation/policy_snapshots/1728c3cd8695e79d8062cb116737fc382ac2b52fe64231836a7ba22284dfbe13.pt",
+      "sha256": "1728c3cd8695e79d8062cb116737fc382ac2b52fe64231836a7ba22284dfbe13",
+      "update": 4320,
+      "training_scene_coverage": {
+        "training_scenes": 80000,
+        "started_unique_scenes": 80000,
+        "completed_unique_scenes": 80000,
+        "scenes_reaching_target": 80000,
+        "completed_episodes": 80046,
+        "required_visits": 1,
+        "minimum_completed_visits": 1,
+        "coverage_complete": true
+      }
+    },
+    "phase1_checkpoint": {
+      "path": "/home/qq/yiyu/RIND_Phase2_Training_Minimal/Phase1_Single_Source_Single_Intensity/outputs/experiments/phase1_100k_multiscale_h20_memmap/response/seed_0/best.pt",
+      "sha256": "dae5e001acda9f93d4375657df3728d5953123b5d689e3e7d40578f5d29ef616",
+      "epoch": 18
+    },
+    "source_position_for_evaluation_only": [
+      369.74721297476276,
+      233.04890479349956
+    ],
+    "original_source_files": [
+      {
+        "path": "/Users/yiyuqian0912/Desktop/G2-02/results/single_source_rl_frontier16_minimum_full/figures/scene73469_b65536_ppo.html",
+        "sha256": "fadaeb3c399a76686a80933c55c2aebabfdf398c4384b7f5fafcaa2fcef94188"
+      },
+      {
+        "path": "/Users/yiyuqian0912/Desktop/G2-02/results/single_source_rl_frontier16_minimum_full/figures/scene73469_b65536_ppo.json",
+        "sha256": "fedfd067fc8fa3ee89c3fab6ff4d740fdf773f759f168293f1d289385c27bcc4"
+      },
+      {
+        "path": "/Users/yiyuqian0912/Desktop/G2-02/results/single_source_rl_frontier16_minimum_full/protocol.json",
+        "sha256": "5e46aaf290526068c38e24f6c6ff3b24e54105058814e415a23a84946a741149"
+      },
+      {
+        "path": "/Users/yiyuqian0912/Desktop/G2-02/results/single_source_rl_frontier16_minimum_full/evaluation/metrics.json",
+        "sha256": "562709685d9d6cac2d29ae69be22dab7c1e0eb1eaed938d809a2a36dfc156de8"
+      }
+    ],
+    "selection": "One of three pre-existing saved test illustrations. Scene73469 selected after inspecting outcomes for an interpretable example; not representative performance evidence.",
+    "observation_budget_unit": "Unique acquired native pixels, initial observation included",
+    "budget": 65536,
+    "steps": 256,
+    "history": [
+      {
+        "action": "initial",
+        "window": [
+          960,
+          896,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 256
+      },
+      {
+        "action": "tile_3580",
+        "window": [
+          960,
+          880,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 512
+      },
+      {
+        "action": "tile_3579",
+        "window": [
+          944,
+          880,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 768
+      },
+      {
+        "action": "tile_3516",
+        "window": [
+          960,
+          864,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 1024
+      },
+      {
+        "action": "tile_3643",
+        "window": [
+          944,
+          896,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 1280
+      },
+      {
+        "action": "tile_3517",
+        "window": [
+          976,
+          864,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 1536
+      },
+      {
+        "action": "tile_3578",
+        "window": [
+          928,
+          880,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 1792
+      },
+      {
+        "action": "tile_3515",
+        "window": [
+          944,
+          864,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 2048
+      },
+      {
+        "action": "tile_3707",
+        "window": [
+          944,
+          912,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 2304
+      },
+      {
+        "action": "tile_3451",
+        "window": [
+          944,
+          848,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 2560
+      },
+      {
+        "action": "tile_3642",
+        "window": [
+          928,
+          896,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 2816
+      },
+      {
+        "action": "tile_3771",
+        "window": [
+          944,
+          928,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 3072
+      },
+      {
+        "action": "tile_3706",
+        "window": [
+          928,
+          912,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 3328
+      },
+      {
+        "action": "tile_3835",
+        "window": [
+          944,
+          944,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 3584
+      },
+      {
+        "action": "tile_3834",
+        "window": [
+          928,
+          944,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 3840
+      },
+      {
+        "action": "tile_3514",
+        "window": [
+          928,
+          864,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 4096
+      },
+      {
+        "action": "tile_3641",
+        "window": [
+          912,
+          896,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 4352
+      },
+      {
+        "action": "tile_3770",
+        "window": [
+          928,
+          928,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 4608
+      },
+      {
+        "action": "tile_3769",
+        "window": [
+          912,
+          928,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 4864
+      },
+      {
+        "action": "tile_3513",
+        "window": [
+          912,
+          864,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 5120
+      },
+      {
+        "action": "tile_3772",
+        "window": [
+          960,
+          928,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 5376
+      },
+      {
+        "action": "tile_3898",
+        "window": [
+          928,
+          960,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 5632
+      },
+      {
+        "action": "tile_3768",
+        "window": [
+          896,
+          928,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 5888
+      },
+      {
+        "action": "tile_3897",
+        "window": [
+          912,
+          960,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 6144
+      },
+      {
+        "action": "tile_3896",
+        "window": [
+          896,
+          960,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 6400
+      },
+      {
+        "action": "tile_3961",
+        "window": [
+          912,
+          976,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 6656
+      },
+      {
+        "action": "tile_3960",
+        "window": [
+          896,
+          976,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 6912
+      },
+      {
+        "action": "tile_3959",
+        "window": [
+          880,
+          976,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 7168
+      },
+      {
+        "action": "tile_4024",
+        "window": [
+          896,
+          992,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 7424
+      },
+      {
+        "action": "tile_3895",
+        "window": [
+          880,
+          960,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 7680
+      },
+      {
+        "action": "tile_3512",
+        "window": [
+          896,
+          864,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 7936
+      },
+      {
+        "action": "tile_3640",
+        "window": [
+          896,
+          896,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 8192
+      },
+      {
+        "action": "tile_3958",
+        "window": [
+          864,
+          976,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 8448
+      },
+      {
+        "action": "tile_3576",
+        "window": [
+          896,
+          880,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 8704
+      },
+      {
+        "action": "tile_4023",
+        "window": [
+          880,
+          992,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 8960
+      },
+      {
+        "action": "tile_3705",
+        "window": [
+          912,
+          912,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 9216
+      },
+      {
+        "action": "tile_3575",
+        "window": [
+          880,
+          880,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 9472
+      },
+      {
+        "action": "tile_3577",
+        "window": [
+          912,
+          880,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 9728
+      },
+      {
+        "action": "tile_3894",
+        "window": [
+          864,
+          960,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 9984
+      },
+      {
+        "action": "tile_3704",
+        "window": [
+          896,
+          912,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 10240
+      },
+      {
+        "action": "tile_3448",
+        "window": [
+          896,
+          848,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 10496
+      },
+      {
+        "action": "tile_3893",
+        "window": [
+          848,
+          960,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 10752
+      },
+      {
+        "action": "tile_3703",
+        "window": [
+          880,
+          912,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 11008
+      },
+      {
+        "action": "tile_4087",
+        "window": [
+          880,
+          1008,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 11264
+      },
+      {
+        "action": "tile_3702",
+        "window": [
+          864,
+          912,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 11520
+      },
+      {
+        "action": "tile_3384",
+        "window": [
+          896,
+          832,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 11776
+      },
+      {
+        "action": "tile_3639",
+        "window": [
+          880,
+          896,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 12032
+      },
+      {
+        "action": "tile_3957",
+        "window": [
+          848,
+          976,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 12288
+      },
+      {
+        "action": "tile_3767",
+        "window": [
+          880,
+          928,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 12544
+      },
+      {
+        "action": "tile_3956",
+        "window": [
+          832,
+          976,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 12800
+      },
+      {
+        "action": "tile_3766",
+        "window": [
+          864,
+          928,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 13056
+      },
+      {
+        "action": "tile_3452",
+        "window": [
+          960,
+          848,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 13312
+      },
+      {
+        "action": "tile_3511",
+        "window": [
+          880,
+          864,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 13568
+      },
+      {
+        "action": "tile_3829",
+        "window": [
+          848,
+          944,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 13824
+      },
+      {
+        "action": "tile_3383",
+        "window": [
+          880,
+          832,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 14080
+      },
+      {
+        "action": "tile_3955",
+        "window": [
+          816,
+          976,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 14336
+      },
+      {
+        "action": "tile_4086",
+        "window": [
+          864,
+          1008,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 14592
+      },
+      {
+        "action": "tile_4019",
+        "window": [
+          816,
+          992,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 14848
+      },
+      {
+        "action": "tile_3831",
+        "window": [
+          880,
+          944,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 15104
+      },
+      {
+        "action": "tile_3382",
+        "window": [
+          864,
+          832,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 15360
+      },
+      {
+        "action": "tile_3449",
+        "window": [
+          912,
+          848,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 15616
+      },
+      {
+        "action": "tile_3381",
+        "window": [
+          848,
+          832,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 15872
+      },
+      {
+        "action": "tile_3385",
+        "window": [
+          912,
+          832,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 16128
+      },
+      {
+        "action": "tile_3445",
+        "window": [
+          848,
+          848,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 16384
+      },
+      {
+        "action": "tile_3321",
+        "window": [
+          912,
+          816,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 16640
+      },
+      {
+        "action": "tile_3453",
+        "window": [
+          976,
+          848,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 16896
+      },
+      {
+        "action": "tile_3322",
+        "window": [
+          928,
+          816,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 17152
+      },
+      {
+        "action": "tile_3509",
+        "window": [
+          848,
+          864,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 17408
+      },
+      {
+        "action": "tile_3319",
+        "window": [
+          880,
+          816,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 17664
+      },
+      {
+        "action": "tile_3380",
+        "window": [
+          832,
+          832,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 17920
+      },
+      {
+        "action": "tile_3447",
+        "window": [
+          880,
+          848,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 18176
+      },
+      {
+        "action": "tile_3510",
+        "window": [
+          864,
+          864,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 18432
+      },
+      {
+        "action": "tile_3832",
+        "window": [
+          896,
+          944,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 18688
+      },
+      {
+        "action": "tile_3446",
+        "window": [
+          864,
+          848,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 18944
+      },
+      {
+        "action": "tile_3317",
+        "window": [
+          848,
+          816,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 19200
+      },
+      {
+        "action": "tile_3450",
+        "window": [
+          928,
+          848,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 19456
+      },
+      {
+        "action": "tile_3253",
+        "window": [
+          848,
+          800,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 19712
+      },
+      {
+        "action": "tile_3320",
+        "window": [
+          896,
+          816,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 19968
+      },
+      {
+        "action": "tile_3252",
+        "window": [
+          832,
+          800,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 20224
+      },
+      {
+        "action": "tile_3251",
+        "window": [
+          816,
+          800,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 20480
+      },
+      {
+        "action": "tile_3189",
+        "window": [
+          848,
+          784,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 20736
+      },
+      {
+        "action": "tile_3250",
+        "window": [
+          800,
+          800,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 20992
+      },
+      {
+        "action": "tile_3316",
+        "window": [
+          832,
+          816,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 21248
+      },
+      {
+        "action": "tile_3190",
+        "window": [
+          864,
+          784,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 21504
+      },
+      {
+        "action": "tile_3249",
+        "window": [
+          784,
+          800,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 21760
+      },
+      {
+        "action": "tile_3191",
+        "window": [
+          880,
+          784,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 22016
+      },
+      {
+        "action": "tile_3318",
+        "window": [
+          864,
+          816,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 22272
+      },
+      {
+        "action": "tile_3379",
+        "window": [
+          816,
+          832,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 22528
+      },
+      {
+        "action": "tile_3378",
+        "window": [
+          800,
+          832,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 22784
+      },
+      {
+        "action": "tile_3188",
+        "window": [
+          832,
+          784,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 23040
+      },
+      {
+        "action": "tile_3248",
+        "window": [
+          768,
+          800,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 23296
+      },
+      {
+        "action": "tile_3187",
+        "window": [
+          816,
+          784,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 23552
+      },
+      {
+        "action": "tile_3247",
+        "window": [
+          752,
+          800,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 23808
+      },
+      {
+        "action": "tile_3377",
+        "window": [
+          784,
+          832,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 24064
+      },
+      {
+        "action": "tile_3312",
+        "window": [
+          768,
+          816,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 24320
+      },
+      {
+        "action": "tile_3441",
+        "window": [
+          784,
+          848,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 24576
+      },
+      {
+        "action": "tile_3183",
+        "window": [
+          752,
+          784,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 24832
+      },
+      {
+        "action": "tile_3828",
+        "window": [
+          832,
+          944,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 25088
+      },
+      {
+        "action": "tile_3182",
+        "window": [
+          736,
+          784,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 25344
+      },
+      {
+        "action": "tile_4018",
+        "window": [
+          800,
+          992,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 25600
+      },
+      {
+        "action": "tile_3830",
+        "window": [
+          864,
+          944,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 25856
+      },
+      {
+        "action": "tile_3118",
+        "window": [
+          736,
+          768,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 26112
+      },
+      {
+        "action": "tile_3311",
+        "window": [
+          752,
+          816,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 26368
+      },
+      {
+        "action": "tile_3440",
+        "window": [
+          768,
+          848,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 26624
+      },
+      {
+        "action": "tile_3181",
+        "window": [
+          720,
+          784,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 26880
+      },
+      {
+        "action": "tile_3505",
+        "window": [
+          784,
+          864,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 27136
+      },
+      {
+        "action": "tile_3180",
+        "window": [
+          704,
+          784,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 27392
+      },
+      {
+        "action": "tile_3054",
+        "window": [
+          736,
+          752,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 27648
+      },
+      {
+        "action": "tile_3053",
+        "window": [
+          720,
+          752,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 27904
+      },
+      {
+        "action": "tile_3439",
+        "window": [
+          752,
+          848,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 28160
+      },
+      {
+        "action": "tile_3052",
+        "window": [
+          704,
+          752,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 28416
+      },
+      {
+        "action": "tile_3438",
+        "window": [
+          736,
+          848,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 28672
+      },
+      {
+        "action": "tile_3179",
+        "window": [
+          688,
+          784,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 28928
+      },
+      {
+        "action": "tile_3502",
+        "window": [
+          736,
+          864,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 29184
+      },
+      {
+        "action": "tile_3243",
+        "window": [
+          688,
+          800,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 29440
+      },
+      {
+        "action": "tile_3307",
+        "window": [
+          688,
+          816,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 29696
+      },
+      {
+        "action": "tile_2989",
+        "window": [
+          720,
+          736,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 29952
+      },
+      {
+        "action": "tile_3566",
+        "window": [
+          736,
+          880,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 30208
+      },
+      {
+        "action": "tile_3376",
+        "window": [
+          768,
+          832,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 30464
+      },
+      {
+        "action": "tile_3308",
+        "window": [
+          704,
+          816,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 30720
+      },
+      {
+        "action": "tile_3119",
+        "window": [
+          752,
+          768,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 30976
+      },
+      {
+        "action": "tile_3242",
+        "window": [
+          672,
+          800,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 31232
+      },
+      {
+        "action": "tile_3241",
+        "window": [
+          656,
+          800,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 31488
+      },
+      {
+        "action": "tile_2990",
+        "window": [
+          736,
+          736,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 31744
+      },
+      {
+        "action": "tile_3177",
+        "window": [
+          656,
+          784,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 32000
+      },
+      {
+        "action": "tile_3051",
+        "window": [
+          688,
+          752,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 32256
+      },
+      {
+        "action": "tile_3050",
+        "window": [
+          672,
+          752,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 32512
+      },
+      {
+        "action": "tile_3310",
+        "window": [
+          736,
+          816,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 32768
+      },
+      {
+        "action": "tile_3120",
+        "window": [
+          768,
+          768,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 33024
+      },
+      {
+        "action": "tile_3437",
+        "window": [
+          720,
+          848,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 33280
+      },
+      {
+        "action": "tile_3121",
+        "window": [
+          784,
+          768,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 33536
+      },
+      {
+        "action": "tile_3049",
+        "window": [
+          656,
+          752,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 33792
+      },
+      {
+        "action": "tile_3309",
+        "window": [
+          720,
+          816,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 34048
+      },
+      {
+        "action": "tile_2991",
+        "window": [
+          752,
+          736,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 34304
+      },
+      {
+        "action": "tile_2985",
+        "window": [
+          656,
+          736,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 34560
+      },
+      {
+        "action": "tile_2992",
+        "window": [
+          768,
+          736,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 34816
+      },
+      {
+        "action": "tile_2921",
+        "window": [
+          656,
+          720,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 35072
+      },
+      {
+        "action": "tile_2993",
+        "window": [
+          784,
+          736,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 35328
+      },
+      {
+        "action": "tile_3315",
+        "window": [
+          816,
+          816,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 35584
+      },
+      {
+        "action": "tile_2922",
+        "window": [
+          672,
+          720,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 35840
+      },
+      {
+        "action": "tile_3113",
+        "window": [
+          656,
+          768,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 36096
+      },
+      {
+        "action": "tile_2923",
+        "window": [
+          688,
+          720,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 36352
+      },
+      {
+        "action": "tile_2984",
+        "window": [
+          640,
+          736,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 36608
+      },
+      {
+        "action": "tile_3112",
+        "window": [
+          640,
+          768,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 36864
+      },
+      {
+        "action": "tile_2983",
+        "window": [
+          624,
+          736,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 37120
+      },
+      {
+        "action": "tile_3111",
+        "window": [
+          624,
+          768,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 37376
+      },
+      {
+        "action": "tile_2924",
+        "window": [
+          704,
+          720,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 37632
+      },
+      {
+        "action": "tile_3110",
+        "window": [
+          608,
+          768,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 37888
+      },
+      {
+        "action": "tile_2919",
+        "window": [
+          624,
+          720,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 38144
+      },
+      {
+        "action": "tile_3506",
+        "window": [
+          800,
+          864,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 38400
+      },
+      {
+        "action": "tile_2855",
+        "window": [
+          624,
+          704,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 38656
+      },
+      {
+        "action": "tile_2982",
+        "window": [
+          608,
+          736,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 38912
+      },
+      {
+        "action": "tile_2791",
+        "window": [
+          624,
+          688,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 39168
+      },
+      {
+        "action": "tile_3507",
+        "window": [
+          816,
+          864,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 39424
+      },
+      {
+        "action": "tile_2792",
+        "window": [
+          640,
+          688,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 39680
+      },
+      {
+        "action": "tile_2727",
+        "window": [
+          624,
+          672,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 39936
+      },
+      {
+        "action": "tile_2981",
+        "window": [
+          592,
+          736,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 40192
+      },
+      {
+        "action": "tile_2793",
+        "window": [
+          656,
+          688,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 40448
+      },
+      {
+        "action": "tile_2663",
+        "window": [
+          624,
+          656,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 40704
+      },
+      {
+        "action": "tile_2794",
+        "window": [
+          672,
+          688,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 40960
+      },
+      {
+        "action": "tile_2854",
+        "window": [
+          608,
+          704,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 41216
+      },
+      {
+        "action": "tile_2599",
+        "window": [
+          624,
+          640,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 41472
+      },
+      {
+        "action": "tile_2795",
+        "window": [
+          688,
+          688,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 41728
+      },
+      {
+        "action": "tile_2535",
+        "window": [
+          624,
+          624,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 41984
+      },
+      {
+        "action": "tile_2726",
+        "window": [
+          608,
+          672,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 42240
+      },
+      {
+        "action": "tile_2471",
+        "window": [
+          624,
+          608,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 42496
+      },
+      {
+        "action": "tile_2860",
+        "window": [
+          704,
+          704,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 42752
+      },
+      {
+        "action": "tile_2598",
+        "window": [
+          608,
+          640,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 43008
+      },
+      {
+        "action": "tile_2861",
+        "window": [
+          720,
+          704,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 43264
+      },
+      {
+        "action": "tile_2470",
+        "window": [
+          608,
+          608,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 43520
+      },
+      {
+        "action": "tile_2597",
+        "window": [
+          592,
+          640,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 43776
+      },
+      {
+        "action": "tile_2980",
+        "window": [
+          576,
+          736,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 44032
+      },
+      {
+        "action": "tile_2533",
+        "window": [
+          592,
+          624,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 44288
+      },
+      {
+        "action": "tile_2406",
+        "window": [
+          608,
+          592,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 44544
+      },
+      {
+        "action": "tile_2916",
+        "window": [
+          576,
+          720,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 44800
+      },
+      {
+        "action": "tile_2405",
+        "window": [
+          592,
+          592,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 45056
+      },
+      {
+        "action": "tile_2915",
+        "window": [
+          560,
+          720,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 45312
+      },
+      {
+        "action": "tile_2341",
+        "window": [
+          592,
+          576,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 45568
+      },
+      {
+        "action": "tile_2664",
+        "window": [
+          640,
+          656,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 45824
+      },
+      {
+        "action": "tile_2277",
+        "window": [
+          592,
+          560,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 46080
+      },
+      {
+        "action": "tile_2851",
+        "window": [
+          560,
+          704,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 46336
+      },
+      {
+        "action": "tile_2532",
+        "window": [
+          576,
+          624,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 46592
+      },
+      {
+        "action": "tile_2213",
+        "window": [
+          592,
+          544,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 46848
+      },
+      {
+        "action": "tile_2853",
+        "window": [
+          592,
+          704,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 47104
+      },
+      {
+        "action": "tile_2600",
+        "window": [
+          640,
+          640,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 47360
+      },
+      {
+        "action": "tile_2862",
+        "window": [
+          736,
+          704,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 47616
+      },
+      {
+        "action": "tile_2536",
+        "window": [
+          640,
+          624,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 47872
+      },
+      {
+        "action": "tile_2596",
+        "window": [
+          576,
+          640,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 48128
+      },
+      {
+        "action": "tile_2863",
+        "window": [
+          752,
+          704,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 48384
+      },
+      {
+        "action": "tile_2278",
+        "window": [
+          608,
+          560,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 48640
+      },
+      {
+        "action": "tile_2340",
+        "window": [
+          576,
+          576,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 48896
+      },
+      {
+        "action": "tile_2537",
+        "window": [
+          656,
+          624,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 49152
+      },
+      {
+        "action": "tile_2468",
+        "window": [
+          576,
+          608,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 49408
+      },
+      {
+        "action": "tile_2467",
+        "window": [
+          560,
+          608,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 49664
+      },
+      {
+        "action": "tile_2466",
+        "window": [
+          544,
+          608,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 49920
+      },
+      {
+        "action": "tile_2402",
+        "window": [
+          544,
+          592,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 50176
+      },
+      {
+        "action": "tile_2338",
+        "window": [
+          544,
+          576,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 50432
+      },
+      {
+        "action": "tile_2337",
+        "window": [
+          528,
+          576,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 50688
+      },
+      {
+        "action": "tile_2279",
+        "window": [
+          624,
+          560,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 50944
+      },
+      {
+        "action": "tile_2336",
+        "window": [
+          512,
+          576,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 51200
+      },
+      {
+        "action": "tile_2401",
+        "window": [
+          528,
+          592,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 51456
+      },
+      {
+        "action": "tile_2274",
+        "window": [
+          544,
+          560,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 51712
+      },
+      {
+        "action": "tile_2210",
+        "window": [
+          544,
+          544,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 51968
+      },
+      {
+        "action": "tile_2469",
+        "window": [
+          592,
+          608,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 52224
+      },
+      {
+        "action": "tile_2272",
+        "window": [
+          512,
+          560,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 52480
+      },
+      {
+        "action": "tile_2339",
+        "window": [
+          560,
+          576,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 52736
+      },
+      {
+        "action": "tile_2271",
+        "window": [
+          496,
+          560,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 52992
+      },
+      {
+        "action": "tile_2207",
+        "window": [
+          496,
+          544,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 53248
+      },
+      {
+        "action": "tile_2275",
+        "window": [
+          560,
+          560,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 53504
+      },
+      {
+        "action": "tile_2335",
+        "window": [
+          496,
+          576,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 53760
+      },
+      {
+        "action": "tile_2209",
+        "window": [
+          528,
+          544,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 54016
+      },
+      {
+        "action": "tile_2334",
+        "window": [
+          480,
+          576,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 54272
+      },
+      {
+        "action": "tile_2145",
+        "window": [
+          528,
+          528,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 54528
+      },
+      {
+        "action": "tile_2399",
+        "window": [
+          496,
+          592,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 54784
+      },
+      {
+        "action": "tile_2081",
+        "window": [
+          528,
+          512,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 55040
+      },
+      {
+        "action": "tile_2080",
+        "window": [
+          512,
+          512,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 55296
+      },
+      {
+        "action": "tile_2398",
+        "window": [
+          480,
+          592,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 55552
+      },
+      {
+        "action": "tile_2016",
+        "window": [
+          512,
+          496,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 55808
+      },
+      {
+        "action": "tile_2333",
+        "window": [
+          464,
+          576,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 56064
+      },
+      {
+        "action": "tile_2143",
+        "window": [
+          496,
+          528,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 56320
+      },
+      {
+        "action": "tile_2332",
+        "window": [
+          448,
+          576,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 56576
+      },
+      {
+        "action": "tile_2015",
+        "window": [
+          496,
+          496,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 56832
+      },
+      {
+        "action": "tile_2269",
+        "window": [
+          464,
+          560,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 57088
+      },
+      {
+        "action": "tile_1951",
+        "window": [
+          496,
+          480,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 57344
+      },
+      {
+        "action": "tile_2268",
+        "window": [
+          448,
+          560,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 57600
+      },
+      {
+        "action": "tile_1952",
+        "window": [
+          512,
+          480,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 57856
+      },
+      {
+        "action": "tile_2204",
+        "window": [
+          448,
+          544,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 58112
+      },
+      {
+        "action": "tile_1888",
+        "window": [
+          512,
+          464,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 58368
+      },
+      {
+        "action": "tile_2082",
+        "window": [
+          544,
+          512,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 58624
+      },
+      {
+        "action": "tile_2397",
+        "window": [
+          464,
+          592,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 58880
+      },
+      {
+        "action": "tile_2205",
+        "window": [
+          464,
+          544,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 59136
+      },
+      {
+        "action": "tile_2079",
+        "window": [
+          496,
+          512,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 59392
+      },
+      {
+        "action": "tile_2203",
+        "window": [
+          432,
+          544,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 59648
+      },
+      {
+        "action": "tile_1950",
+        "window": [
+          480,
+          480,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 59904
+      },
+      {
+        "action": "tile_2202",
+        "window": [
+          416,
+          544,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 60160
+      },
+      {
+        "action": "tile_1886",
+        "window": [
+          480,
+          464,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 60416
+      },
+      {
+        "action": "tile_1889",
+        "window": [
+          528,
+          464,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 60672
+      },
+      {
+        "action": "tile_2014",
+        "window": [
+          480,
+          496,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 60928
+      },
+      {
+        "action": "tile_2013",
+        "window": [
+          464,
+          496,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 61184
+      },
+      {
+        "action": "tile_2077",
+        "window": [
+          464,
+          512,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 61440
+      },
+      {
+        "action": "tile_2138",
+        "window": [
+          416,
+          528,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 61696
+      },
+      {
+        "action": "tile_1825",
+        "window": [
+          528,
+          448,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 61952
+      },
+      {
+        "action": "tile_2139",
+        "window": [
+          432,
+          528,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 62208
+      },
+      {
+        "action": "tile_1949",
+        "window": [
+          464,
+          480,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 62464
+      },
+      {
+        "action": "tile_1826",
+        "window": [
+          544,
+          448,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 62720
+      },
+      {
+        "action": "tile_3044",
+        "window": [
+          576,
+          752,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 62976
+      },
+      {
+        "action": "tile_1762",
+        "window": [
+          544,
+          432,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 63232
+      },
+      {
+        "action": "tile_1763",
+        "window": [
+          560,
+          432,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 63488
+      },
+      {
+        "action": "tile_1824",
+        "window": [
+          512,
+          448,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 63744
+      },
+      {
+        "action": "tile_1887",
+        "window": [
+          496,
+          464,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 64000
+      },
+      {
+        "action": "tile_1699",
+        "window": [
+          560,
+          416,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 64256
+      },
+      {
+        "action": "tile_1700",
+        "window": [
+          576,
+          416,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 64512
+      },
+      {
+        "action": "tile_1760",
+        "window": [
+          512,
+          432,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 64768
+      },
+      {
+        "action": "tile_1701",
+        "window": [
+          592,
+          416,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 65024
+      },
+      {
+        "action": "tile_1637",
+        "window": [
+          592,
+          400,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 65280
+      },
+      {
+        "action": "tile_1698",
+        "window": [
+          544,
+          416,
+          16
+        ],
+        "new_pixels": 256,
+        "spent": 65536
+      }
+    ],
+    "curve": [
+      {
+        "spent": 256,
+        "score": -6.688706398010254,
+        "mass16": 0.00048828125,
+        "mass32": 0.003173828125,
+        "map_distance": 426.0376281738281,
+        "expected_distance": 474.3672180175781,
+        "entropy": 8.317766189575195,
+        "core90_area": 1048576.0,
+        "core90_covers_truth": true
+      },
+      {
+        "spent": 512,
+        "score": -6.688706398010254,
+        "mass16": 0.00048828125,
+        "mass32": 0.003173828125,
+        "map_distance": 426.0376281738281,
+        "expected_distance": 474.3672180175781,
+        "entropy": 8.317766189575195,
+        "core90_area": 1048576.0,
+        "core90_covers_truth": true
+      },
+      {
+        "spent": 768,
+        "score": -6.688706398010254,
+        "mass16": 0.00048828125,
+        "mass32": 0.003173828125,
+        "map_distance": 426.0376281738281,
+        "expected_distance": 474.3672180175781,
+        "entropy": 8.317766189575195,
+        "core90_area": 1048576.0,
+        "core90_covers_truth": true
+      },
+      {
+        "spent": 1024,
+        "score": -6.688706398010254,
+        "mass16": 0.00048828125,
+        "mass32": 0.003173828125,
+        "map_distance": 426.0376281738281,
+        "expected_distance": 474.3672180175781,
+        "entropy": 8.317766189575195,
+        "core90_area": 1048576.0,
+        "core90_covers_truth": true
+      },
+      {
+        "spent": 1280,
+        "score": -6.688706398010254,
+        "mass16": 0.00048828125,
+        "mass32": 0.003173828125,
+        "map_distance": 426.0376281738281,
+        "expected_distance": 474.3672180175781,
+        "entropy": 8.317766189575195,
+        "core90_area": 1048576.0,
+        "core90_covers_truth": true
+      },
+      {
+        "spent": 1536,
+        "score": -6.688706398010254,
+        "mass16": 0.00048828125,
+        "mass32": 0.003173828125,
+        "map_distance": 426.0376281738281,
+        "expected_distance": 474.3672180175781,
+        "entropy": 8.317766189575195,
+        "core90_area": 1048576.0,
+        "core90_covers_truth": true
+      },
+      {
+        "spent": 1792,
+        "score": -6.688706398010254,
+        "mass16": 0.00048828125,
+        "mass32": 0.003173828125,
+        "map_distance": 426.0376281738281,
+        "expected_distance": 474.3672180175781,
+        "entropy": 8.317766189575195,
+        "core90_area": 1048576.0,
+        "core90_covers_truth": true
+      },
+      {
+        "spent": 2048,
+        "score": -6.688706398010254,
+        "mass16": 0.00048828125,
+        "mass32": 0.003173828125,
+        "map_distance": 426.0376281738281,
+        "expected_distance": 474.3672180175781,
+        "entropy": 8.317766189575195,
+        "core90_area": 1048576.0,
+        "core90_covers_truth": true
+      },
+      {
+        "spent": 2304,
+        "score": -6.688706398010254,
+        "mass16": 0.00048828125,
+        "mass32": 0.003173828125,
+        "map_distance": 426.0376281738281,
+        "expected_distance": 474.3672180175781,
+        "entropy": 8.317766189575195,
+        "core90_area": 1048576.0,
+        "core90_covers_truth": true
+      },
+      {
+        "spent": 2560,
+        "score": -6.688706398010254,
+        "mass16": 0.00048828125,
+        "mass32": 0.003173828125,
+        "map_distance": 426.0376281738281,
+        "expected_distance": 474.3672180175781,
+        "entropy": 8.317766189575195,
+        "core90_area": 1048576.0,
+        "core90_covers_truth": true
+      },
+      {
+        "spent": 2816,
+        "score": -6.688706398010254,
+        "mass16": 0.00048828125,
+        "mass32": 0.003173828125,
+        "map_distance": 426.0376281738281,
+        "expected_distance": 474.3672180175781,
+        "entropy": 8.317766189575195,
+        "core90_area": 1048576.0,
+        "core90_covers_truth": true
+      },
+      {
+        "spent": 3072,
+        "score": -6.561184883117676,
+        "mass16": 0.0005577111151069403,
+        "mass32": 0.003585989587008953,
+        "map_distance": 1002.924072265625,
+        "expected_distance": 474.37384033203125,
+        "entropy": 7.770421504974365,
+        "core90_area": 517120.0,
+        "core90_covers_truth": true
+      },
+      {
+        "spent": 3328,
+        "score": -6.412898063659668,
+        "mass16": 0.0006468596984632313,
+        "mass32": 0.004159200470894575,
+        "map_distance": 888.3657836914062,
+        "expected_distance": 462.47869873046875,
+        "entropy": 7.800601005554199,
+        "core90_area": 524800.0,
+        "core90_covers_truth": true
+      },
+      {
+        "spent": 3584,
+        "score": -7.843167781829834,
+        "mass16": 0.00014534578076563776,
+        "mass32": 0.0010594362393021584,
+        "map_distance": 888.3657836914062,
+        "expected_distance": 540.7747802734375,
+        "entropy": 7.6666460037231445,
+        "core90_area": 537600.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 3840,
+        "score": -7.843167781829834,
+        "mass16": 0.00014534578076563776,
+        "mass32": 0.0010594362393021584,
+        "map_distance": 888.3657836914062,
+        "expected_distance": 540.7747802734375,
+        "entropy": 7.6666460037231445,
+        "core90_area": 537600.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 4096,
+        "score": -7.843167781829834,
+        "mass16": 0.00014534578076563776,
+        "mass32": 0.0010594362393021584,
+        "map_distance": 888.3657836914062,
+        "expected_distance": 540.7747802734375,
+        "entropy": 7.6666460037231445,
+        "core90_area": 537600.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 4352,
+        "score": -7.748004913330078,
+        "mass16": 0.00015985732898116112,
+        "mass32": 0.0011652118992060423,
+        "map_distance": 888.3657836914062,
+        "expected_distance": 550.913818359375,
+        "entropy": 7.677176475524902,
+        "core90_area": 535296.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 4608,
+        "score": -7.714067459106445,
+        "mass16": 0.00016537583724129945,
+        "mass32": 0.0012054367689415812,
+        "map_distance": 888.3657836914062,
+        "expected_distance": 549.02734375,
+        "entropy": 7.704437255859375,
+        "core90_area": 541952.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 4864,
+        "score": -7.714067459106445,
+        "mass16": 0.00016537583724129945,
+        "mass32": 0.0012054367689415812,
+        "map_distance": 888.3657836914062,
+        "expected_distance": 549.02734375,
+        "entropy": 7.704437255859375,
+        "core90_area": 541952.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 5120,
+        "score": -7.714067459106445,
+        "mass16": 0.00016537583724129945,
+        "mass32": 0.0012054367689415812,
+        "map_distance": 888.3657836914062,
+        "expected_distance": 549.02734375,
+        "entropy": 7.704437255859375,
+        "core90_area": 541952.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 5376,
+        "score": -7.714067459106445,
+        "mass16": 0.00016537583724129945,
+        "mass32": 0.0012054367689415812,
+        "map_distance": 888.3657836914062,
+        "expected_distance": 549.02734375,
+        "entropy": 7.704437255859375,
+        "core90_area": 541952.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 5632,
+        "score": -7.714067459106445,
+        "mass16": 0.00016537583724129945,
+        "mass32": 0.0012054367689415812,
+        "map_distance": 888.3657836914062,
+        "expected_distance": 549.02734375,
+        "entropy": 7.704437255859375,
+        "core90_area": 541952.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 5888,
+        "score": -7.714067459106445,
+        "mass16": 0.00016537583724129945,
+        "mass32": 0.0012054367689415812,
+        "map_distance": 888.3657836914062,
+        "expected_distance": 549.02734375,
+        "entropy": 7.704437255859375,
+        "core90_area": 541952.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 6144,
+        "score": -7.714067459106445,
+        "mass16": 0.00016537583724129945,
+        "mass32": 0.0012054367689415812,
+        "map_distance": 888.3657836914062,
+        "expected_distance": 549.02734375,
+        "entropy": 7.704437255859375,
+        "core90_area": 541952.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 6400,
+        "score": -7.714067459106445,
+        "mass16": 0.00016537583724129945,
+        "mass32": 0.0012054367689415812,
+        "map_distance": 888.3657836914062,
+        "expected_distance": 549.02734375,
+        "entropy": 7.704437255859375,
+        "core90_area": 541952.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 6656,
+        "score": -7.714067459106445,
+        "mass16": 0.00016537583724129945,
+        "mass32": 0.0012054367689415812,
+        "map_distance": 888.3657836914062,
+        "expected_distance": 549.02734375,
+        "entropy": 7.704437255859375,
+        "core90_area": 541952.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 6912,
+        "score": -7.714067459106445,
+        "mass16": 0.00016537583724129945,
+        "mass32": 0.0012054367689415812,
+        "map_distance": 888.3657836914062,
+        "expected_distance": 549.02734375,
+        "entropy": 7.704437255859375,
+        "core90_area": 541952.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 7168,
+        "score": -7.714067459106445,
+        "mass16": 0.00016537583724129945,
+        "mass32": 0.0012054367689415812,
+        "map_distance": 888.3657836914062,
+        "expected_distance": 549.02734375,
+        "entropy": 7.704437255859375,
+        "core90_area": 541952.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 7424,
+        "score": -7.714067459106445,
+        "mass16": 0.00016537583724129945,
+        "mass32": 0.0012054367689415812,
+        "map_distance": 888.3657836914062,
+        "expected_distance": 549.02734375,
+        "entropy": 7.704437255859375,
+        "core90_area": 541952.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 7680,
+        "score": -7.714067459106445,
+        "mass16": 0.00016537583724129945,
+        "mass32": 0.0012054367689415812,
+        "map_distance": 888.3657836914062,
+        "expected_distance": 549.02734375,
+        "entropy": 7.704437255859375,
+        "core90_area": 541952.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 7936,
+        "score": -7.703113555908203,
+        "mass16": 0.00016719735867809504,
+        "mass32": 0.0012187139363959432,
+        "map_distance": 876.3442993164062,
+        "expected_distance": 550.4805908203125,
+        "entropy": 7.709772109985352,
+        "core90_area": 544256.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 8192,
+        "score": -7.3981428146362305,
+        "mass16": 0.00022681949485559016,
+        "mass32": 0.0016533042071387172,
+        "map_distance": 378.1287841796875,
+        "expected_distance": 465.90631103515625,
+        "entropy": 7.954765796661377,
+        "core90_area": 600576.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 8448,
+        "score": -7.3981428146362305,
+        "mass16": 0.00022681949485559016,
+        "mass32": 0.0016533042071387172,
+        "map_distance": 378.1287841796875,
+        "expected_distance": 465.90631103515625,
+        "entropy": 7.954765796661377,
+        "core90_area": 600576.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 8704,
+        "score": -7.2890095710754395,
+        "mass16": 0.0002529748890083283,
+        "mass32": 0.0018439528066664934,
+        "map_distance": 378.1287841796875,
+        "expected_distance": 474.29656982421875,
+        "entropy": 7.8254194259643555,
+        "core90_area": 507904.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 8960,
+        "score": -7.2890095710754395,
+        "mass16": 0.0002529748890083283,
+        "mass32": 0.0018439528066664934,
+        "map_distance": 378.1287841796875,
+        "expected_distance": 474.29656982421875,
+        "entropy": 7.8254194259643555,
+        "core90_area": 507904.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 9216,
+        "score": -7.2695112228393555,
+        "mass16": 0.0002579559513833374,
+        "mass32": 0.0018802599515765905,
+        "map_distance": 556.1973266601562,
+        "expected_distance": 476.8128356933594,
+        "entropy": 7.836162567138672,
+        "core90_area": 510976.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 9472,
+        "score": -7.2695112228393555,
+        "mass16": 0.0002579559513833374,
+        "mass32": 0.0018802599515765905,
+        "map_distance": 556.1973266601562,
+        "expected_distance": 476.8128356933594,
+        "entropy": 7.836162567138672,
+        "core90_area": 510976.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 9728,
+        "score": -7.2695112228393555,
+        "mass16": 0.0002579559513833374,
+        "mass32": 0.0018802599515765905,
+        "map_distance": 556.1973266601562,
+        "expected_distance": 476.8128356933594,
+        "entropy": 7.836162567138672,
+        "core90_area": 510976.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 9984,
+        "score": -7.2695112228393555,
+        "mass16": 0.0002579559513833374,
+        "mass32": 0.0018802599515765905,
+        "map_distance": 556.1973266601562,
+        "expected_distance": 476.8128356933594,
+        "entropy": 7.836162567138672,
+        "core90_area": 510976.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 10240,
+        "score": -7.2695112228393555,
+        "mass16": 0.0002579559513833374,
+        "mass32": 0.0018802599515765905,
+        "map_distance": 556.1973266601562,
+        "expected_distance": 476.8128356933594,
+        "entropy": 7.836162567138672,
+        "core90_area": 510976.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 10496,
+        "score": -7.2695112228393555,
+        "mass16": 0.0002579559513833374,
+        "mass32": 0.0018802599515765905,
+        "map_distance": 556.1973266601562,
+        "expected_distance": 476.8128356933594,
+        "entropy": 7.836162567138672,
+        "core90_area": 510976.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 10752,
+        "score": -7.2695112228393555,
+        "mass16": 0.0002579559513833374,
+        "mass32": 0.0018802599515765905,
+        "map_distance": 556.1973266601562,
+        "expected_distance": 476.8128356933594,
+        "entropy": 7.836162567138672,
+        "core90_area": 510976.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 11008,
+        "score": -7.2695112228393555,
+        "mass16": 0.0002579559513833374,
+        "mass32": 0.0018802599515765905,
+        "map_distance": 556.1973266601562,
+        "expected_distance": 476.8128356933594,
+        "entropy": 7.836162567138672,
+        "core90_area": 510976.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 11264,
+        "score": -7.2695112228393555,
+        "mass16": 0.0002579559513833374,
+        "mass32": 0.0018802599515765905,
+        "map_distance": 556.1973266601562,
+        "expected_distance": 476.8128356933594,
+        "entropy": 7.836162567138672,
+        "core90_area": 510976.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 11520,
+        "score": -7.2695112228393555,
+        "mass16": 0.0002579559513833374,
+        "mass32": 0.0018802599515765905,
+        "map_distance": 556.1973266601562,
+        "expected_distance": 476.8128356933594,
+        "entropy": 7.836162567138672,
+        "core90_area": 510976.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 11776,
+        "score": -7.2695112228393555,
+        "mass16": 0.0002579559513833374,
+        "mass32": 0.0018802599515765905,
+        "map_distance": 556.1973266601562,
+        "expected_distance": 476.8128356933594,
+        "entropy": 7.836162567138672,
+        "core90_area": 510976.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 12032,
+        "score": -7.2695112228393555,
+        "mass16": 0.0002579559513833374,
+        "mass32": 0.0018802599515765905,
+        "map_distance": 556.1973266601562,
+        "expected_distance": 476.8128356933594,
+        "entropy": 7.836162567138672,
+        "core90_area": 510976.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 12288,
+        "score": -7.2695112228393555,
+        "mass16": 0.0002579559513833374,
+        "mass32": 0.0018802599515765905,
+        "map_distance": 556.1973266601562,
+        "expected_distance": 476.8128356933594,
+        "entropy": 7.836162567138672,
+        "core90_area": 510976.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 12544,
+        "score": -7.2695112228393555,
+        "mass16": 0.0002579559513833374,
+        "mass32": 0.0018802599515765905,
+        "map_distance": 556.1973266601562,
+        "expected_distance": 476.8128356933594,
+        "entropy": 7.836162567138672,
+        "core90_area": 510976.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 12800,
+        "score": -7.2695112228393555,
+        "mass16": 0.0002579559513833374,
+        "mass32": 0.0018802599515765905,
+        "map_distance": 556.1973266601562,
+        "expected_distance": 476.8128356933594,
+        "entropy": 7.836162567138672,
+        "core90_area": 510976.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 13056,
+        "score": -7.2695112228393555,
+        "mass16": 0.0002579559513833374,
+        "mass32": 0.0018802599515765905,
+        "map_distance": 556.1973266601562,
+        "expected_distance": 476.8128356933594,
+        "entropy": 7.836162567138672,
+        "core90_area": 510976.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 13312,
+        "score": -7.2695112228393555,
+        "mass16": 0.0002579559513833374,
+        "mass32": 0.0018802599515765905,
+        "map_distance": 556.1973266601562,
+        "expected_distance": 476.8128356933594,
+        "entropy": 7.836162567138672,
+        "core90_area": 510976.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 13568,
+        "score": -7.2249755859375,
+        "mass16": 0.0002697040617931634,
+        "mass32": 0.001965892966836691,
+        "map_distance": 570.6869506835938,
+        "expected_distance": 476.53021240234375,
+        "entropy": 7.832643508911133,
+        "core90_area": 517120.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 13824,
+        "score": -7.2249755859375,
+        "mass16": 0.0002697040617931634,
+        "mass32": 0.001965892966836691,
+        "map_distance": 570.6869506835938,
+        "expected_distance": 476.53021240234375,
+        "entropy": 7.832643508911133,
+        "core90_area": 517120.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 14080,
+        "score": -7.2249755859375,
+        "mass16": 0.0002697040617931634,
+        "mass32": 0.001965892966836691,
+        "map_distance": 570.6869506835938,
+        "expected_distance": 476.53021240234375,
+        "entropy": 7.832643508911133,
+        "core90_area": 517120.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 14336,
+        "score": -7.2249755859375,
+        "mass16": 0.0002697040617931634,
+        "mass32": 0.001965892966836691,
+        "map_distance": 570.6869506835938,
+        "expected_distance": 476.53021240234375,
+        "entropy": 7.832643508911133,
+        "core90_area": 517120.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 14592,
+        "score": -7.2249755859375,
+        "mass16": 0.0002697040617931634,
+        "mass32": 0.001965892966836691,
+        "map_distance": 570.6869506835938,
+        "expected_distance": 476.53021240234375,
+        "entropy": 7.832643508911133,
+        "core90_area": 517120.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 14848,
+        "score": -7.2249755859375,
+        "mass16": 0.0002697040617931634,
+        "mass32": 0.001965892966836691,
+        "map_distance": 570.6869506835938,
+        "expected_distance": 476.53021240234375,
+        "entropy": 7.832643508911133,
+        "core90_area": 517120.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 15104,
+        "score": -7.2249755859375,
+        "mass16": 0.0002697040617931634,
+        "mass32": 0.001965892966836691,
+        "map_distance": 570.6869506835938,
+        "expected_distance": 476.53021240234375,
+        "entropy": 7.832643508911133,
+        "core90_area": 517120.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 15360,
+        "score": -7.221867561340332,
+        "mass16": 0.00027054373640567064,
+        "mass32": 0.00197201338596642,
+        "map_distance": 570.6869506835938,
+        "expected_distance": 475.8229064941406,
+        "entropy": 7.829100608825684,
+        "core90_area": 515328.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 15616,
+        "score": -7.221867561340332,
+        "mass16": 0.00027054373640567064,
+        "mass32": 0.00197201338596642,
+        "map_distance": 570.6869506835938,
+        "expected_distance": 475.8229064941406,
+        "entropy": 7.829100608825684,
+        "core90_area": 515328.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 15872,
+        "score": -7.190055847167969,
+        "mass16": 0.00027928882627747953,
+        "mass32": 0.0020357570610940456,
+        "map_distance": 570.6869506835938,
+        "expected_distance": 461.9332275390625,
+        "entropy": 7.814711570739746,
+        "core90_area": 508160.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 16128,
+        "score": -7.190055847167969,
+        "mass16": 0.00027928882627747953,
+        "mass32": 0.0020357570610940456,
+        "map_distance": 570.6869506835938,
+        "expected_distance": 461.9332275390625,
+        "entropy": 7.814711570739746,
+        "core90_area": 508160.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 16384,
+        "score": -7.190055847167969,
+        "mass16": 0.00027928882627747953,
+        "mass32": 0.0020357570610940456,
+        "map_distance": 570.6869506835938,
+        "expected_distance": 461.9332275390625,
+        "entropy": 7.814711570739746,
+        "core90_area": 508160.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 16640,
+        "score": -7.190055847167969,
+        "mass16": 0.00027928882627747953,
+        "mass32": 0.0020357570610940456,
+        "map_distance": 570.6869506835938,
+        "expected_distance": 461.9332275390625,
+        "entropy": 7.814711570739746,
+        "core90_area": 508160.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 16896,
+        "score": -7.190055847167969,
+        "mass16": 0.00027928882627747953,
+        "mass32": 0.0020357570610940456,
+        "map_distance": 570.6869506835938,
+        "expected_distance": 461.9332275390625,
+        "entropy": 7.814711570739746,
+        "core90_area": 508160.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 17152,
+        "score": -7.190055847167969,
+        "mass16": 0.00027928882627747953,
+        "mass32": 0.0020357570610940456,
+        "map_distance": 570.6869506835938,
+        "expected_distance": 461.9332275390625,
+        "entropy": 7.814711570739746,
+        "core90_area": 508160.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 17408,
+        "score": -7.190055847167969,
+        "mass16": 0.00027928882627747953,
+        "mass32": 0.0020357570610940456,
+        "map_distance": 570.6869506835938,
+        "expected_distance": 461.9332275390625,
+        "entropy": 7.814711570739746,
+        "core90_area": 508160.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 17664,
+        "score": -7.190055847167969,
+        "mass16": 0.00027928882627747953,
+        "mass32": 0.0020357570610940456,
+        "map_distance": 570.6869506835938,
+        "expected_distance": 461.9332275390625,
+        "entropy": 7.814711570739746,
+        "core90_area": 508160.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 17920,
+        "score": -7.179171562194824,
+        "mass16": 0.00028234528144821525,
+        "mass32": 0.00205803569406271,
+        "map_distance": 570.6869506835938,
+        "expected_distance": 461.2181091308594,
+        "entropy": 7.811594486236572,
+        "core90_area": 508928.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 18176,
+        "score": -7.179171562194824,
+        "mass16": 0.00028234528144821525,
+        "mass32": 0.00205803569406271,
+        "map_distance": 570.6869506835938,
+        "expected_distance": 461.2181091308594,
+        "entropy": 7.811594486236572,
+        "core90_area": 508928.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 18432,
+        "score": -7.179171562194824,
+        "mass16": 0.00028234528144821525,
+        "mass32": 0.00205803569406271,
+        "map_distance": 570.6869506835938,
+        "expected_distance": 461.2181091308594,
+        "entropy": 7.811594486236572,
+        "core90_area": 508928.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 18688,
+        "score": -7.179171562194824,
+        "mass16": 0.00028234528144821525,
+        "mass32": 0.00205803569406271,
+        "map_distance": 570.6869506835938,
+        "expected_distance": 461.2181091308594,
+        "entropy": 7.811594486236572,
+        "core90_area": 508928.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 18944,
+        "score": -7.179171562194824,
+        "mass16": 0.00028234528144821525,
+        "mass32": 0.00205803569406271,
+        "map_distance": 570.6869506835938,
+        "expected_distance": 461.2181091308594,
+        "entropy": 7.811594486236572,
+        "core90_area": 508928.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 19200,
+        "score": -7.179171562194824,
+        "mass16": 0.00028234528144821525,
+        "mass32": 0.00205803569406271,
+        "map_distance": 570.6869506835938,
+        "expected_distance": 461.2181091308594,
+        "entropy": 7.811594486236572,
+        "core90_area": 508928.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 19456,
+        "score": -7.179171562194824,
+        "mass16": 0.00028234528144821525,
+        "mass32": 0.00205803569406271,
+        "map_distance": 570.6869506835938,
+        "expected_distance": 461.2181091308594,
+        "entropy": 7.811594486236572,
+        "core90_area": 508928.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 19712,
+        "score": -7.179171562194824,
+        "mass16": 0.00028234528144821525,
+        "mass32": 0.00205803569406271,
+        "map_distance": 570.6869506835938,
+        "expected_distance": 461.2181091308594,
+        "entropy": 7.811594486236572,
+        "core90_area": 508928.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 19968,
+        "score": -7.179171562194824,
+        "mass16": 0.00028234528144821525,
+        "mass32": 0.00205803569406271,
+        "map_distance": 570.6869506835938,
+        "expected_distance": 461.2181091308594,
+        "entropy": 7.811594486236572,
+        "core90_area": 508928.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 20224,
+        "score": -7.179171562194824,
+        "mass16": 0.00028234528144821525,
+        "mass32": 0.00205803569406271,
+        "map_distance": 570.6869506835938,
+        "expected_distance": 461.2181091308594,
+        "entropy": 7.811594486236572,
+        "core90_area": 508928.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 20480,
+        "score": -7.179171562194824,
+        "mass16": 0.00028234528144821525,
+        "mass32": 0.00205803569406271,
+        "map_distance": 570.6869506835938,
+        "expected_distance": 461.2181091308594,
+        "entropy": 7.811594486236572,
+        "core90_area": 508928.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 20736,
+        "score": -7.179171562194824,
+        "mass16": 0.00028234528144821525,
+        "mass32": 0.00205803569406271,
+        "map_distance": 570.6869506835938,
+        "expected_distance": 461.2181091308594,
+        "entropy": 7.811594486236572,
+        "core90_area": 508928.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 20992,
+        "score": -7.179171562194824,
+        "mass16": 0.00028234528144821525,
+        "mass32": 0.00205803569406271,
+        "map_distance": 570.6869506835938,
+        "expected_distance": 461.2181091308594,
+        "entropy": 7.811594486236572,
+        "core90_area": 508928.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 21248,
+        "score": -7.179171562194824,
+        "mass16": 0.00028234528144821525,
+        "mass32": 0.00205803569406271,
+        "map_distance": 570.6869506835938,
+        "expected_distance": 461.2181091308594,
+        "entropy": 7.811594486236572,
+        "core90_area": 508928.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 21504,
+        "score": -7.179171562194824,
+        "mass16": 0.00028234528144821525,
+        "mass32": 0.00205803569406271,
+        "map_distance": 570.6869506835938,
+        "expected_distance": 461.2181091308594,
+        "entropy": 7.811594486236572,
+        "core90_area": 508928.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 21760,
+        "score": -7.179171562194824,
+        "mass16": 0.00028234528144821525,
+        "mass32": 0.00205803569406271,
+        "map_distance": 570.6869506835938,
+        "expected_distance": 461.2181091308594,
+        "entropy": 7.811594486236572,
+        "core90_area": 508928.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 22016,
+        "score": -7.179171562194824,
+        "mass16": 0.00028234528144821525,
+        "mass32": 0.00205803569406271,
+        "map_distance": 570.6869506835938,
+        "expected_distance": 461.2181091308594,
+        "entropy": 7.811594486236572,
+        "core90_area": 508928.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 22272,
+        "score": -7.179171562194824,
+        "mass16": 0.00028234528144821525,
+        "mass32": 0.00205803569406271,
+        "map_distance": 570.6869506835938,
+        "expected_distance": 461.2181091308594,
+        "entropy": 7.811594486236572,
+        "core90_area": 508928.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 22528,
+        "score": -7.179171562194824,
+        "mass16": 0.00028234528144821525,
+        "mass32": 0.00205803569406271,
+        "map_distance": 570.6869506835938,
+        "expected_distance": 461.2181091308594,
+        "entropy": 7.811594486236572,
+        "core90_area": 508928.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 22784,
+        "score": -7.179171562194824,
+        "mass16": 0.00028234528144821525,
+        "mass32": 0.00205803569406271,
+        "map_distance": 570.6869506835938,
+        "expected_distance": 461.2181091308594,
+        "entropy": 7.811594486236572,
+        "core90_area": 508928.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 23040,
+        "score": -7.179171562194824,
+        "mass16": 0.00028234528144821525,
+        "mass32": 0.00205803569406271,
+        "map_distance": 570.6869506835938,
+        "expected_distance": 461.2181091308594,
+        "entropy": 7.811594486236572,
+        "core90_area": 508928.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 23296,
+        "score": -7.179171562194824,
+        "mass16": 0.00028234528144821525,
+        "mass32": 0.00205803569406271,
+        "map_distance": 570.6869506835938,
+        "expected_distance": 461.2181091308594,
+        "entropy": 7.811594486236572,
+        "core90_area": 508928.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 23552,
+        "score": -7.179171562194824,
+        "mass16": 0.00028234528144821525,
+        "mass32": 0.00205803569406271,
+        "map_distance": 570.6869506835938,
+        "expected_distance": 461.2181091308594,
+        "entropy": 7.811594486236572,
+        "core90_area": 508928.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 23808,
+        "score": -7.179171562194824,
+        "mass16": 0.00028234528144821525,
+        "mass32": 0.00205803569406271,
+        "map_distance": 570.6869506835938,
+        "expected_distance": 461.2181091308594,
+        "entropy": 7.811594486236572,
+        "core90_area": 508928.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 24064,
+        "score": -7.179171562194824,
+        "mass16": 0.00028234528144821525,
+        "mass32": 0.00205803569406271,
+        "map_distance": 570.6869506835938,
+        "expected_distance": 461.2181091308594,
+        "entropy": 7.811594486236572,
+        "core90_area": 508928.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 24320,
+        "score": -7.179171562194824,
+        "mass16": 0.00028234528144821525,
+        "mass32": 0.00205803569406271,
+        "map_distance": 570.6869506835938,
+        "expected_distance": 461.2181091308594,
+        "entropy": 7.811594486236572,
+        "core90_area": 508928.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 24576,
+        "score": -7.174444675445557,
+        "mass16": 0.00028368300991132855,
+        "mass32": 0.002067786641418934,
+        "map_distance": 570.6869506835938,
+        "expected_distance": 460.068359375,
+        "entropy": 7.810854911804199,
+        "core90_area": 509440.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 24832,
+        "score": -7.174444675445557,
+        "mass16": 0.00028368300991132855,
+        "mass32": 0.002067786641418934,
+        "map_distance": 570.6869506835938,
+        "expected_distance": 460.068359375,
+        "entropy": 7.810854911804199,
+        "core90_area": 509440.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 25088,
+        "score": -7.174444675445557,
+        "mass16": 0.00028368300991132855,
+        "mass32": 0.002067786641418934,
+        "map_distance": 570.6869506835938,
+        "expected_distance": 460.068359375,
+        "entropy": 7.810854911804199,
+        "core90_area": 509440.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 25344,
+        "score": -7.174444675445557,
+        "mass16": 0.00028368300991132855,
+        "mass32": 0.002067786641418934,
+        "map_distance": 570.6869506835938,
+        "expected_distance": 460.068359375,
+        "entropy": 7.810854911804199,
+        "core90_area": 509440.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 25600,
+        "score": -7.174444675445557,
+        "mass16": 0.00028368300991132855,
+        "mass32": 0.002067786641418934,
+        "map_distance": 570.6869506835938,
+        "expected_distance": 460.068359375,
+        "entropy": 7.810854911804199,
+        "core90_area": 509440.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 25856,
+        "score": -7.174444675445557,
+        "mass16": 0.00028368300991132855,
+        "mass32": 0.002067786641418934,
+        "map_distance": 570.6869506835938,
+        "expected_distance": 460.068359375,
+        "entropy": 7.810854911804199,
+        "core90_area": 509440.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 26112,
+        "score": -7.174444675445557,
+        "mass16": 0.00028368300991132855,
+        "mass32": 0.002067786641418934,
+        "map_distance": 570.6869506835938,
+        "expected_distance": 460.068359375,
+        "entropy": 7.810854911804199,
+        "core90_area": 509440.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 26368,
+        "score": -7.174444675445557,
+        "mass16": 0.00028368300991132855,
+        "mass32": 0.002067786641418934,
+        "map_distance": 570.6869506835938,
+        "expected_distance": 460.068359375,
+        "entropy": 7.810854911804199,
+        "core90_area": 509440.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 26624,
+        "score": -7.174007415771484,
+        "mass16": 0.000283807166852057,
+        "mass32": 0.002068691421300173,
+        "map_distance": 570.6869506835938,
+        "expected_distance": 459.94189453125,
+        "entropy": 7.809632778167725,
+        "core90_area": 508672.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 26880,
+        "score": -7.167623043060303,
+        "mass16": 0.0002856248174794018,
+        "mass32": 0.0020819406490772963,
+        "map_distance": 570.6869506835938,
+        "expected_distance": 459.01239013671875,
+        "entropy": 7.794929504394531,
+        "core90_area": 502528.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 27136,
+        "score": -7.167583465576172,
+        "mass16": 0.00028563616797327995,
+        "mass32": 0.0020820233039557934,
+        "map_distance": 570.6869506835938,
+        "expected_distance": 459.02508544921875,
+        "entropy": 7.794949531555176,
+        "core90_area": 502528.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 27392,
+        "score": -7.167583465576172,
+        "mass16": 0.00028563616797327995,
+        "mass32": 0.0020820233039557934,
+        "map_distance": 570.6869506835938,
+        "expected_distance": 459.02508544921875,
+        "entropy": 7.794949531555176,
+        "core90_area": 502528.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 27648,
+        "score": -7.167583465576172,
+        "mass16": 0.00028563616797327995,
+        "mass32": 0.0020820233039557934,
+        "map_distance": 570.6869506835938,
+        "expected_distance": 459.02508544921875,
+        "entropy": 7.794949531555176,
+        "core90_area": 502528.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 27904,
+        "score": -7.167583465576172,
+        "mass16": 0.00028563616797327995,
+        "mass32": 0.0020820233039557934,
+        "map_distance": 570.6869506835938,
+        "expected_distance": 459.02508544921875,
+        "entropy": 7.794949531555176,
+        "core90_area": 502528.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 28160,
+        "score": -7.166970729827881,
+        "mass16": 0.0002858112857211381,
+        "mass32": 0.002083299681544304,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 458.95184326171875,
+        "entropy": 7.795326232910156,
+        "core90_area": 502784.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 28416,
+        "score": -7.087902545928955,
+        "mass16": 0.0003093276754952967,
+        "mass32": 0.0022547123953700066,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.4263000488281,
+        "entropy": 7.7056355476379395,
+        "core90_area": 452608.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 28672,
+        "score": -7.087902545928955,
+        "mass16": 0.0003093276754952967,
+        "mass32": 0.0022547123953700066,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.4263000488281,
+        "entropy": 7.7056355476379395,
+        "core90_area": 452608.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 28928,
+        "score": -7.087902545928955,
+        "mass16": 0.0003093276754952967,
+        "mass32": 0.0022547123953700066,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.4263000488281,
+        "entropy": 7.7056355476379395,
+        "core90_area": 452608.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 29184,
+        "score": -7.087902545928955,
+        "mass16": 0.0003093276754952967,
+        "mass32": 0.0022547123953700066,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.4263000488281,
+        "entropy": 7.7056355476379395,
+        "core90_area": 452608.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 29440,
+        "score": -7.087902545928955,
+        "mass16": 0.0003093276754952967,
+        "mass32": 0.0022547123953700066,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.4263000488281,
+        "entropy": 7.7056355476379395,
+        "core90_area": 452608.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 29696,
+        "score": -7.087902545928955,
+        "mass16": 0.0003093276754952967,
+        "mass32": 0.0022547123953700066,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.4263000488281,
+        "entropy": 7.7056355476379395,
+        "core90_area": 452608.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 29952,
+        "score": -7.087902545928955,
+        "mass16": 0.0003093276754952967,
+        "mass32": 0.0022547123953700066,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.4263000488281,
+        "entropy": 7.7056355476379395,
+        "core90_area": 452608.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 30208,
+        "score": -7.087902545928955,
+        "mass16": 0.0003093276754952967,
+        "mass32": 0.0022547123953700066,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.4263000488281,
+        "entropy": 7.7056355476379395,
+        "core90_area": 452608.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 30464,
+        "score": -7.087902545928955,
+        "mass16": 0.0003093276754952967,
+        "mass32": 0.0022547123953700066,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.4263000488281,
+        "entropy": 7.7056355476379395,
+        "core90_area": 452608.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 30720,
+        "score": -7.087902545928955,
+        "mass16": 0.0003093276754952967,
+        "mass32": 0.0022547123953700066,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.4263000488281,
+        "entropy": 7.7056355476379395,
+        "core90_area": 452608.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 30976,
+        "score": -7.087902545928955,
+        "mass16": 0.0003093276754952967,
+        "mass32": 0.0022547123953700066,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.4263000488281,
+        "entropy": 7.7056355476379395,
+        "core90_area": 452608.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 31232,
+        "score": -7.087902545928955,
+        "mass16": 0.0003093276754952967,
+        "mass32": 0.0022547123953700066,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.4263000488281,
+        "entropy": 7.7056355476379395,
+        "core90_area": 452608.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 31488,
+        "score": -7.087902545928955,
+        "mass16": 0.0003093276754952967,
+        "mass32": 0.0022547123953700066,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.4263000488281,
+        "entropy": 7.7056355476379395,
+        "core90_area": 452608.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 31744,
+        "score": -7.087902545928955,
+        "mass16": 0.0003093276754952967,
+        "mass32": 0.0022547123953700066,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.4263000488281,
+        "entropy": 7.7056355476379395,
+        "core90_area": 452608.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 32000,
+        "score": -7.087902545928955,
+        "mass16": 0.0003093276754952967,
+        "mass32": 0.0022547123953700066,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.4263000488281,
+        "entropy": 7.7056355476379395,
+        "core90_area": 452608.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 32256,
+        "score": -7.087039947509766,
+        "mass16": 0.00030959455762058496,
+        "mass32": 0.0022566579282283783,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.2685241699219,
+        "entropy": 7.706147193908691,
+        "core90_area": 452864.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 32512,
+        "score": -7.087039947509766,
+        "mass16": 0.00030959455762058496,
+        "mass32": 0.0022566579282283783,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.2685241699219,
+        "entropy": 7.706147193908691,
+        "core90_area": 452864.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 32768,
+        "score": -7.086922645568848,
+        "mass16": 0.00030963087920099497,
+        "mass32": 0.002256922423839569,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.31109619140625,
+        "entropy": 7.706155300140381,
+        "core90_area": 452864.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 33024,
+        "score": -7.086922645568848,
+        "mass16": 0.00030963087920099497,
+        "mass32": 0.002256922423839569,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.31109619140625,
+        "entropy": 7.706155300140381,
+        "core90_area": 452864.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 33280,
+        "score": -7.086922645568848,
+        "mass16": 0.00030963087920099497,
+        "mass32": 0.002256922423839569,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.31109619140625,
+        "entropy": 7.706155300140381,
+        "core90_area": 452864.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 33536,
+        "score": -7.086922645568848,
+        "mass16": 0.00030963087920099497,
+        "mass32": 0.002256922423839569,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.31109619140625,
+        "entropy": 7.706155300140381,
+        "core90_area": 452864.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 33792,
+        "score": -7.086922645568848,
+        "mass16": 0.00030963087920099497,
+        "mass32": 0.002256922423839569,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.31109619140625,
+        "entropy": 7.706155300140381,
+        "core90_area": 452864.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 34048,
+        "score": -7.086922645568848,
+        "mass16": 0.00030963087920099497,
+        "mass32": 0.002256922423839569,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.31109619140625,
+        "entropy": 7.706155300140381,
+        "core90_area": 452864.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 34304,
+        "score": -7.086922645568848,
+        "mass16": 0.00030963087920099497,
+        "mass32": 0.002256922423839569,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.31109619140625,
+        "entropy": 7.706155300140381,
+        "core90_area": 452864.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 34560,
+        "score": -7.086922645568848,
+        "mass16": 0.00030963087920099497,
+        "mass32": 0.002256922423839569,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.31109619140625,
+        "entropy": 7.706155300140381,
+        "core90_area": 452864.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 34816,
+        "score": -7.086922645568848,
+        "mass16": 0.00030963087920099497,
+        "mass32": 0.002256922423839569,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.31109619140625,
+        "entropy": 7.706155300140381,
+        "core90_area": 452864.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 35072,
+        "score": -7.086922645568848,
+        "mass16": 0.00030963087920099497,
+        "mass32": 0.002256922423839569,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.31109619140625,
+        "entropy": 7.706155300140381,
+        "core90_area": 452864.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 35328,
+        "score": -7.086922645568848,
+        "mass16": 0.00030963087920099497,
+        "mass32": 0.002256922423839569,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.31109619140625,
+        "entropy": 7.706155300140381,
+        "core90_area": 452864.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 35584,
+        "score": -7.086922645568848,
+        "mass16": 0.00030963087920099497,
+        "mass32": 0.002256922423839569,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.31109619140625,
+        "entropy": 7.706155300140381,
+        "core90_area": 452864.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 35840,
+        "score": -7.086922645568848,
+        "mass16": 0.00030963087920099497,
+        "mass32": 0.002256922423839569,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.31109619140625,
+        "entropy": 7.706155300140381,
+        "core90_area": 452864.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 36096,
+        "score": -7.086922645568848,
+        "mass16": 0.00030963087920099497,
+        "mass32": 0.002256922423839569,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.31109619140625,
+        "entropy": 7.706155300140381,
+        "core90_area": 452864.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 36352,
+        "score": -7.086922645568848,
+        "mass16": 0.00030963087920099497,
+        "mass32": 0.002256922423839569,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.31109619140625,
+        "entropy": 7.706155300140381,
+        "core90_area": 452864.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 36608,
+        "score": -7.086922645568848,
+        "mass16": 0.00030963087920099497,
+        "mass32": 0.002256922423839569,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.31109619140625,
+        "entropy": 7.706155300140381,
+        "core90_area": 452864.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 36864,
+        "score": -7.086922645568848,
+        "mass16": 0.00030963087920099497,
+        "mass32": 0.002256922423839569,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.31109619140625,
+        "entropy": 7.706155300140381,
+        "core90_area": 452864.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 37120,
+        "score": -7.086922645568848,
+        "mass16": 0.00030963087920099497,
+        "mass32": 0.002256922423839569,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.31109619140625,
+        "entropy": 7.706155300140381,
+        "core90_area": 452864.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 37376,
+        "score": -7.086922645568848,
+        "mass16": 0.00030963087920099497,
+        "mass32": 0.002256922423839569,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.31109619140625,
+        "entropy": 7.706155300140381,
+        "core90_area": 452864.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 37632,
+        "score": -7.086922645568848,
+        "mass16": 0.00030963087920099497,
+        "mass32": 0.002256922423839569,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.31109619140625,
+        "entropy": 7.706155300140381,
+        "core90_area": 452864.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 37888,
+        "score": -7.086922645568848,
+        "mass16": 0.00030963087920099497,
+        "mass32": 0.002256922423839569,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.31109619140625,
+        "entropy": 7.706155300140381,
+        "core90_area": 452864.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 38144,
+        "score": -7.086922645568848,
+        "mass16": 0.00030963087920099497,
+        "mass32": 0.002256922423839569,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.31109619140625,
+        "entropy": 7.706155300140381,
+        "core90_area": 452864.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 38400,
+        "score": -7.086922645568848,
+        "mass16": 0.00030963087920099497,
+        "mass32": 0.002256922423839569,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.31109619140625,
+        "entropy": 7.706155300140381,
+        "core90_area": 452864.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 38656,
+        "score": -7.086922645568848,
+        "mass16": 0.00030963087920099497,
+        "mass32": 0.002256922423839569,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.31109619140625,
+        "entropy": 7.706155300140381,
+        "core90_area": 452864.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 38912,
+        "score": -7.086922645568848,
+        "mass16": 0.00030963087920099497,
+        "mass32": 0.002256922423839569,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.31109619140625,
+        "entropy": 7.706155300140381,
+        "core90_area": 452864.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 39168,
+        "score": -7.086922645568848,
+        "mass16": 0.00030963087920099497,
+        "mass32": 0.002256922423839569,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.31109619140625,
+        "entropy": 7.706155300140381,
+        "core90_area": 452864.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 39424,
+        "score": -7.086922645568848,
+        "mass16": 0.00030963087920099497,
+        "mass32": 0.002256922423839569,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.31109619140625,
+        "entropy": 7.706155300140381,
+        "core90_area": 452864.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 39680,
+        "score": -7.086922645568848,
+        "mass16": 0.00030963087920099497,
+        "mass32": 0.002256922423839569,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.31109619140625,
+        "entropy": 7.706155300140381,
+        "core90_area": 452864.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 39936,
+        "score": -7.086922645568848,
+        "mass16": 0.00030963087920099497,
+        "mass32": 0.002256922423839569,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.31109619140625,
+        "entropy": 7.706155300140381,
+        "core90_area": 452864.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 40192,
+        "score": -7.086922645568848,
+        "mass16": 0.00030963087920099497,
+        "mass32": 0.002256922423839569,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.31109619140625,
+        "entropy": 7.706155300140381,
+        "core90_area": 452864.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 40448,
+        "score": -7.079416275024414,
+        "mass16": 0.00031196390045806766,
+        "mass32": 0.0022739279083907604,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.63555908203125,
+        "entropy": 7.68723726272583,
+        "core90_area": 444672.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 40704,
+        "score": -7.079416275024414,
+        "mass16": 0.00031196390045806766,
+        "mass32": 0.0022739279083907604,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.63555908203125,
+        "entropy": 7.68723726272583,
+        "core90_area": 444672.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 40960,
+        "score": -7.079416275024414,
+        "mass16": 0.00031196390045806766,
+        "mass32": 0.0022739279083907604,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.63555908203125,
+        "entropy": 7.68723726272583,
+        "core90_area": 444672.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 41216,
+        "score": -7.079416275024414,
+        "mass16": 0.00031196390045806766,
+        "mass32": 0.0022739279083907604,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.63555908203125,
+        "entropy": 7.68723726272583,
+        "core90_area": 444672.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 41472,
+        "score": -7.079071998596191,
+        "mass16": 0.00031207152642309666,
+        "mass32": 0.002274712547659874,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.62451171875,
+        "entropy": 7.68722677230835,
+        "core90_area": 444672.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 41728,
+        "score": -7.079071998596191,
+        "mass16": 0.00031207152642309666,
+        "mass32": 0.002274712547659874,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.62451171875,
+        "entropy": 7.68722677230835,
+        "core90_area": 444672.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 41984,
+        "score": -7.079065322875977,
+        "mass16": 0.0003120734472759068,
+        "mass32": 0.002274726517498493,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.6246337890625,
+        "entropy": 7.687224864959717,
+        "core90_area": 444672.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 42240,
+        "score": -7.079065322875977,
+        "mass16": 0.0003120734472759068,
+        "mass32": 0.002274726517498493,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.6246337890625,
+        "entropy": 7.687224864959717,
+        "core90_area": 444672.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 42496,
+        "score": -7.079065322875977,
+        "mass16": 0.0003120734472759068,
+        "mass32": 0.002274726517498493,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.6246337890625,
+        "entropy": 7.687224864959717,
+        "core90_area": 444672.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 42752,
+        "score": -7.079065322875977,
+        "mass16": 0.0003120734472759068,
+        "mass32": 0.002274726517498493,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.6246337890625,
+        "entropy": 7.687224864959717,
+        "core90_area": 444672.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 43008,
+        "score": -7.079065322875977,
+        "mass16": 0.0003120734472759068,
+        "mass32": 0.002274726517498493,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.6246337890625,
+        "entropy": 7.687224864959717,
+        "core90_area": 444672.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 43264,
+        "score": -7.079065322875977,
+        "mass16": 0.0003120734472759068,
+        "mass32": 0.002274726517498493,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.6246337890625,
+        "entropy": 7.687224864959717,
+        "core90_area": 444672.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 43520,
+        "score": -7.072854042053223,
+        "mass16": 0.00031401790329255164,
+        "mass32": 0.002288899850100279,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.40631103515625,
+        "entropy": 7.667961120605469,
+        "core90_area": 438784.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 43776,
+        "score": -7.072854042053223,
+        "mass16": 0.00031401790329255164,
+        "mass32": 0.002288899850100279,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.40631103515625,
+        "entropy": 7.667961120605469,
+        "core90_area": 438784.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 44032,
+        "score": -7.072854042053223,
+        "mass16": 0.00031401790329255164,
+        "mass32": 0.002288899850100279,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.40631103515625,
+        "entropy": 7.667961120605469,
+        "core90_area": 438784.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 44288,
+        "score": -7.072854042053223,
+        "mass16": 0.00031401790329255164,
+        "mass32": 0.002288899850100279,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.40631103515625,
+        "entropy": 7.667961120605469,
+        "core90_area": 438784.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 44544,
+        "score": -7.072854042053223,
+        "mass16": 0.00031401790329255164,
+        "mass32": 0.002288899850100279,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.40631103515625,
+        "entropy": 7.667961120605469,
+        "core90_area": 438784.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 44800,
+        "score": -7.072854042053223,
+        "mass16": 0.00031401790329255164,
+        "mass32": 0.002288899850100279,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.40631103515625,
+        "entropy": 7.667961120605469,
+        "core90_area": 438784.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 45056,
+        "score": -7.070966720581055,
+        "mass16": 0.0003146110684610903,
+        "mass32": 0.002293223049491644,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.48626708984375,
+        "entropy": 7.667024612426758,
+        "core90_area": 438272.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 45312,
+        "score": -7.070966720581055,
+        "mass16": 0.0003146110684610903,
+        "mass32": 0.002293223049491644,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.48626708984375,
+        "entropy": 7.667024612426758,
+        "core90_area": 438272.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 45568,
+        "score": -7.070652961730957,
+        "mass16": 0.0003147100214846432,
+        "mass32": 0.002293944824486971,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.50640869140625,
+        "entropy": 7.667085647583008,
+        "core90_area": 438272.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 45824,
+        "score": -7.07045841217041,
+        "mass16": 0.00031477113952860236,
+        "mass32": 0.002294389996677637,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.49285888671875,
+        "entropy": 7.666657447814941,
+        "core90_area": 438016.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 46080,
+        "score": -7.07045841217041,
+        "mass16": 0.00031477113952860236,
+        "mass32": 0.002294389996677637,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.49285888671875,
+        "entropy": 7.666657447814941,
+        "core90_area": 438016.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 46336,
+        "score": -7.07045841217041,
+        "mass16": 0.00031477113952860236,
+        "mass32": 0.002294389996677637,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.49285888671875,
+        "entropy": 7.666657447814941,
+        "core90_area": 438016.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 46592,
+        "score": -7.07045841217041,
+        "mass16": 0.00031477113952860236,
+        "mass32": 0.002294389996677637,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.49285888671875,
+        "entropy": 7.666657447814941,
+        "core90_area": 438016.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 46848,
+        "score": -7.07045841217041,
+        "mass16": 0.00031477113952860236,
+        "mass32": 0.002294389996677637,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.49285888671875,
+        "entropy": 7.666657447814941,
+        "core90_area": 438016.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 47104,
+        "score": -7.07045841217041,
+        "mass16": 0.00031477113952860236,
+        "mass32": 0.002294389996677637,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.49285888671875,
+        "entropy": 7.666657447814941,
+        "core90_area": 438016.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 47360,
+        "score": -7.07045841217041,
+        "mass16": 0.00031477113952860236,
+        "mass32": 0.002294389996677637,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.49285888671875,
+        "entropy": 7.666657447814941,
+        "core90_area": 438016.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 47616,
+        "score": -7.07045841217041,
+        "mass16": 0.00031477113952860236,
+        "mass32": 0.002294389996677637,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.49285888671875,
+        "entropy": 7.666657447814941,
+        "core90_area": 438016.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 47872,
+        "score": -7.07045841217041,
+        "mass16": 0.00031477113952860236,
+        "mass32": 0.002294389996677637,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.49285888671875,
+        "entropy": 7.666657447814941,
+        "core90_area": 438016.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 48128,
+        "score": -7.07045841217041,
+        "mass16": 0.00031477113952860236,
+        "mass32": 0.002294389996677637,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.49285888671875,
+        "entropy": 7.666657447814941,
+        "core90_area": 438016.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 48384,
+        "score": -7.07045841217041,
+        "mass16": 0.00031477113952860236,
+        "mass32": 0.002294389996677637,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.49285888671875,
+        "entropy": 7.666657447814941,
+        "core90_area": 438016.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 48640,
+        "score": -7.07045841217041,
+        "mass16": 0.00031477113952860236,
+        "mass32": 0.002294389996677637,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.49285888671875,
+        "entropy": 7.666657447814941,
+        "core90_area": 438016.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 48896,
+        "score": -7.069045066833496,
+        "mass16": 0.00031521625351160765,
+        "mass32": 0.002297634957358241,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.5999450683594,
+        "entropy": 7.666889190673828,
+        "core90_area": 438272.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 49152,
+        "score": -7.069045066833496,
+        "mass16": 0.00031521625351160765,
+        "mass32": 0.002297634957358241,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.5999450683594,
+        "entropy": 7.666889190673828,
+        "core90_area": 438272.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 49408,
+        "score": -7.069045066833496,
+        "mass16": 0.00031521625351160765,
+        "mass32": 0.002297634957358241,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.5999450683594,
+        "entropy": 7.666889190673828,
+        "core90_area": 438272.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 49664,
+        "score": -7.069045066833496,
+        "mass16": 0.00031521625351160765,
+        "mass32": 0.002297634957358241,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.5999450683594,
+        "entropy": 7.666889190673828,
+        "core90_area": 438272.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 49920,
+        "score": -7.069045066833496,
+        "mass16": 0.00031521625351160765,
+        "mass32": 0.002297634957358241,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.5999450683594,
+        "entropy": 7.666889190673828,
+        "core90_area": 438272.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 50176,
+        "score": -7.069045066833496,
+        "mass16": 0.00031521625351160765,
+        "mass32": 0.002297634957358241,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.5999450683594,
+        "entropy": 7.666889190673828,
+        "core90_area": 438272.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 50432,
+        "score": -7.069045066833496,
+        "mass16": 0.00031521625351160765,
+        "mass32": 0.002297634957358241,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.5999450683594,
+        "entropy": 7.666889190673828,
+        "core90_area": 438272.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 50688,
+        "score": -7.069045066833496,
+        "mass16": 0.00031521625351160765,
+        "mass32": 0.002297634957358241,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.5999450683594,
+        "entropy": 7.666889190673828,
+        "core90_area": 438272.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 50944,
+        "score": -7.069045066833496,
+        "mass16": 0.00031521625351160765,
+        "mass32": 0.002297634957358241,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.5999450683594,
+        "entropy": 7.666889190673828,
+        "core90_area": 438272.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 51200,
+        "score": -7.069045066833496,
+        "mass16": 0.00031521625351160765,
+        "mass32": 0.002297634957358241,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.5999450683594,
+        "entropy": 7.666889190673828,
+        "core90_area": 438272.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 51456,
+        "score": -7.069045066833496,
+        "mass16": 0.00031521625351160765,
+        "mass32": 0.002297634957358241,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.5999450683594,
+        "entropy": 7.666889190673828,
+        "core90_area": 438272.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 51712,
+        "score": -7.069045066833496,
+        "mass16": 0.00031521625351160765,
+        "mass32": 0.002297634957358241,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.5999450683594,
+        "entropy": 7.666889190673828,
+        "core90_area": 438272.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 51968,
+        "score": -7.069045066833496,
+        "mass16": 0.00031521625351160765,
+        "mass32": 0.002297634957358241,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.5999450683594,
+        "entropy": 7.666889190673828,
+        "core90_area": 438272.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 52224,
+        "score": -7.069045066833496,
+        "mass16": 0.00031521625351160765,
+        "mass32": 0.002297634957358241,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.5999450683594,
+        "entropy": 7.666889190673828,
+        "core90_area": 438272.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 52480,
+        "score": -7.069045066833496,
+        "mass16": 0.00031521625351160765,
+        "mass32": 0.002297634957358241,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.5999450683594,
+        "entropy": 7.666889190673828,
+        "core90_area": 438272.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 52736,
+        "score": -7.069045066833496,
+        "mass16": 0.00031521625351160765,
+        "mass32": 0.002297634957358241,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.5999450683594,
+        "entropy": 7.666889190673828,
+        "core90_area": 438272.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 52992,
+        "score": -7.069045066833496,
+        "mass16": 0.00031521625351160765,
+        "mass32": 0.002297634957358241,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.5999450683594,
+        "entropy": 7.666889190673828,
+        "core90_area": 438272.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 53248,
+        "score": -7.069045066833496,
+        "mass16": 0.00031521625351160765,
+        "mass32": 0.002297634957358241,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.5999450683594,
+        "entropy": 7.666889190673828,
+        "core90_area": 438272.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 53504,
+        "score": -7.069045066833496,
+        "mass16": 0.00031521625351160765,
+        "mass32": 0.002297634957358241,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.5999450683594,
+        "entropy": 7.666889190673828,
+        "core90_area": 438272.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 53760,
+        "score": -7.069045066833496,
+        "mass16": 0.00031521625351160765,
+        "mass32": 0.002297634957358241,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.5999450683594,
+        "entropy": 7.666889190673828,
+        "core90_area": 438272.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 54016,
+        "score": -7.069045066833496,
+        "mass16": 0.00031521625351160765,
+        "mass32": 0.002297634957358241,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.5999450683594,
+        "entropy": 7.666889190673828,
+        "core90_area": 438272.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 54272,
+        "score": -7.069045066833496,
+        "mass16": 0.00031521625351160765,
+        "mass32": 0.002297634957358241,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.5999450683594,
+        "entropy": 7.666889190673828,
+        "core90_area": 438272.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 54528,
+        "score": -7.069045066833496,
+        "mass16": 0.00031521625351160765,
+        "mass32": 0.002297634957358241,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.5999450683594,
+        "entropy": 7.666889190673828,
+        "core90_area": 438272.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 54784,
+        "score": -7.069045066833496,
+        "mass16": 0.00031521625351160765,
+        "mass32": 0.002297634957358241,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.5999450683594,
+        "entropy": 7.666889190673828,
+        "core90_area": 438272.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 55040,
+        "score": -7.069045066833496,
+        "mass16": 0.00031521625351160765,
+        "mass32": 0.002297634957358241,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.5999450683594,
+        "entropy": 7.666889190673828,
+        "core90_area": 438272.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 55296,
+        "score": -7.069045066833496,
+        "mass16": 0.00031521625351160765,
+        "mass32": 0.002297634957358241,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.5999450683594,
+        "entropy": 7.666889190673828,
+        "core90_area": 438272.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 55552,
+        "score": -7.069045066833496,
+        "mass16": 0.00031521625351160765,
+        "mass32": 0.002297634957358241,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.5999450683594,
+        "entropy": 7.666889190673828,
+        "core90_area": 438272.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 55808,
+        "score": -7.069045066833496,
+        "mass16": 0.00031521625351160765,
+        "mass32": 0.002297634957358241,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.5999450683594,
+        "entropy": 7.666889190673828,
+        "core90_area": 438272.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 56064,
+        "score": -7.069045066833496,
+        "mass16": 0.00031521625351160765,
+        "mass32": 0.002297634957358241,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.5999450683594,
+        "entropy": 7.666889190673828,
+        "core90_area": 438272.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 56320,
+        "score": -7.069045066833496,
+        "mass16": 0.00031521625351160765,
+        "mass32": 0.002297634957358241,
+        "map_distance": 570.6771240234375,
+        "expected_distance": 474.5999450683594,
+        "entropy": 7.666889190673828,
+        "core90_area": 438272.0,
+        "core90_covers_truth": false
+      },
+      {
+        "spent": 56576,
+        "score": -6.098866939544678,
+        "mass16": 0.000831680721603334,
+        "mass32": 0.0060621825978159904,
+        "map_distance": 185.5228729248047,
+        "expected_distance": 316.92694091796875,
+        "entropy": 7.72297477722168,
+        "core90_area": 467712.0,
+        "core90_covers_truth": true
+      },
+      {
+        "spent": 56832,
+        "score": -6.098866939544678,
+        "mass16": 0.000831680721603334,
+        "mass32": 0.0060621825978159904,
+        "map_distance": 185.5228729248047,
+        "expected_distance": 316.92694091796875,
+        "entropy": 7.72297477722168,
+        "core90_area": 467712.0,
+        "core90_covers_truth": true
+      },
+      {
+        "spent": 57088,
+        "score": -6.098866939544678,
+        "mass16": 0.000831680721603334,
+        "mass32": 0.0060621825978159904,
+        "map_distance": 185.5228729248047,
+        "expected_distance": 316.92694091796875,
+        "entropy": 7.72297477722168,
+        "core90_area": 467712.0,
+        "core90_covers_truth": true
+      },
+      {
+        "spent": 57344,
+        "score": -6.085702896118164,
+        "mass16": 0.0008427015272900462,
+        "mass32": 0.006142514292150736,
+        "map_distance": 185.5228729248047,
+        "expected_distance": 314.4695739746094,
+        "entropy": 7.708957195281982,
+        "core90_area": 460288.0,
+        "core90_covers_truth": true
+      },
+      {
+        "spent": 57600,
+        "score": -5.837345123291016,
+        "mass16": 0.001080276444554329,
+        "mass32": 0.00787421502172947,
+        "map_distance": 153.48004150390625,
+        "expected_distance": 297.8234558105469,
+        "entropy": 7.718380928039551,
+        "core90_area": 471296.0,
+        "core90_covers_truth": true
+      },
+      {
+        "spent": 57856,
+        "score": -5.836993217468262,
+        "mass16": 0.0010806561913341284,
+        "mass32": 0.007876982912421227,
+        "map_distance": 153.48004150390625,
+        "expected_distance": 297.8147277832031,
+        "entropy": 7.718215465545654,
+        "core90_area": 471552.0,
+        "core90_covers_truth": true
+      },
+      {
+        "spent": 58112,
+        "score": -5.586109161376953,
+        "mass16": 0.0013888190733268857,
+        "mass32": 0.010123205371201038,
+        "map_distance": 118.11504364013672,
+        "expected_distance": 298.8148193359375,
+        "entropy": 7.75938081741333,
+        "core90_area": 519936.0,
+        "core90_covers_truth": true
+      },
+      {
+        "spent": 58368,
+        "score": -5.585742950439453,
+        "mass16": 0.0013893272262066603,
+        "mass32": 0.010126909241080284,
+        "map_distance": 118.11504364013672,
+        "expected_distance": 298.71185302734375,
+        "entropy": 7.75910758972168,
+        "core90_area": 519680.0,
+        "core90_covers_truth": true
+      },
+      {
+        "spent": 58624,
+        "score": -5.581934928894043,
+        "mass16": 0.0013946288963779807,
+        "mass32": 0.010165553539991379,
+        "map_distance": 118.11504364013672,
+        "expected_distance": 298.73651123046875,
+        "entropy": 7.75929069519043,
+        "core90_area": 519680.0,
+        "core90_covers_truth": true
+      },
+      {
+        "spent": 58880,
+        "score": -5.581934928894043,
+        "mass16": 0.0013946288963779807,
+        "mass32": 0.010165553539991379,
+        "map_distance": 118.11504364013672,
+        "expected_distance": 298.73651123046875,
+        "entropy": 7.75929069519043,
+        "core90_area": 519680.0,
+        "core90_covers_truth": true
+      },
+      {
+        "spent": 59136,
+        "score": -5.581934928894043,
+        "mass16": 0.0013946288963779807,
+        "mass32": 0.010165553539991379,
+        "map_distance": 118.11504364013672,
+        "expected_distance": 298.73651123046875,
+        "entropy": 7.75929069519043,
+        "core90_area": 519680.0,
+        "core90_covers_truth": true
+      },
+      {
+        "spent": 59392,
+        "score": -5.581934928894043,
+        "mass16": 0.0013946288963779807,
+        "mass32": 0.010165553539991379,
+        "map_distance": 118.11504364013672,
+        "expected_distance": 298.73651123046875,
+        "entropy": 7.75929069519043,
+        "core90_area": 519680.0,
+        "core90_covers_truth": true
+      },
+      {
+        "spent": 59648,
+        "score": -5.581934928894043,
+        "mass16": 0.0013946288963779807,
+        "mass32": 0.010165553539991379,
+        "map_distance": 118.11504364013672,
+        "expected_distance": 298.73651123046875,
+        "entropy": 7.75929069519043,
+        "core90_area": 519680.0,
+        "core90_covers_truth": true
+      },
+      {
+        "spent": 59904,
+        "score": -5.581934928894043,
+        "mass16": 0.0013946288963779807,
+        "mass32": 0.010165553539991379,
+        "map_distance": 118.11504364013672,
+        "expected_distance": 298.73651123046875,
+        "entropy": 7.75929069519043,
+        "core90_area": 519680.0,
+        "core90_covers_truth": true
+      },
+      {
+        "spent": 60160,
+        "score": -5.581934928894043,
+        "mass16": 0.0013946288963779807,
+        "mass32": 0.010165553539991379,
+        "map_distance": 118.11504364013672,
+        "expected_distance": 298.73651123046875,
+        "entropy": 7.75929069519043,
+        "core90_area": 519680.0,
+        "core90_covers_truth": true
+      },
+      {
+        "spent": 60416,
+        "score": -5.581934928894043,
+        "mass16": 0.0013946288963779807,
+        "mass32": 0.010165553539991379,
+        "map_distance": 118.11504364013672,
+        "expected_distance": 298.73651123046875,
+        "entropy": 7.75929069519043,
+        "core90_area": 519680.0,
+        "core90_covers_truth": true
+      },
+      {
+        "spent": 60672,
+        "score": -5.581934928894043,
+        "mass16": 0.0013946288963779807,
+        "mass32": 0.010165553539991379,
+        "map_distance": 118.11504364013672,
+        "expected_distance": 298.73651123046875,
+        "entropy": 7.75929069519043,
+        "core90_area": 519680.0,
+        "core90_covers_truth": true
+      },
+      {
+        "spent": 60928,
+        "score": -5.581783294677734,
+        "mass16": 0.001394839957356453,
+        "mass32": 0.010167092084884644,
+        "map_distance": 118.11504364013672,
+        "expected_distance": 298.7314453125,
+        "entropy": 7.759176254272461,
+        "core90_area": 519680.0,
+        "core90_covers_truth": true
+      },
+      {
+        "spent": 61184,
+        "score": -5.5817108154296875,
+        "mass16": 0.001394941471517086,
+        "mass32": 0.010167831555008888,
+        "map_distance": 118.11504364013672,
+        "expected_distance": 298.68109130859375,
+        "entropy": 7.759050369262695,
+        "core90_area": 519680.0,
+        "core90_covers_truth": true
+      },
+      {
+        "spent": 61440,
+        "score": -5.5817108154296875,
+        "mass16": 0.001394941471517086,
+        "mass32": 0.010167831555008888,
+        "map_distance": 118.11504364013672,
+        "expected_distance": 298.68109130859375,
+        "entropy": 7.759050369262695,
+        "core90_area": 519680.0,
+        "core90_covers_truth": true
+      },
+      {
+        "spent": 61696,
+        "score": -5.5817108154296875,
+        "mass16": 0.001394941471517086,
+        "mass32": 0.010167831555008888,
+        "map_distance": 118.11504364013672,
+        "expected_distance": 298.68109130859375,
+        "entropy": 7.759050369262695,
+        "core90_area": 519680.0,
+        "core90_covers_truth": true
+      },
+      {
+        "spent": 61952,
+        "score": -5.5817108154296875,
+        "mass16": 0.001394941471517086,
+        "mass32": 0.010167831555008888,
+        "map_distance": 118.11504364013672,
+        "expected_distance": 298.68109130859375,
+        "entropy": 7.759050369262695,
+        "core90_area": 519680.0,
+        "core90_covers_truth": true
+      },
+      {
+        "spent": 62208,
+        "score": -5.3183770179748535,
+        "mass16": 0.0018151840195059776,
+        "mass32": 0.013231010176241398,
+        "map_distance": 131.32249450683594,
+        "expected_distance": 258.21112060546875,
+        "entropy": 7.579719543457031,
+        "core90_area": 581376.0,
+        "core90_covers_truth": true
+      },
+      {
+        "spent": 62464,
+        "score": -5.3183770179748535,
+        "mass16": 0.0018151840195059776,
+        "mass32": 0.013231010176241398,
+        "map_distance": 131.32249450683594,
+        "expected_distance": 258.21112060546875,
+        "entropy": 7.579719543457031,
+        "core90_area": 581376.0,
+        "core90_covers_truth": true
+      },
+      {
+        "spent": 62720,
+        "score": -5.3183770179748535,
+        "mass16": 0.0018151840195059776,
+        "mass32": 0.013231010176241398,
+        "map_distance": 131.32249450683594,
+        "expected_distance": 258.21112060546875,
+        "entropy": 7.579719543457031,
+        "core90_area": 581376.0,
+        "core90_covers_truth": true
+      },
+      {
+        "spent": 62976,
+        "score": -5.3183770179748535,
+        "mass16": 0.0018151840195059776,
+        "mass32": 0.013231010176241398,
+        "map_distance": 131.32249450683594,
+        "expected_distance": 258.21112060546875,
+        "entropy": 7.579719543457031,
+        "core90_area": 581376.0,
+        "core90_covers_truth": true
+      },
+      {
+        "spent": 63232,
+        "score": -5.3183770179748535,
+        "mass16": 0.0018151840195059776,
+        "mass32": 0.013231010176241398,
+        "map_distance": 131.32249450683594,
+        "expected_distance": 258.21112060546875,
+        "entropy": 7.579719543457031,
+        "core90_area": 581376.0,
+        "core90_covers_truth": true
+      },
+      {
+        "spent": 63488,
+        "score": -5.3183770179748535,
+        "mass16": 0.0018151840195059776,
+        "mass32": 0.013231010176241398,
+        "map_distance": 131.32249450683594,
+        "expected_distance": 258.21112060546875,
+        "entropy": 7.579719543457031,
+        "core90_area": 581376.0,
+        "core90_covers_truth": true
+      },
+      {
+        "spent": 63744,
+        "score": -5.3183770179748535,
+        "mass16": 0.0018151840195059776,
+        "mass32": 0.013231010176241398,
+        "map_distance": 131.32249450683594,
+        "expected_distance": 258.21112060546875,
+        "entropy": 7.579719543457031,
+        "core90_area": 581376.0,
+        "core90_covers_truth": true
+      },
+      {
+        "spent": 64000,
+        "score": -5.3183770179748535,
+        "mass16": 0.0018151840195059776,
+        "mass32": 0.013231010176241398,
+        "map_distance": 131.32249450683594,
+        "expected_distance": 258.21112060546875,
+        "entropy": 7.579719543457031,
+        "core90_area": 581376.0,
+        "core90_covers_truth": true
+      },
+      {
+        "spent": 64256,
+        "score": -5.3183770179748535,
+        "mass16": 0.0018151840195059776,
+        "mass32": 0.013231010176241398,
+        "map_distance": 131.32249450683594,
+        "expected_distance": 258.21112060546875,
+        "entropy": 7.579719543457031,
+        "core90_area": 581376.0,
+        "core90_covers_truth": true
+      },
+      {
+        "spent": 64512,
+        "score": -5.3183770179748535,
+        "mass16": 0.0018151840195059776,
+        "mass32": 0.013231010176241398,
+        "map_distance": 131.32249450683594,
+        "expected_distance": 258.21112060546875,
+        "entropy": 7.579719543457031,
+        "core90_area": 581376.0,
+        "core90_covers_truth": true
+      },
+      {
+        "spent": 64768,
+        "score": -5.3183770179748535,
+        "mass16": 0.0018151840195059776,
+        "mass32": 0.013231010176241398,
+        "map_distance": 131.32249450683594,
+        "expected_distance": 258.21112060546875,
+        "entropy": 7.579719543457031,
+        "core90_area": 581376.0,
+        "core90_covers_truth": true
+      },
+      {
+        "spent": 65024,
+        "score": -5.3183770179748535,
+        "mass16": 0.0018151840195059776,
+        "mass32": 0.013231010176241398,
+        "map_distance": 131.32249450683594,
+        "expected_distance": 258.21112060546875,
+        "entropy": 7.579719543457031,
+        "core90_area": 581376.0,
+        "core90_covers_truth": true
+      },
+      {
+        "spent": 65280,
+        "score": -5.3183770179748535,
+        "mass16": 0.0018151840195059776,
+        "mass32": 0.013231010176241398,
+        "map_distance": 131.32249450683594,
+        "expected_distance": 258.21112060546875,
+        "entropy": 7.579719543457031,
+        "core90_area": 581376.0,
+        "core90_covers_truth": true
+      },
+      {
+        "spent": 65536,
+        "score": -5.3183770179748535,
+        "mass16": 0.0018151840195059776,
+        "mass32": 0.013231010176241398,
+        "map_distance": 131.32249450683594,
+        "expected_distance": 258.21112060546875,
+        "entropy": 7.579719543457031,
+        "core90_area": 581376.0,
+        "core90_covers_truth": true
+      }
+    ],
+    "tile_ids": [
+      1637,
+      1698,
+      1699,
+      1700,
+      1701,
+      1760,
+      1762,
+      1763,
+      1824,
+      1825,
+      1826,
+      1886,
+      1887,
+      1888,
+      1889,
+      1949,
+      1950,
+      1951,
+      1952,
+      2013,
+      2014,
+      2015,
+      2016,
+      2077,
+      2079,
+      2080,
+      2081,
+      2082,
+      2138,
+      2139,
+      2143,
+      2145,
+      2202,
+      2203,
+      2204,
+      2205,
+      2207,
+      2209,
+      2210,
+      2213,
+      2268,
+      2269,
+      2271,
+      2272,
+      2274,
+      2275,
+      2277,
+      2278,
+      2279,
+      2332,
+      2333,
+      2334,
+      2335,
+      2336,
+      2337,
+      2338,
+      2339,
+      2340,
+      2341,
+      2397,
+      2398,
+      2399,
+      2401,
+      2402,
+      2405,
+      2406,
+      2466,
+      2467,
+      2468,
+      2469,
+      2470,
+      2471,
+      2532,
+      2533,
+      2535,
+      2536,
+      2537,
+      2596,
+      2597,
+      2598,
+      2599,
+      2600,
+      2663,
+      2664,
+      2726,
+      2727,
+      2791,
+      2792,
+      2793,
+      2794,
+      2795,
+      2851,
+      2853,
+      2854,
+      2855,
+      2860,
+      2861,
+      2862,
+      2863,
+      2915,
+      2916,
+      2919,
+      2921,
+      2922,
+      2923,
+      2924,
+      2980,
+      2981,
+      2982,
+      2983,
+      2984,
+      2985,
+      2989,
+      2990,
+      2991,
+      2992,
+      2993,
+      3044,
+      3049,
+      3050,
+      3051,
+      3052,
+      3053,
+      3054,
+      3110,
+      3111,
+      3112,
+      3113,
+      3118,
+      3119,
+      3120,
+      3121,
+      3177,
+      3179,
+      3180,
+      3181,
+      3182,
+      3183,
+      3187,
+      3188,
+      3189,
+      3190,
+      3191,
+      3241,
+      3242,
+      3243,
+      3247,
+      3248,
+      3249,
+      3250,
+      3251,
+      3252,
+      3253,
+      3307,
+      3308,
+      3309,
+      3310,
+      3311,
+      3312,
+      3315,
+      3316,
+      3317,
+      3318,
+      3319,
+      3320,
+      3321,
+      3322,
+      3376,
+      3377,
+      3378,
+      3379,
+      3380,
+      3381,
+      3382,
+      3383,
+      3384,
+      3385,
+      3437,
+      3438,
+      3439,
+      3440,
+      3441,
+      3445,
+      3446,
+      3447,
+      3448,
+      3449,
+      3450,
+      3451,
+      3452,
+      3453,
+      3502,
+      3505,
+      3506,
+      3507,
+      3509,
+      3510,
+      3511,
+      3512,
+      3513,
+      3514,
+      3515,
+      3516,
+      3517,
+      3566,
+      3575,
+      3576,
+      3577,
+      3578,
+      3579,
+      3580,
+      3639,
+      3640,
+      3641,
+      3642,
+      3643,
+      3644,
+      3702,
+      3703,
+      3704,
+      3705,
+      3706,
+      3707,
+      3766,
+      3767,
+      3768,
+      3769,
+      3770,
+      3771,
+      3772,
+      3828,
+      3829,
+      3830,
+      3831,
+      3832,
+      3834,
+      3835,
+      3893,
+      3894,
+      3895,
+      3896,
+      3897,
+      3898,
+      3955,
+      3956,
+      3957,
+      3958,
+      3959,
+      3960,
+      3961,
+      4018,
+      4019,
+      4023,
+      4024,
+      4086,
+      4087
+    ],
+    "informative": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      false,
+      false,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      false,
+      true,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      true,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      true,
+      false,
+      true,
+      false,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "snapshots": [
+      {
+        "label": "00",
+        "actual_history_index": 0,
+        "current_window": [
+          960,
+          896,
+          16
+        ],
+        "actual_next_window": [
+          960,
+          880,
+          16
+        ],
+        "informative": false,
+        "metrics": {
+          "spent": 256,
+          "score": -6.688706398010254,
+          "mass16": 0.00048828125,
+          "mass32": 0.003173828125,
+          "map_distance": 426.0376281738281,
+          "expected_distance": 474.3672180175781,
+          "entropy": 8.317766189575195,
+          "core90_area": 1048576.0,
+          "core90_covers_truth": true
+        }
+      },
+      {
+        "label": "01",
+        "actual_history_index": 1,
+        "current_window": [
+          960,
+          880,
+          16
+        ],
+        "actual_next_window": [
+          944,
+          880,
+          16
+        ],
+        "informative": false,
+        "metrics": {
+          "spent": 512,
+          "score": -6.688706398010254,
+          "mass16": 0.00048828125,
+          "mass32": 0.003173828125,
+          "map_distance": 426.0376281738281,
+          "expected_distance": 474.3672180175781,
+          "entropy": 8.317766189575195,
+          "core90_area": 1048576.0,
+          "core90_covers_truth": true
+        }
+      },
+      {
+        "label": "02",
+        "actual_history_index": 2,
+        "current_window": [
+          944,
+          880,
+          16
+        ],
+        "actual_next_window": [
+          960,
+          864,
+          16
+        ],
+        "informative": false,
+        "metrics": {
+          "spent": 768,
+          "score": -6.688706398010254,
+          "mass16": 0.00048828125,
+          "mass32": 0.003173828125,
+          "map_distance": 426.0376281738281,
+          "expected_distance": 474.3672180175781,
+          "entropy": 8.317766189575195,
+          "core90_area": 1048576.0,
+          "core90_covers_truth": true
+        }
+      },
+      {
+        "label": "final",
+        "actual_history_index": 255,
+        "current_window": [
+          544,
+          416,
+          16
+        ],
+        "actual_next_window": null,
+        "informative": false,
+        "metrics": {
+          "spent": 65536,
+          "score": -5.3183770179748535,
+          "mass16": 0.0018151840195059776,
+          "mass32": 0.013231010176241398,
+          "map_distance": 131.32249450683594,
+          "expected_distance": 258.21112060546875,
+          "entropy": 7.579719543457031,
+          "core90_area": 581376.0,
+          "core90_covers_truth": true
+        }
+      },
+      {
+        "label": "011_first_informative",
+        "actual_history_index": 11,
+        "current_window": [
+          944,
+          928,
+          16
+        ],
+        "actual_next_window": [
+          928,
+          912,
+          16
+        ],
+        "informative": true,
+        "metrics": {
+          "spent": 3072,
+          "score": -6.561184883117676,
+          "mass16": 0.0005577111151069403,
+          "mass32": 0.003585989587008953,
+          "map_distance": 1002.924072265625,
+          "expected_distance": 474.37384033203125,
+          "entropy": 7.770421504974365,
+          "core90_area": 517120.0,
+          "core90_covers_truth": true
+        }
+      },
+      {
+        "label": "012_after_first_informative",
+        "actual_history_index": 12,
+        "current_window": [
+          928,
+          912,
+          16
+        ],
+        "actual_next_window": [
+          944,
+          944,
+          16
+        ],
+        "informative": true,
+        "metrics": {
+          "spent": 3328,
+          "score": -6.412898063659668,
+          "mass16": 0.0006468596984632313,
+          "mass32": 0.004159200470894575,
+          "map_distance": 888.3657836914062,
+          "expected_distance": 462.47869873046875,
+          "entropy": 7.800601005554199,
+          "core90_area": 524800.0,
+          "core90_covers_truth": true
+        }
+      }
+    ],
+    "fusion": "P_i(s)=min_{j<=i, informative_j} p_j(s) / sum_u min_{j<=i, informative_j} p_j(u); uniform if no informative tile",
+    "normalization": "Discrete candidate probability mass, not probability density or exact Bayesian posterior",
+    "probability_sums_min_max": [
+      0.9999999206420398,
+      1.0000001310354492
+    ],
+    "raw_minimum_reproduction_max_abs_error": 4.220606364402357e-10,
+    "coverage_array": {
+      "shape": [
+        256,
+        64,
+        64
+      ],
+      "dtype": "uint8",
+      "meaning": "Exact cumulative acquired tile occupancy; each lattice cell is a native16x16 pixel block; repeat each spatial axis16 times for exact1024x1024 coverage"
+    },
+    "image_format": {
+      "pixels": [
+        1200,
+        1200
+      ],
+      "dpi": 600,
+      "resampling": "nearest, no smoothing",
+      "probability_cmap": "viridis",
+      "probability_vmin": 0,
+      "probability_vmax": 0.012191465124487877,
+      "log_display_transform": "log1p(999*p/vmax)/log(1000); *_log.png only; arrays unchanged",
+      "response_cmap": "magma",
+      "response_vmin": 0,
+      "response_vmax": 1,
+      "unknown_rgb": [
+        185,
+        199,
+        212
+      ],
+      "overlay_svg": "Cyan acquired coverage perimeter; pink actual next observed tile; separate editable vector asset"
+    },
+    "response_representation": "Saved acquired unit binary visibility responses passed to frozenPhase1; original physical intensity not available in saved HTML",
+    "limitations": [
+      "Single-source prototype, not a validated multisource RL loop",
+      "Steps0,1,2 are genuinely uninformative and have uniformbelief; informative later steps are additional assets, never relabeled",
+      "Obstacle mask unavailable in embedded trajectory; zero response can include blocked pixels, not inferred to be free space",
+      "Selected example still has substantial final localization error; no claim of source convergence",
+      "Checkpoint paths/hashes are recorded provenance; exporting saved arrays does not require checkpoint binaries"
+    ],
+    "final_metrics": {
+      "spent": 65536,
+      "score": -5.3183770179748535,
+      "mass16": 0.0018151840195059776,
+      "mass32": 0.013231010176241398,
+      "map_distance": 131.32249450683594,
+      "expected_distance": 258.21112060546875,
+      "entropy": 7.579719543457031,
+      "core90_area": 581376.0,
+      "core90_covers_truth": true
+    }
+  },
+  "unavailable_outputs": [],
+  "source_code_sha256": {
+    "Phase1_Single_Source_Single_Intensity/scripts/export_architecture_assets.py": "be024e553b1ef32abb9ef235b169b13b8e0b41f09e65df3ae6448de75da4a52a",
+    "Phase1_Single_Source_Single_Intensity/scripts/rind_assets_decomposition.py": "a36cce07f81029bcd9da907184af0526e08d1b4dee330fad61545743d49b6378",
+    "Phase1_Single_Source_Single_Intensity/scripts/rind_assets_localization.py": "85354c12442ab036784d841b6740d857caa34b6a0c03bee6df975e5f48e1a47a",
+    "Phase1_Single_Source_Single_Intensity/scripts/rind_assets_rl.py": "d4f169dc39602c31595dedb5418c481717e9ab73379b00866ca70350f62608cd",
+    "Phase2_Multi_Source/research/implicit_slots/mask_only_data.py": "db0b520575e6069923cd2663996cef44b0753c59169e8ecf736571c6cdb3f4a6",
+    "Phase2_Multi_Source/research/implicit_slots/sequential_count_shape.py": "126be4f971d071eab10ab40b3056cfa8ee224ab1f5921aec9808c504c25693ea",
+    "Phase2_Multi_Source/research/implicit_slots/sequential_objective.py": "6dc04a9afe662772c61411e3d7e55660ea416fbceef46212d5a04b273ffac3f9",
+    "Phase1_Single_Source_Single_Intensity/src/rind_phase1/physics.py": "e25760b8bee667bc40bcd5eee32646964ffe020626a3fa087e8e23aac38dbc3d",
+    "Phase1_Single_Source_Single_Intensity/src/rind_phase1/teacher.py": "4d4b65e48eaf342a017cdc031efe5bfd590989e5771491bbcdb0930b6ddf1b8f",
+    "Phase1_Single_Source_Single_Intensity/src/rind_phase1/search.py": "b84dd5d7920d5bea64e4e79357dcd5403434b9ae50f49b8c362134958725c33e",
+    "Phase2_Multi_Source/src/rind_phase2/data.py": "8b2204d7be220ac48b4fe0479f6d7ec608249727fe42b8588c82183b0d907003",
+    "Phase2_Multi_Source/src/rind_phase2/physics.py": "b5a825e195cdd37bee54c719de10a7367c0671f99aba60c9aa39b3abf38fe684",
+    "Phase2_Multi_Source/research/layered_residual/layered_residual.py": "c93e89aaaa584c9c3081d567d1d476a91ea823d7c847603f546cdd1f38e2957e",
+    "Phase2_Multi_Source/vendor/rind-dataset/rind_dataset/geometry.py": "f1ffc7d205e4bc8440fa93c50d01970af570c554685f2f7b002baeae7fb0d230",
+    "Phase2_Multi_Source/vendor/rind-dataset/rind_dataset/render.py": "690aad4961553e04ca1ecacef0ae18c1a613a44edea905be389e410893f3fb8b",
+    "Phase2_Multi_Source/vendor/rind-dataset/rind_dataset/__init__.py": "5db147aaa43beffd683f3b56cda1ddaef8612b52bd21d34cd6f3ed0adf2d0dc1",
+    "Phase2_Multi_Source/vendor/rind-dataset/rind_dataset/browser.py": "115886f6c954904f01de43f491d6c2caffdc498a77360f57a73b83b20d978e4e",
+    "Phase2_Multi_Source/vendor/rind-dataset/rind_dataset/dataset.py": "507881cf4d404674fdeae4d789301a90e66fc4b9eae2bcaa348943d00784d4b6",
+    "Phase2_Multi_Source/vendor/rind-dataset/rind_dataset/constants.py": "e1bce72c3c0a31a3357bfc54fe0ab5275047d0771f6adb44928c72216acc3385",
+    "Phase2_Multi_Source/vendor/rind-dataset/rind_dataset/runtime.py": "6d86de374c52479a337b5a5f7836f33f44fc38b64983965fbf9d933f82a34603"
+  },
+  "elapsed_seconds": 16.27708746600547,
+  "training_performed": false,
+  "assembly_provenance": {
+    "A_B_C_source": "/Users/yiyuqian0912/Desktop/G2-02/Phase1_Single_Source_Single_Intensity/figures/architecture_sample_scene3017_view12",
+    "server_original_manifest": "provenance/server_file_manifest.json",
+    "server_original_metadata": "provenance/server_metadata.json",
+    "scientific_arrays_and_panel_pngs_modified": false,
+    "D_separate_single_source_prototype": true,
+    "prior_partial_example": "scene769/view26 retained under _previous_exports"
+  }
+}

@@ -108,6 +108,8 @@ def _evaluate_one(config,output,index,seed=0,repetitions=1000,*,split='test',che
                             'tolerance':'roundoff_ulps * float32_eps * window_max; per pixel, not 5%'} if has_constraints else
                             {'available':False,'reason':'previous architecture has no hard conservation decoder'}),
         'elapsed_seconds':time.perf_counter()-started}
+    if index.get('layer_scope'):
+        report['evaluation_scope']=index['layer_scope']
     for size in sorted({r['size'] for r in rows}):
         selected=[r for r in rows if r['size']==size]
         report['by_size'][str(size)]={'windows':len(selected),
@@ -134,6 +136,11 @@ def _evaluate_one(config,output,index,seed=0,repetitions=1000,*,split='test',che
         lines+=['',f"约束验收：{report['constraint_audit']['accepted']}/{len(rows)}；负残差=0。未通过验收的窗口仍计入上述两个指标。",
                 '验收失败表示未完成。浮点缓存只允许舍入级误差，不添加任意最后一层。']
     else:lines+=['','旧模型无新守恒解码器，仅按同口径两个主要指标重新评估。']
+    if index.get('layer_scope'):
+        scope=index['layer_scope']['splits'][split]
+        lines+=['',f"本轮仅评估原测试/验证队列中R≤4的固定子集：{scope['retained_windows']}/{scope['original_windows']}个窗口；"
+                f"R≥5的{scope['excluded_R5plus']}个窗口明确排除，不能将本轮总体指标与原完整队列直接比较。",
+                'R是既有BFS有效层数，不是物理光源数；原数据、标签与权重保留。']
     (destination/(stem+'.zh-CN.md')).write_text('\n'.join(lines)+'\n')
     print(f'Sequential primary report: {destination/(stem+".json")}',flush=True)
     return report
@@ -141,6 +148,9 @@ def _evaluate_one(config,output,index,seed=0,repetitions=1000,*,split='test',che
 
 def evaluate_with_reference(config,output,index,seed=0,repetitions=1000,*,split='test',checkpoint_kind='best'):
     """After training, re-evaluate the previous FINAL best under identical rules."""
+    if config.get('r4_focus'):
+        from r4_focus import evaluate_with_reference as evaluate_r4
+        return evaluate_r4(config,output,index,seed,repetitions,split=split,checkpoint_kind=checkpoint_kind)
     current=_evaluate_one(config,output,index,seed,repetitions,split=split,checkpoint_kind=checkpoint_kind)
     if checkpoint_kind!='best' or not config.get('cache_source_root') or not config['training'].get('compare_previous_checkpoint',True):
         return current

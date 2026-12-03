@@ -1,0 +1,26 @@
+{
+  "date": "2026-11-13",
+  "scope": "engineering verification; not a full GPU model benchmark",
+  "checks": {
+    "new_unit_tests": 14,
+    "active_rl_regression_tests": {
+      "passed": 29,
+      "skipped": 1
+    },
+    "connected_view_regression_tests": 13,
+    "actual_small_frozen_rl_evaluation": {
+      "validation_episodes": 2,
+      "test_episodes": 12,
+      "completed": 14,
+      "resumed_completed_jobs": 14,
+      "path": "outputs/active_chain_package_verified"
+    },
+    "actual_v6_adapter_small_untrained_configuration": "passed, unresolved status correctly retained; no scientific result"
+  },
+  "not_run": [
+    "latest 20M Phase1 plus trained v6 multisource closed loop",
+    "full connected-view validation/test GPU evaluation",
+    "GPU memory/throughput benchmark"
+  ],
+  "server_entry": "./Phase1_Single_Source_Single_Intensity/run_active_chain_tmux.sh start all --gpus auto"
+}

@@ -7,8 +7,8 @@
 ## 当前主线
 
 1. **Phase1定位**：单贡献响应与窗口位置 → 全场源位置概率。已有正式测试结果。
-2. **Phase2分层**：原始多源响应与窗口位置 → 有效层数、无序二值贡献掩码。当前v6在学生内部自主减去单层贡献，只监督最终层数和掩码；新实验尚无最终测试结论。
-3. **后续闭环**：学生分层 → Phase1逐层定位 → 多视窗融合与主动选窗。环境已有原型，完整多源定位收益仍需验证。
+2. **Phase2分层**：原始多源响应与窗口位置 → 有效层数、无序二值贡献掩码。v6在学生内部自主减去单层贡献，只监督最终层数和掩码；本地已回收的正式测试为层数94.63%、单层IoU≥0.90通过率88.02%。复杂窗口仍有大量守恒拒绝，完整分析见[结果审核](Phase1_Single_Source_Single_Intensity/docs/BEST16_RL_RESULTS_REVIEW.zh-CN.md)。
+3. **RL主动观测**：冻结Phase1定位器，独立训练小型空间Actor–Critic选择16×16观测块。只扩展版已有9,872个测试几何的正式结果；可修剪版支持新增、删除、重新启用和停止，训练已完成、完整评价待补。完整多源闭环仍需跨窗贡献关联。
 
 当前关注层数预测准确率与单层IoU≥0.90通过率，两项等权。完整响应是守恒约束，不是v6重建loss。教师剥离顺序、中间残差、强度和真源编号不进入学生前向。有效层数R不等于物理源数K；32为兼容已有复杂标签的执行上限。
 
@@ -26,6 +26,16 @@
 
 ## 目录职责
 
+下一轮为[R4增量续训](Phase2_Multi_Source/docs/R4_FOCUS_TRAINING.zh-CN.md)：从上述实验最佳epoch46初始化，**只训练新增真实、不重复R4**，旧训练窗口不重跑，明确排除R≥5。固定R≤4验证/测试子集保护前三类，并在同一子集重新评估旧模型；没有合格改善则保留原最佳权重。启动：
+
+```bash
+./run_r4_masks_tmux.sh start all --training-data new-only --additional-r4 all --workers 16 \
+  --gpus auto --auto-batch --gpu-reserve-gib 12
+./run_r4_masks_tmux.sh status
+```
+
+默认输出`outputs/masks_implicit_v6_r4_incremental`。`all`追加所有符合去重和多样性限制的可用新R4；没有新数据则报告并停止。旧R4准备缓存参数相符时会自动复用，模型结构、教师BFS规则和原权重保持，R不等于真实光源数。只训练R4可能遗忘前三类，小学习率和验证保护用于控制被选权重的退化。
+
 | 路径 | 内容 |
 |---|---|
 | `Phase1_Single_Source_Single_Intensity/` | 单贡献物理教师、模型、训练、评价与位置场浏览器 |
@@ -39,7 +49,6 @@
 | 各阶段的 `configs/`、`tests/`、`docs/` | 版本化实验、回归测试、方法及运行文档 |
 | `docs/` | 跨阶段研究报告、状态和紧凑证据 |
 | `tools/` | 仓库检查、从正式源码构建服务器包 |
-| `Literature_Review/`、`G2_02_Initial_Proposal.pdf` | 团队文献与原proposal |
 
 Phase1的 `part_e/`、`student_baseline/` 仍是运行依赖。历史训练入口和配置用于复现旧权重；当前版本无需复制另一套源码目录。
 
@@ -102,6 +111,19 @@ unset RIND_MASKS_CONFIG RIND_DECOMPOSITION_CONFIG RIND_TMUX_SESSION
 
 ## 单源RL动态选窗（独立实验）
 
+最新连通视窗版支持**边缘添加、删除非割点块、重新启用和停止**，分别记录测量区域与保留区域。五档累计像素预算为4,096/16,384/65,536/131,072/262,144；删除不退款，融合会撤销该块证据。定位候选间距8像素，复用冻结Phase1权重；新选路器使用独立实验名。
+
+```bash
+./run_single_source_rl.sh all --gpus auto --gpu-min-free-gib 24 --gpu-max-utilization 100 \
+  --run-name single_source_rl_connected_view_full \
+  --config configs/active_rl_connected_view_full.json
+```
+
+2026-11-09修复验证结果汇总通信：使用独立CPU/Gloo分块通道并检查消息长度/阶段，避免GPU对象汇总申请异常巨量显存；模型和PPO仍在GPU。更新后可先运行`./run_single_source_rl.sh train --check-communication --gpus auto`，通过后用原实验名续训。
+
+该可修剪版已完成80,000个训练场景覆盖，策略约105K参数；完整评价因进程等待超时退出，尚无正式测试对照。前台、tmux、续训、下载及逐步修剪可视化见 [连通不规则视窗指南](Phase1_Single_Source_Single_Intensity/docs/CONNECTED_VIEW_RL.zh-CN.md)。下方保留已有完整测试结果的只扩展版。
+
+
 冻结已有Phase1定位器，训练选路策略。新版从一个16×16块开始，每次在整个已观测区域的四邻接边缘添加一个新块；独立查询Phase1，保留原始小窗概率的逐点最小值，再归一化。新增全量配置，继承全部80,000/10,000/10,000场景划分，测试排除上轮审阅的128个场景；以实际解析数量为准。每个训练场景至少完成一条轨迹后才允许结束。原64块乘积融合实验保留。
 
 ```bash
@@ -113,4 +135,4 @@ unset RIND_MASKS_CONFIG RIND_DECOMPOSITION_CONFIG RIND_TMUX_SESSION
 ./run_single_source_rl_tmux.sh status --run-name single_source_rl_frontier16_minimum_full
 ```
 
-运行、融合定义、参数与逐步HTML可视化见 [16块最小值版指南](Phase1_Single_Source_Single_Intensity/docs/FRONTIER16_MINIMUM_RL.zh-CN.md)。服务器原v1已完成128场景测试：观测扩展有效，但PPO未证明优于随机或直接扩窗；详见 [审核报告](Phase1_Single_Source_Single_Intensity/docs/results/rl_single_source_v1_review.zh-CN.md)。v2完成本地真实数据流程验证，100k模型的选路收益和H20效率待服务器评价。真源只用于训练奖励及离线评价，不进入策略。
+运行、融合定义、参数与逐步HTML可视化见 [16块最小值版指南](Phase1_Single_Source_Single_Intensity/docs/FRONTIER16_MINIMUM_RL.zh-CN.md)。服务器原v1已完成128场景测试：观测扩展有效，但PPO未证明优于随机或直接扩窗；详见 [审核报告](Phase1_Single_Source_Single_Intensity/docs/results/rl_single_source_v1_review.zh-CN.md)。后续16块只扩展版已完成80,000训练场景覆盖和9,872个测试几何评价：65,536像素预算下，PPO/随机平均MAP误差为307.38/478.97px，Recall@32为6.31%/3.13%。该版本有相对收益，但绝对定位仍不精确，不代表最新可修剪版的成绩。真源只用于训练奖励及离线评价，不进入策略。

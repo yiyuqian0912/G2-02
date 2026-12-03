@@ -1,0 +1,97 @@
+% Figure -- shared single-response locator f_theta (simplified).
+% Build: pdflatex rind_locator.tex   (panels: python3 render_panels.py)
+\documentclass[10pt,border=2pt]{standalone}
+\input{rind_style.tex}
+\begin{document}
+\begin{tikzpicture}[font=\scriptsize]
+% =====================================================================
+% (b) SHARED LOCATOR
+% =====================================================================
+\def\yB{-5.95}\def\yR{-6.75}\def\yG{-7.55}\def\yQ{-8.4}
+
+\node[img] (min) at (0.8,\yR) {\includegraphics[width=1.1cm]{panels/student_mask_1.png}};
+\node[lab, below=2pt of min] {Input $M_r$};
+\coordinate (lf) at (1.65,\yR);
+\draw[wire] (min.east) -- (lf);
+
+% CNN branches (boundary: 2 levels on Sobel edges; region: 3 levels; global: from region)
+\node[lab, anchor=south] at (3.7,{\yB+0.55}) {CNN encoder};
+\cuboid{b1}{3.05}{\yB}{0.10}{0.48}{cB}{}
+\cuboid{b2}{3.7}{\yB}{0.18}{0.34}{cB}{}
+\cuboid{r1}{3.05}{\yR}{0.10}{0.48}{cR}{}
+\cuboid{r2}{3.7}{\yR}{0.16}{0.36}{cR}{}
+\cuboid{r3}{4.3}{\yR}{0.18}{0.26}{cR}{}
+\cuboid{g1}{5.0}{\yG}{0.22}{0.18}{cG}{}
+\draw[arr] (lf) |- (b1-l);
+\draw[arr] (lf) -- (r1-l);
+\draw[arr] (b1-r) -- (b2-l);
+\draw[arr] (r1-r) -- (r2-l);
+\draw[arr] (r2-r) -- (r3-l);
+\coordinate (rg) at (4.7,\yR);
+\fill[flow] (rg) circle (0.03);
+\draw[arr] (rg) |- (g1-l);
+\node[dim, anchor=south west, font=\scriptsize, align=left] at (1.72,{\yB+0.02}) {boundary\\(Sobel)};
+\node[dim, anchor=south west, font=\scriptsize] at (1.72,{\yR+0.02}) {region};
+\node[dim, anchor=north, font=\scriptsize] at (5.05,{\yG-0.13}) {global};
+
+% token sets (+ positional embedding)
+\node[lab, anchor=south] at (5.8,{\yB+0.4}) {Token sets\\+ pos.\ emb.};
+\tokens{tB}{5.8}{\yB}{0.42}{6}{cB}{}
+\tokens{tR}{5.8}{\yR}{0.42}{6}{cR}{}
+\tokens{tG}{5.8}{\yG}{0.3}{4}{cG}{}
+\draw[arr] (b2-r) -- (tB.west);
+\draw[arr] (r3-r) -- (tR.west);
+\draw[arr] (g1-r) -- (tG.west);
+
+% candidate query: source, window and relative-geometry MLPs, summed
+\node[lab, anchor=west] (sin) at (0.2,\yQ) {Candidate $s$, window $W$};
+\fourier{fs}{3.0}{\yQ}
+\node[dim, anchor=north] at (3.0,{\yQ-0.12}) {Fourier $\gamma$};
+\mlp{qm}{3.9}{\yQ}{0.6}{0.42}{0.24}{cQ}
+\node[dim, anchor=north] at (3.9,{\yQ-0.22}) {Query MLPs};
+\fill[cQ!65] (4.55,{\yQ-0.11}) rectangle (4.67,{\yQ+0.11});
+\node[lab, anchor=north] at (4.61,{\yQ-0.12}) {$q$};
+\draw[arr] (sin.east) -- (fs-l);
+\draw[arr] (fs-r) -- (qm-l);
+\draw[arr] (qm-r) -- (4.55,\yQ);
+
+% role cross-attention (2-D RoPE), heads 4 / 2 / 2
+\node[lab, anchor=south] at (8.15,{\yB+0.4}) {Cross-attention\\(2-D RoPE)};
+\stack{aB}{8.15}{\yB}{1.7}{0.5}{cB}{Boundary attn.}
+\stack{aR}{8.15}{\yR}{1.7}{0.5}{cR}{Region attn.}
+\stack{aG}{8.15}{\yG}{1.7}{0.5}{cG}{Global attn.}
+\def\bus{6.75}
+\draw[wire, draw=cQ!80!black] (4.67,\yQ) -- (10.95,\yQ);
+\draw[wire, draw=cQ!80!black] (\bus,\yQ) -- (\bus,{\yB-0.12});
+\fill[cQ!80!black] (\bus,\yQ) circle (0.03);
+\foreach \r in {B,R,G}{
+  \draw[arr, draw=cQ!80!black] (\bus,{\csname y\r\endcsname-0.12}) -- ($(a\r.west)+(0,-0.12)$);
+  \draw[draw=white, line width=1.8pt] ($(t\r.east)+(0.06,0.12)$) -- ($(a\r.west)+(-0.08,0.12)$);
+  \draw[arr] ($(t\r.east)+(0,0.12)$) -- ($(a\r.west)+(0,0.12)$);}
+\node[dim, anchor=south] at (6.3,{\yR+0.13}) {$K,V$};
+\node[dim, anchor=north west] at (\bus,{\yQ+0.3}) {$Q$};
+
+% energy head on [q, c_B, c_R, c_G, gated mix] and normalisation
+\coordinate (cc) at (9.75,\yR);
+\foreach \r in {B,R,G}{\draw[wire] ($(a\r.east)+(0.12,0.06)$) -| (cc);}
+\mlp{em}{10.95}{\yR}{1.1}{1.1}{0.36}{cQ}
+\node[lab] at (10.87,\yR) {Energy\\MLP};
+\draw[arr] (cc) -- (em-l);
+\draw[arr, draw=cQ!80!black] (10.95,\yQ) -- (10.95,{\yR-0.55});
+\node[dim, anchor=west] at (11.0,{\yG-0.25}) {$q$ (skip)};
+\node[dim, anchor=south] at (10.05,{\yR+0.02}) {concat.};
+\node[op, minimum size=0.5cm] (E) at (12.25,\yR) {$E$};
+\node[dim, anchor=north] at ($(E.south)+(0,-0.02)$) {$E_\theta(s)$};
+\draw[arr] (em-r) -- (E);
+\node[block, minimum width=1.35cm, minimum height=0.62cm] (smx) at (13.8,\yR) {Softmax\\over all $s$};
+\draw[arr] (E) -- (smx);
+\node[img] (pout) at (15.75,\yR) {\includegraphics[width=1.2cm]{panels/student_prob_1.png}};
+\node[lab, below=2pt of pout] {Output $p_r(s)$};
+\draw[arr] (smx) -- (pout);
+
+\begin{scope}[on background layer]
+  % (outer frame removed)
+\end{scope}
+
+\end{tikzpicture}
+\end{document}

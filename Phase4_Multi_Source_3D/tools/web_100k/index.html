@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RIND3D · 256 场景与教师标签</title><link rel="stylesheet" href="/style.css">
+<script type="importmap">{"imports":{"three":"/vendor/three.module.js"}}</script></head>
+<body>
+<header><div><strong>RIND<span>3D</span></strong><small>场景与教师标签浏览器</small></div><span id="counts">正在加载…</span><span class="badge">本地 · 只读 · 离线可用</span></header>
+<div class="workspace"><aside>
+<h2>选择观测</h2><label>几何族筛选<select id="family"><option value="">全部</option></select></label>
+<label>场景<select id="scene"></select></label><label>局部视窗<select id="window"></select></label>
+<label>响应通道<select id="source"></select></label>
+<div class="strength-settings"><h3>场景强度 · 可视化设置</h3>
+<label>响应方式<select id="response-mode"><option value="weighted" selected>加权响应 Σ aⱼVⱼ</option><option value="unit">原始二值／单位强度叠加</option></select></label>
+<div id="strength-inputs"></div><div class="seed-row"><label>示例种子<input id="strength-seed" type="number" min="0" step="1" value="0"></label><button id="random-strengths">生成示例强度</button></div>
+<p id="strength-note" class="hint">原始数据保存独立二值响应；这里设置的强度不是数据集真值。同一场景所有视窗共用，保存在本浏览器。</p></div>
+<label class="check"><input type="checkbox" id="truth" checked>显示真源（仅评估标注）</label>
+<label class="check"><input type="checkbox" id="obstacles" checked>显示障碍物</label>
+<label class="check"><input type="checkbox" id="points" checked>显示教师概率场</label>
+<button id="reset">重置两个三维视角</button>
+<div id="metadata"></div><p class="hint">两个三维视图均可左键旋转、滚轮缩放、右键平移。全场与局部可独立查看。</p>
+<details><summary>计时报告</summary><pre id="timing">未发现计时报告</pre></details>
+</aside><main>
+<div id="status" role="status">正在读取场景…</div>
+<section class="top"><div class="panel"><div class="panel-title"><h2>全场教师概率 · 三维</h2><span>世界坐标 X / Y / Z</span></div>
+<div class="toolbar"><label>概率场对应源<select id="teacher-source"></select></label>
+<label class="check"><input id="field-all" type="checkbox">各源概率场分色叠加</label>
+<label>显示方式<select id="field-mode"><option value="voxels">概率体素</option><option value="points">概率点云</option></select></label>
+<label>目标概率质量<select id="field-mass"><option value="0.5">50%</option><option value="0.9" selected>90%</option><option value="0.99">99%</option><option value="1">100%</option></select></label>
+<label>最多网格数<select id="field-limit"><option value="15000">15,000</option><option value="40000" selected>40,000</option><option value="100000">100,000</option></select></label>
+<label>不透明度<input id="field-opacity" type="range" min="10" max="100" value="70" aria-label="教师概率体素不透明度"></label><button id="focus-field" class="inline-button">聚焦概率场</button></div>
+<div id="viewport" class="viewport"></div><div id="field-legend" class="legend"></div><div id="field-source-legend" class="source-legend"></div><p id="points-note" class="hint">青色线框表示当前视窗。</p></div>
+<div class="panel summary"><h2>教师答案</h2><div id="posterior-stats">选择单源通道后显示教师标签。</div><p class="hint">概率是 128³ 网格上的离散质量。投影对第三轴求和，保留全部概率；三维显示的实际质量会单列。缺失或未计算的标签不会被替换为真源。</p></div></section>
+<section class="panel"><div class="panel-title"><h2>局部视窗响应 · 三维</h2><span id="volume-coordinates">原始世界坐标</span></div>
+<div class="toolbar"><label>显示方式<select id="volume-mode"><option value="voxels">响应体素</option><option value="points">响应点云</option></select></label>
+<label>显示精细度<select id="volume-quality"><option value="32">32³ 上限 · 快速</option><option value="48" selected>48³ 上限</option><option value="64">64³ 上限 · 精细</option></select></label>
+<label>Z 方向裁切<input id="volume-clip" type="range" min="1" max="100" value="100" aria-label="局部三维 Z 方向裁切"></label>
+<label class="check"><input id="volume-lit" type="checkbox" checked>亮区</label>
+<label class="check"><input id="volume-dark" type="checkbox">暗区</label>
+<label class="check"><input id="volume-solid" type="checkbox" checked>障碍物</label></div>
+<div id="local-viewport" class="viewport local-viewport"></div><div id="volume-legend" class="legend"></div>
+<p id="volume-note" class="hint">正在读取保存的局部三维体素…</p></section>
+<section class="panel"><div class="panel-title"><h2>逐源贡献与概率标签</h2><span>共用当前 XY 切片与同一响应色标</span></div><div id="component-cards" class="component-cards"></div><div id="component-legend" class="legend"></div><p class="hint">每个源独立保存 Vⱼ；下图显示 aⱼVⱼ 与它们的总和。点击源卡片可查看该源的三维响应和概率场。概率标签由该源二值掩码决定，调整强度不会改变它。无有效响应边界的通道会明确标记为未计算。</p></section>
+<section class="panel"><div class="panel-title"><h2>局部响应 · 原始分辨率切片</h2><span>黑＝暗区　蓝＝障碍物；色标为响应值</span></div><p id="response-note" class="hint"></p><div class="three-panels" id="slices"></div><div id="response-legend" class="legend"></div></section>
+<section class="panel"><div class="panel-title"><h2>教师全场概率 · 三轴质量投影</h2><span>暗色低 → 黄色高；各轴使用同一色标</span></div><div class="three-panels" id="projections"></div><div id="prob-legend" class="legend"></div></section>
+<details class="panel"><summary>原始元数据与标签认证信息</summary><pre id="raw"></pre></details>
+<p class="hint footer">此页面读取真实几何、独立可见性与教师答案。强度是浏览器演示／自定义设置，不是原始数据集记录；单位模式的总响应表示可见源数量。各源概率场独立归一化，分色叠加仅供对照，不是完整多源联合后验。</p>
+</main></div><script type="module" src="/app.js"></script></body></html>

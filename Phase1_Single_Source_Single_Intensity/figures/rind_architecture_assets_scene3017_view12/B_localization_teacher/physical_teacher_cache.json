@@ -1,0 +1,110 @@
+{
+  "contract": {
+    "scene": 3017,
+    "view": 12,
+    "config": {
+      "spacing": 16,
+      "temperature": 0.05,
+      "alpha": 1.0,
+      "beta": 0.0,
+      "boundary_lambda": 2.0,
+      "boundary_sigma": 1.0,
+      "shadow_screening": true,
+      "backend": "numba"
+    },
+    "manifest_sha256": "ed99427bb48183c0b9dd0f5f97349358befc9548f4fec9563a726b5c40b2893a",
+    "response_sha256": "0f3ee319522ae853bab436f9e5a0b1051b488746104899acdc269c26d6f22b28",
+    "masks_sha256": "abcab36b284bc5a1d39dcedf42711882cf273d107beaefa8a3f84fc64dc73c78",
+    "obstacle_sha256": "434d0898d8cbe1acca32d5b1e5d5fb3d14ee3afb2590d05c524ef6cc51bfc2ad",
+    "scene_obstacle_types_sha256": "25ff1e21e29ce3dbb7c49afedabff28ac3b5b5a309afb6c161a07b421d417e75",
+    "scene_obstacle_params_sha256": "8f0ab120d9ed06e62afb09f72c102bf4df96b81a2bdbf995fd837af4658abe2e",
+    "physics_code_sha256": {
+      "Phase1_Single_Source_Single_Intensity/scripts/rind_assets_localization.py": "85354c12442ab036784d841b6740d857caa34b6a0c03bee6df975e5f48e1a47a",
+      "Phase1_Single_Source_Single_Intensity/src/rind_phase1/physics.py": "e25760b8bee667bc40bcd5eee32646964ffe020626a3fa087e8e23aac38dbc3d",
+      "Phase1_Single_Source_Single_Intensity/src/rind_phase1/teacher.py": "4d4b65e48eaf342a017cdc031efe5bfd590989e5771491bbcdb0930b6ddf1b8f",
+      "Phase1_Single_Source_Single_Intensity/src/rind_phase1/search.py": "b84dd5d7920d5bea64e4e79357dcd5403434b9ae50f49b8c362134958725c33e",
+      "Phase2_Multi_Source/src/rind_phase2/data.py": "8b2204d7be220ac48b4fe0479f6d7ec608249727fe42b8588c82183b0d907003",
+      "Phase2_Multi_Source/src/rind_phase2/physics.py": "b5a825e195cdd37bee54c719de10a7367c0671f99aba60c9aa39b3abf38fe684",
+      "Phase2_Multi_Source/research/layered_residual/layered_residual.py": "c93e89aaaa584c9c3081d567d1d476a91ea823d7c847603f546cdd1f38e2957e",
+      "Phase2_Multi_Source/vendor/rind-dataset/rind_dataset/render.py": "690aad4961553e04ca1ecacef0ae18c1a613a44edea905be389e410893f3fb8b",
+      "Phase2_Multi_Source/vendor/rind-dataset/rind_dataset/constants.py": "e1bce72c3c0a31a3357bfc54fe0ab5275047d0771f6adb44928c72216acc3385",
+      "Phase2_Multi_Source/vendor/rind-dataset/rind_dataset/__init__.py": "5db147aaa43beffd683f3b56cda1ddaef8612b52bd21d34cd6f3ed0adf2d0dc1",
+      "Phase2_Multi_Source/vendor/rind-dataset/rind_dataset/runtime.py": "6d86de374c52479a337b5a5f7836f33f44fc38b64983965fbf9d933f82a34603",
+      "Phase2_Multi_Source/vendor/rind-dataset/rind_dataset/browser.py": "115886f6c954904f01de43f491d6c2caffdc498a77360f57a73b83b20d978e4e",
+      "Phase2_Multi_Source/vendor/rind-dataset/rind_dataset/dataset.py": "507881cf4d404674fdeae4d789301a90e66fc4b9eae2bcaa348943d00784d4b6",
+      "Phase2_Multi_Source/vendor/rind-dataset/rind_dataset/geometry.py": "f1ffc7d205e4bc8440fa93c50d01970af570c554685f2f7b002baeae7fb0d230"
+    }
+  },
+  "metadata": {
+    "computed_for_export": true,
+    "implementation": "layered_residual._phase1_layers_from_one_uniform_pass",
+    "scene_id": 3017,
+    "view_id": 12,
+    "spacing": 16.0,
+    "temperature": 0.05,
+    "alpha": 1.0,
+    "beta": 0.0,
+    "boundary_lambda": 2.0,
+    "boundary_sigma": 1.0,
+    "requested_backend": "numba",
+    "resolved_backend": "numba",
+    "gpu_device": null,
+    "shadow_screening": {
+      "performed": true,
+      "enabled": true,
+      "rule": "reject candidate if its unit visibility is positive at any free observed-zero pixel",
+      "shadow_pixels": 3190,
+      "geometry_valid_candidates": 3659,
+      "retained_candidates": 2521,
+      "rejected_candidates": 1138,
+      "retained_fraction": 0.6889860617655097
+    },
+    "grid": {
+      "candidate_domain": "world_minus_window",
+      "quadtree_prior": false,
+      "source_location_scope": "outside_observation_window",
+      "world_size": 1024,
+      "window": [
+        0,
+        640,
+        128
+      ],
+      "bounds": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "boundary_rule": "half-open; terminal world edges included",
+      "candidate_spacing": 16.0,
+      "grid_origin": [
+        0.0,
+        0.0
+      ],
+      "grid_phase": "half_spacing_cell_centers",
+      "ordering": "row-major: y ascending, then x ascending",
+      "sampling_measure": "equal_mass_per_valid_uniform_grid_point",
+      "target_semantics": "fixed_window_world_discrete_compatibility",
+      "reference_positions_in_support": false
+    },
+    "elapsed_seconds": 5.284731041999294,
+    "physical_source_truth_used_as_target": false,
+    "probability_semantics": "discrete equal-prior Gibbs compatibility mass",
+    "single_source_realizability_check": "finite grid only; exact matches recorded, not continuous proof",
+    "minimum_physical_cost": [
+      0.14011717520342828,
+      0.00797298230219526,
+      0.0
+    ],
+    "exact_grid_matches": [
+      0,
+      0,
+      1
+    ],
+    "probability_sums_float64": [
+      0.9999999999999999,
+      0.9999999999999998,
+      1.0000000000000002
+    ]
+  }
+}

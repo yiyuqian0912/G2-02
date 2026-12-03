@@ -1,0 +1,67 @@
+{
+  "purpose": "Post-inference evaluation only; original arrays and model outputs unchanged",
+  "fresh_true_visibility_and_nearest_grid_diagnostics": [
+    {
+      "true_source_index_zero_based": 0,
+      "true_xy": [
+        760.4546941686989,
+        614.9408776119137
+      ],
+      "fresh_visibility_mismatch_pixels": 0,
+      "nearest_grid_candidate_xy": [
+        760.0,
+        616.0
+      ],
+      "nearest_grid_distance": 1.1526001127860268,
+      "nearest_candidate_observed_zero_violations": 15
+    },
+    {
+      "true_source_index_zero_based": 1,
+      "true_xy": [
+        109.45505271143452,
+        533.4338209459407
+      ],
+      "fresh_visibility_mismatch_pixels": 0,
+      "nearest_grid_candidate_xy": [
+        104.0,
+        536.0
+      ],
+      "nearest_grid_distance": 6.028505206269759,
+      "nearest_candidate_observed_zero_violations": 55
+    },
+    {
+      "true_source_index_zero_based": 2,
+      "true_xy": [
+        777.6986733819689,
+        985.1874709346652
+      ],
+      "fresh_visibility_mismatch_pixels": 0,
+      "nearest_grid_candidate_xy": [
+        776.0,
+        984.0
+      ],
+      "nearest_grid_distance": 2.072577737814474,
+      "nearest_candidate_observed_zero_violations": 33
+    }
+  ],
+  "corresponding_true_source_map_errors": [
+    {
+      "teacher_layer_one_based": 1,
+      "student_layer_one_based": 2,
+      "true_source_index_zero_based": 2,
+      "map_error_to_corresponding_true_source": 676.4940687675872
+    },
+    {
+      "teacher_layer_one_based": 2,
+      "student_layer_one_based": 1,
+      "true_source_index_zero_based": 0,
+      "map_error_to_corresponding_true_source": 503.0286718314008
+    },
+    {
+      "teacher_layer_one_based": 3,
+      "student_layer_one_based": 3,
+      "true_source_index_zero_based": 1,
+      "map_error_to_corresponding_true_source": 175.3593668529161
+    }
+  ]
+}

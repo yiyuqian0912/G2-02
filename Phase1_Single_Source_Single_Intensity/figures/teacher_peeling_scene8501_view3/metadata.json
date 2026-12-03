@@ -1,0 +1,425 @@
+{
+  "scene_id": 8501,
+  "view_id": 3,
+  "window": [
+    256,
+    256,
+    128
+  ],
+  "dataset_root": "/Users/yiyuqian0912/Desktop/G2-02/Phase2_Multi_Source/data/raw/phase2-multi-source",
+  "physical_source_count_K": 4,
+  "effective_layer_count_R": 4,
+  "status": "complete",
+  "reconstruction_max_error": 0.0,
+  "final_residual_max": 0.0,
+  "rounds": [
+    {
+      "layer": 1,
+      "strength": 0.10586877989714749,
+      "seed_region": 1,
+      "mask_free_area_fraction": 0.67724609375,
+      "trace": {
+        "strength": 0.10586877989714749,
+        "seed": 1,
+        "positive": [
+          0,
+          1,
+          2,
+          4,
+          5
+        ],
+        "negative": [
+          6
+        ],
+        "unknown": [],
+        "conflict": [
+          3,
+          7
+        ],
+        "present_reached": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          7
+        ],
+        "exit_reached": [
+          3,
+          6,
+          7
+        ],
+        "transitions": [
+          {
+            "from": 1,
+            "to": 0,
+            "delta": 0.2258950299522985,
+            "drop": 0.0,
+            "target_present": true,
+            "reason": "response_increase"
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "delta": 0.5620766303599145,
+            "drop": 0.0,
+            "target_present": true,
+            "reason": "response_increase"
+          },
+          {
+            "from": 1,
+            "to": 3,
+            "delta": 0.120026250055151,
+            "drop": 0.0,
+            "target_present": true,
+            "reason": "response_increase"
+          },
+          {
+            "from": 1,
+            "to": 4,
+            "delta": 1.528442282247776,
+            "drop": 0.0,
+            "target_present": true,
+            "reason": "response_increase"
+          },
+          {
+            "from": 1,
+            "to": 5,
+            "delta": 0.9663656518878613,
+            "drop": 0.0,
+            "target_present": true,
+            "reason": "response_increase"
+          },
+          {
+            "from": 1,
+            "to": 6,
+            "delta": -0.10586877989714749,
+            "drop": 0.10586877989714749,
+            "target_present": false,
+            "reason": "drop_equals_current_layer"
+          },
+          {
+            "from": 1,
+            "to": 7,
+            "delta": 0.8604968719907138,
+            "drop": 0.0,
+            "target_present": true,
+            "reason": "response_increase"
+          },
+          {
+            "from": 0,
+            "to": 1,
+            "delta": -0.2258950299522985,
+            "drop": 0.2258950299522985,
+            "target_present": true,
+            "reason": "other_contribution_exits"
+          },
+          {
+            "from": 0,
+            "to": 3,
+            "delta": -0.10586877989714749,
+            "drop": 0.10586877989714749,
+            "target_present": false,
+            "reason": "drop_equals_current_layer"
+          },
+          {
+            "from": 2,
+            "to": 1,
+            "delta": -0.5620766303599145,
+            "drop": 0.5620766303599145,
+            "target_present": true,
+            "reason": "other_contribution_exits"
+          },
+          {
+            "from": 2,
+            "to": 4,
+            "delta": 0.9663656518878613,
+            "drop": 0.0,
+            "target_present": true,
+            "reason": "response_increase"
+          },
+          {
+            "from": 3,
+            "to": 0,
+            "delta": 0.10586877989714749,
+            "drop": 0.0,
+            "target_present": true,
+            "reason": "response_increase"
+          },
+          {
+            "from": 3,
+            "to": 1,
+            "delta": -0.120026250055151,
+            "drop": 0.120026250055151,
+            "target_present": true,
+            "reason": "other_contribution_exits"
+          },
+          {
+            "from": 3,
+            "to": 6,
+            "delta": -0.2258950299522985,
+            "drop": 0.2258950299522985,
+            "target_present": false,
+            "reason": "destination_below_current_layer"
+          },
+          {
+            "from": 4,
+            "to": 1,
+            "delta": -1.528442282247776,
+            "drop": 1.528442282247776,
+            "target_present": true,
+            "reason": "other_contribution_exits"
+          },
+          {
+            "from": 4,
+            "to": 2,
+            "delta": -0.9663656518878613,
+            "drop": 0.9663656518878613,
+            "target_present": true,
+            "reason": "other_contribution_exits"
+          },
+          {
+            "from": 4,
+            "to": 5,
+            "delta": -0.5620766303599145,
+            "drop": 0.5620766303599145,
+            "target_present": true,
+            "reason": "other_contribution_exits"
+          },
+          {
+            "from": 5,
+            "to": 1,
+            "delta": -0.9663656518878613,
+            "drop": 0.9663656518878613,
+            "target_present": true,
+            "reason": "other_contribution_exits"
+          },
+          {
+            "from": 5,
+            "to": 4,
+            "delta": 0.5620766303599145,
+            "drop": 0.0,
+            "target_present": true,
+            "reason": "response_increase"
+          },
+          {
+            "from": 5,
+            "to": 7,
+            "delta": -0.10586877989714749,
+            "drop": 0.10586877989714749,
+            "target_present": false,
+            "reason": "drop_equals_current_layer"
+          },
+          {
+            "from": 7,
+            "to": 1,
+            "delta": -0.8604968719907138,
+            "drop": 0.8604968719907138,
+            "target_present": true,
+            "reason": "other_contribution_exits"
+          },
+          {
+            "from": 7,
+            "to": 5,
+            "delta": 0.10586877989714749,
+            "drop": 0.0,
+            "target_present": true,
+            "reason": "response_increase"
+          },
+          {
+            "from": 7,
+            "to": 6,
+            "delta": -0.9663656518878613,
+            "drop": 0.9663656518878613,
+            "target_present": false,
+            "reason": "destination_below_current_layer"
+          }
+        ],
+        "state_overflow": false
+      },
+      "minimum_residual_after": 0.0,
+      "maximum_residual_after": 1.528442282247776
+    },
+    {
+      "layer": 2,
+      "strength": 0.2258950299522985,
+      "seed_region": 0,
+      "mask_free_area_fraction": 0.36077880859375,
+      "trace": {
+        "strength": 0.2258950299522985,
+        "seed": 0,
+        "positive": [
+          0
+        ],
+        "negative": [
+          1
+        ],
+        "unknown": [
+          2,
+          3,
+          4
+        ],
+        "conflict": [],
+        "present_reached": [
+          0
+        ],
+        "exit_reached": [
+          1
+        ],
+        "transitions": [
+          {
+            "from": 0,
+            "to": 1,
+            "delta": -0.2258950299522985,
+            "drop": 0.2258950299522985,
+            "target_present": false,
+            "reason": "drop_equals_current_layer"
+          }
+        ],
+        "state_overflow": false
+      },
+      "minimum_residual_after": 0.0,
+      "maximum_residual_after": 1.528442282247776
+    },
+    {
+      "layer": 3,
+      "strength": 0.5620766303599145,
+      "seed_region": 1,
+      "mask_free_area_fraction": 0.09161376953125,
+      "trace": {
+        "strength": 0.5620766303599145,
+        "seed": 1,
+        "positive": [
+          1,
+          2
+        ],
+        "negative": [
+          0,
+          3
+        ],
+        "unknown": [],
+        "conflict": [],
+        "present_reached": [
+          1,
+          2
+        ],
+        "exit_reached": [
+          0,
+          3
+        ],
+        "transitions": [
+          {
+            "from": 1,
+            "to": 0,
+            "delta": -0.5620766303599145,
+            "drop": 0.5620766303599145,
+            "target_present": false,
+            "reason": "drop_equals_current_layer"
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "delta": 0.9663656518878614,
+            "drop": 0.0,
+            "target_present": true,
+            "reason": "response_increase"
+          },
+          {
+            "from": 2,
+            "to": 0,
+            "delta": -1.528442282247776,
+            "drop": 1.528442282247776,
+            "target_present": false,
+            "reason": "destination_below_current_layer"
+          },
+          {
+            "from": 2,
+            "to": 1,
+            "delta": -0.9663656518878614,
+            "drop": 0.9663656518878614,
+            "target_present": true,
+            "reason": "other_contribution_exits"
+          },
+          {
+            "from": 2,
+            "to": 3,
+            "delta": -0.5620766303599146,
+            "drop": 0.5620766303599146,
+            "target_present": false,
+            "reason": "drop_equals_current_layer"
+          }
+        ],
+        "state_overflow": false
+      },
+      "minimum_residual_after": 0.0,
+      "maximum_residual_after": 0.9663656518878614
+    },
+    {
+      "layer": 4,
+      "strength": 0.9663656518878613,
+      "seed_region": 1,
+      "mask_free_area_fraction": 0.107421875,
+      "trace": {
+        "strength": 0.9663656518878613,
+        "seed": 1,
+        "positive": [
+          1
+        ],
+        "negative": [
+          0
+        ],
+        "unknown": [],
+        "conflict": [],
+        "present_reached": [
+          1
+        ],
+        "exit_reached": [
+          0
+        ],
+        "transitions": [
+          {
+            "from": 1,
+            "to": 0,
+            "delta": -0.9663656518878613,
+            "drop": 0.9663656518878613,
+            "target_present": false,
+            "reason": "drop_equals_current_layer"
+          }
+        ],
+        "state_overflow": false
+      },
+      "minimum_residual_after": 0.0,
+      "maximum_residual_after": 0.0
+    }
+  ],
+  "exact_true_source_witnesses_evaluation_only": [
+    [
+      2
+    ],
+    [
+      1
+    ],
+    [
+      3
+    ],
+    [
+      0
+    ]
+  ],
+  "candidate_renders": 0,
+  "inference_uses_true_sources": false,
+  "response_color_scale": [
+    0.0,
+    1.6343110621449233
+  ],
+  "response_colormap": "magma",
+  "binary_mask": "black0/white1; blue-gray invalid obstacle",
+  "orientation": "array[y,x], x right, y down; no smoothing",
+  "selection": "Illustrative outcome-inspected example: among installed first10k frozen validation K4/R4,size128 windows, prefer nontrivial mask areas and low pairwise mask IoU. Not representative performance evidence.",
+  "code_sha256": {
+    "Phase2_Multi_Source/research/implicit_slots/mask_only_data.py": "db0b520575e6069923cd2663996cef44b0753c59169e8ecf736571c6cdb3f4a6",
+    "Phase2_Multi_Source/research/layered_residual/layered_residual.py": "c93e89aaaa584c9c3081d567d1d476a91ea823d7c847603f546cdd1f38e2957e",
+    "Phase2_Multi_Source/src/rind_phase2/regions.py": "6fc5e43725ae368202455306bb870b4646467f290a8dec6546423c11477cd6a3"
+  }
+}

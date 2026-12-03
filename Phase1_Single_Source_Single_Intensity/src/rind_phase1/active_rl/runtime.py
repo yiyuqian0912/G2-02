@@ -5,6 +5,7 @@ import os
 import socket
 from pathlib import Path
 import torch.distributed as dist
+from .distributed_control import broadcast_metadata
 
 
 class RunLock:
@@ -37,14 +38,14 @@ class RunLock:
         self.release()
 
 
-def rank_zero_action(action,rank,world):
+def rank_zero_action(action,rank,world,phase='rank-zero-action'):
     """Every rank observes a rank-zero startup/output failure before proceeding."""
     status=[None];caught=None
     if rank==0:
         try:action()
         except Exception as error:
             caught=error;status[0]=f'{type(error).__name__}: {error}'
-    if world>1:dist.broadcast_object_list(status,src=0)
+    if world>1:status[0]=broadcast_metadata(status[0],rank,world,phase)
     if status[0] is not None:
         raise RuntimeError('rank-zero action failed: '+status[0]) from caught
 

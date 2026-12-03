@@ -1,0 +1,34 @@
+{
+  "student_decomposition": {
+    "status": "unavailable",
+    "reason": "Actual current Phase2 sequential student checkpoint is not installed locally; archived metrics do not contain masks."
+  },
+  "student_localization": {
+    "status": "unavailable",
+    "reason": "Latest Phase1 100k localization checkpoint is not installed locally; historical weights are not silently substituted."
+  },
+  "unavailable_outputs": [
+    {
+      "panels": [
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "reason": "Actual current Phase2 sequential student checkpoint is not installed locally; archived metrics do not contain masks."
+    }
+  ],
+  "archived_evaluation_only": {
+    "scene_id": 3017,
+    "view_id": 12,
+    "size": 128,
+    "layer_count": 3,
+    "predicted_count": 3,
+    "count_correct": true,
+    "shape_correct": 3,
+    "layers": 3,
+    "constraint_accepted": true,
+    "max_abs_conservation_error": 1.637773960894151e-08,
+    "roundoff_tolerance": 9.85437850431481e-07,
+    "executed_layers": 3
+  }
+}

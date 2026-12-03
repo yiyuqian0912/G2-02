@@ -29,9 +29,9 @@ def summarize_confusion(confusion):
 def selection_key(metrics, options=None):
     if not options:
         return (-float(metrics['loss']),)
-    if set(options) - {'metric','max_single_layer_drop','max_overall_drop','quality_max_drop'} or not {'metric','max_single_layer_drop','max_overall_drop'} <= set(options):
+    if set(options) - {'metric','max_single_layer_drop','max_overall_drop','quality_max_drop','group_max_drop','shape_group_max_drop'} or not {'metric','max_single_layer_drop','max_overall_drop'} <= set(options):
         raise ValueError('model_selection requires metric/max_single_layer_drop/max_overall_drop')
-    if options['metric'] not in ('count_accuracy', 'count_group_macro', 'count_shape_equal'):
+    if options['metric'] not in ('count_accuracy', 'count_group_macro', 'count_shape_equal', 'r4_count_shape_equal'):
         raise ValueError('model_selection.metric must be count_accuracy or count_group_macro')
     if any(not isinstance(options[k], (int, float)) or not math.isfinite(options[k])
            or not 0 <= options[k] <= 1 for k in ('max_single_layer_drop', 'max_overall_drop')):
@@ -40,6 +40,18 @@ def selection_key(metrics, options=None):
     if (not isinstance(guards,dict) or set(guards)-{'mask_dice','strength_within_10pct','strict_decomposition_success','layer_accuracy'}
             or any(not isinstance(v,(int,float)) or not math.isfinite(v) or not 0<=v<=1 for v in guards.values())):
         raise ValueError('invalid quality_max_drop guards')
+    for name in ('group_max_drop','shape_group_max_drop'):
+        values=options.get(name,{})
+        if (not isinstance(values,dict) or set(values)-set(GROUPS) or
+                any(not isinstance(v,(int,float)) or not math.isfinite(v) or not 0<=v<=1 for v in values.values())):
+            raise ValueError('invalid per-group guard: '+name)
+    if options['metric']=='r4_count_shape_equal':
+        group=metrics['primary_by_group']['R4']
+        if not group['windows']:raise ValueError('R4 model selection requires development R4 windows')
+        key=(.5*(float(group['count_accuracy'])+float(group['layer_accuracy'])),
+             .5*(float(metrics['count_accuracy'])+float(metrics['layer_accuracy'])),-float(metrics['loss']))
+        if not all(math.isfinite(v) for v in key):raise ValueError('nonfinite R4 selection key')
+        return key
     if options['metric']=='count_shape_equal':
         key=(.5*(float(metrics['count_group_macro'])+float(metrics['shape_group_macro'])),
              .5*(float(metrics['count_accuracy'])+float(metrics['layer_accuracy'])),-float(metrics['loss']))
@@ -57,6 +69,11 @@ def eligible(metrics, baseline, options=None):
         return True
     for key,drop in options.get('quality_max_drop',{}).items():
         if metrics[key] < baseline[key]-drop-1e-12:return False
+    for setting,field,column in (('group_max_drop','count_by_group','accuracy'),
+                                  ('shape_group_max_drop','primary_by_group','layer_accuracy')):
+        for group,drop in options.get(setting,{}).items():
+            old=baseline[field][group][column];current=metrics[field][group][column]
+            if old is not None and (current is None or current<old-drop-1e-12):return False
     if metrics['count_accuracy'] < baseline['count_accuracy'] - options['max_overall_drop'] - 1e-12:
         return False
     old = baseline['count_by_group']['R1']['accuracy']

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<g id="acquired-coverage" fill="none" stroke="#00B9CC" stroke-width="2">
+<path d="M960,880h16 M960,880v16 M976,880v16 M960,912h16 M960,896v16 M976,896v16"/></g>
+<rect id="actual-next-observation" x="944" y="880" width="16" height="16" fill="none" stroke="#D64F87" stroke-width="2"/>
+</svg>

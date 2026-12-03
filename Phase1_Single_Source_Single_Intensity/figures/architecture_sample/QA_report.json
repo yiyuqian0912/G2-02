@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "teacher_reconstruction_max_abs_error": 0.0,
+  "teacher_gibbs_checks": [
+    {
+      "layer": 1,
+      "sum": 0.9999999999999999,
+      "gibbs_max_abs_error": 8.673617379884035e-19
+    },
+    {
+      "layer": 2,
+      "sum": 1.0,
+      "gibbs_max_abs_error": 4.336808689942018e-19
+    },
+    {
+      "layer": 3,
+      "sum": 1.0,
+      "gibbs_max_abs_error": 4.336808689942018e-19
+    }
+  ],
+  "student_input_png_identical": true,
+  "binary_masks_obstacle_excluded": true,
+  "full_world_grid_zero_fill_checked": true,
+  "scientific_pngs_at_least_1200px_square": 26,
+  "missing_student_panels_not_fabricated": false,
+  "rl_raw_minimum_reproduction_max_abs_error": null
+}

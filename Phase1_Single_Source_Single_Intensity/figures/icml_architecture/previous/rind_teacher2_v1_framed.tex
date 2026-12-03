@@ -1,0 +1,57 @@
+% Figure -- Teacher II (training only): physics-based inversion with the full-scene geometry G.
+% Coarse-to-fine sampling of the candidate space; produces the distillation target P*(s)
+% for the shared locator. Labels only, explanation in the caption.
+% Build: pdflatex rind_teacher2.tex   (panels: python3 render_panels.py)
+\documentclass[10pt,border=2pt]{standalone}
+\input{rind_style.tex}
+\begin{document}
+\begin{tikzpicture}[font=\scriptsize]
+\def\ty{0}
+
+% inputs: unit mask M and full-scene geometry G
+\node[img] (tunit) at (0.95,0.48) {\includegraphics[width=0.72cm]{panels/teacher_unit_mask.png}};
+\node[lab, anchor=east] at (tunit.west) {$M$};
+\node[img] (geo) at (0.95,-0.5) {\includegraphics[width=0.72cm]{panels/scene_geometry.png}};
+\node[lab, anchor=east] at (geo.west) {$G$};
+
+% candidate space partitioned into cells (octree)
+\def\ox{2.35}\def\oa{0.62}
+\begin{scope}[shift={(\ox,\ty)}]
+  \pgfmathsetmacro{\h}{\oa/2}\pgfmathsetmacro{\dx}{0.36*\oa}\pgfmathsetmacro{\dy}{0.28*\oa}
+  \filldraw[fill=black!6, draw=black!70, line width=0.35pt] (-\h,\h) -- ++(\dx,\dy) -- ++(\oa,0) -- (\h,\h) -- cycle;
+  \filldraw[fill=black!16, draw=black!70, line width=0.35pt] (\h,-\h) -- ++(\dx,\dy) -- ++(0,\oa) -- (\h,\h) -- cycle;
+  \filldraw[fill=black!2, draw=black!70, line width=0.35pt] (-\h,-\h) rectangle (\h,\h);
+  \draw[black!70, line width=0.3pt] (0,-\h) -- (0,\h) (-\h,0) -- (\h,0);
+  \draw[black!70, line width=0.25pt] ({\h/2},0) -- ({\h/2},\h) (0,{\h/2}) -- (\h,{\h/2});
+  \foreach \px/\py in {-0.28/-0.27,0.12/-0.3,-0.3/0.12,0.09/0.09,0.3/0.3,0.3/0.09}
+    {\fill[ink] ({\px*\oa},{\py*\oa}) circle (0.022);}
+  \node[inner sep=0, minimum width=0.85cm, minimum height=0.8cm] (oct) at ({\dx/2},{\dy/2}) {};
+\end{scope}
+\node[lab, anchor=north] at ({\ox+0.11},{\ty-0.42}) {cells $c$};
+
+% probe, render, accept or split
+\node[block, minimum width=1.65cm, minimum height=0.66cm] (probe) at (4.1,\ty) {Probe, render\\$C(s)$};
+\node[block, minimum width=1.3cm, minimum height=0.66cm] (dec2) at (5.95,\ty) {$\Delta_c\le\varepsilon_C$?};
+
+% output field
+\def\qx{7.45}\def\qa{0.6}
+\begin{scope}[shift={(\qx,\ty)}]
+  \pgfmathsetmacro{\h}{\qa/2}\pgfmathsetmacro{\dx}{0.36*\qa}\pgfmathsetmacro{\dy}{0.28*\qa}
+  \filldraw[fill=frame!25, draw=black!70, line width=0.35pt] (-\h,\h) -- ++(\dx,\dy) -- ++(\qa,0) -- (\h,\h) -- cycle;
+  \filldraw[fill=frame!45, draw=black!70, line width=0.35pt] (\h,-\h) -- ++(\dx,\dy) -- ++(0,\qa) -- (\h,\h) -- cycle;
+  \foreach \i/\j/\c in {0/0/20,1/0/30,2/0/25,3/0/15,0/1/30,1/1/60,2/1/45,3/1/20,0/2/25,1/2/85,2/2/55,3/2/25,0/3/15,1/3/35,2/3/30,3/3/15}
+    {\fill[black!\c!white] ({-\h+\i*\qa/4},{-\h+\j*\qa/4}) rectangle ++({\qa/4},{\qa/4});}
+  \draw[black!70, line width=0.35pt] (-\h,-\h) rectangle (\h,\h);
+  \node[inner sep=0, minimum width=0.8cm, minimum height=0.8cm] (tq) at ({\dx/2},{\dy/2}) {};
+\end{scope}
+\node[lab, anchor=north] at ({\qx+0.1},{\ty-0.42}) {$P^\star(s)$};
+
+\draw[arr] (geo.east) -- ($(oct.west)+(0,-0.12)$);
+\draw[arr] (tunit.east) -- ($(oct.west)+(0,0.12)$);
+\draw[arr] (oct) -- (probe);
+\draw[arr] (probe) -- (dec2);
+\draw[arr] (dec2) -- node[dim, above] {yes} (tq);
+\draw[arr] (dec2.north) -- ++(0,0.32) -| node[dim, above, pos=0.25] {no: split cell} (oct.north);
+
+\end{tikzpicture}
+\end{document}

@@ -18,7 +18,11 @@ class UnknownFieldAgent:
         self.policy=make_policy(c).to(self.locator.device).eval()
         self.policy.load_state_dict(saved['policy'])
         self.env=make_env(c,self.locator.world,Window(*initial_window),budget)
-        self.context=SimpleNamespace(env=self.env,belief=Belief(self.locator,c['fusion_discount'],c.get('fusion_method','product')))
+        if getattr(self.env,'mode',None)=='connected_view':
+            from .connected_view import RetainedBelief
+            belief=RetainedBelief(self.locator,budget)
+        else:belief=Belief(self.locator,c['fusion_discount'],c.get('fusion_method','product'),c.get('consistency_threshold'))
+        self.context=SimpleNamespace(env=self.env,belief=belief)
         self.pending=('initial',None,self.env.initial_tiles,self.env.window)
 
     def request(self):
@@ -28,8 +32,9 @@ class UnknownFieldAgent:
             with torch.no_grad():d,_=self.policy(*policy_inputs([self.context],self.locator));action=int(d.logits.argmax(1))
             if action==0:self.env.step(0);return None
             window=self.env.proposals()[action]
-            tiles=[i for i in self.env.tiles(window) if not self.env.coverage.flat[i]]
-            name=self.env.action_name(action) if getattr(self.env,'mode',None)=='frontier' else ACTIONS[action]
+            removing=getattr(self.env,'mode',None)=='connected_view' and self.env.action_kind(action)=='remove'
+            tiles=[] if removing else [i for i in self.env.tiles(window) if not self.env.coverage.flat[i]]
+            name=self.env.action_name(action) if getattr(self.env,'mode',None) in ('frontier','connected_view') else ACTIONS[action]
             self.pending=(name,action,tiles,window)
         name,action,tiles,w=self.pending;n=self.locator.world//self.locator.tile;t=self.locator.tile
         return dict(action=name,window=[w.x,w.y,w.size],new_pixels=len(tiles)*t*t,
@@ -54,7 +59,10 @@ class UnknownFieldAgent:
         if action is not None:
             actual=self.env.step(action)
             if actual!=tiles:raise RuntimeError('acquisition bookkeeping changed')
-        self.context.belief.update(0,tiles,answers,finite_model_fields=True);self.pending=None
+        self.context.belief.update(0,tiles,answers,finite_model_fields=True)
+        if getattr(self.env,'mode',None)=='connected_view':
+            self.context.belief.sync_retained(self.env.retained_ids,finite_model_fields=True)
+        self.pending=None
         return self.context.belief.probability.detach().clone()
 
     @property

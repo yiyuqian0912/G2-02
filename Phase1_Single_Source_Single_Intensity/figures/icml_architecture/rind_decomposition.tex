@@ -1,0 +1,109 @@
+% Figure -- student decomposition network (simplified, one continuous flow).
+% Build: pdflatex rind_decomposition.tex   (panels: python3 render_panels.py)
+\documentclass[10pt,border=2pt]{standalone}
+\input{rind_style.tex}
+\begin{document}
+\begin{tikzpicture}[font=\scriptsize]
+% =====================================================================
+% (a) DECOMPOSITION NETWORK -- one continuous flow:
+% input -> encoder -> shared context -> layer count -> unrolled extraction -> check -> output
+% =====================================================================
+\def\yII{-3.65}
+
+% input
+\node[img] (yin) at (0.85,-1.35) {\includegraphics[width=1.1cm]{panels/student_input.png}};
+\node[lab, below=2pt of yin] (yinl) {Input $y_W$};
+
+% CNN encoder: response path and Sobel edge path
+\node[lab, anchor=south] at (2.75,-0.5) {CNN encoder};
+\coordinate (fk) at (1.62,-1.35);
+\draw[wire] (yin.east) -- (fk);
+\cuboid{a1}{2.3}{-0.95}{0.08}{0.5}{cR}{}
+\cuboid{a2}{2.85}{-0.95}{0.12}{0.38}{cR}{}
+\cuboid{a3}{3.35}{-0.95}{0.16}{0.27}{cR}{}
+\node[block, minimum width=0.55cm, minimum height=0.32cm, inner sep=1pt] (sob) at (2.12,-1.75) {Sobel};
+\cuboid{c1}{2.85}{-1.75}{0.06}{0.42}{cB}{}
+\cuboid{c2}{3.35}{-1.75}{0.10}{0.3}{cB}{}
+\draw[arr] (fk) |- (a1-l);
+\draw[arr] (fk) |- (sob.west);
+\draw[arr] (a1-r) -- (a2-l);\draw[arr] (a2-r) -- (a3-l);
+\draw[arr] (sob.east) -- (c1-l);\draw[arr] (c1-r) -- (c2-l);
+
+% shared context (computed once)
+\coordinate (cbx) at (3.95,0);
+\draw[wire] (a3-r) -- (cbx |- a3-r);
+\draw[wire] (c2-r) -- (cbx |- c2-r);
+\draw[wire] (cbx |- a3-r) -- (cbx |- c2-r);
+\tokens{mem}{4.7}{-0.95}{0.4}{6}{cR}{}
+\cuboid{P}{4.65}{-1.75}{0.06}{0.4}{cR}{}
+\draw[arr] (cbx |- 0,-0.95) -- (mem.west);
+\draw[arr] (cbx |- 0,-1.75) -- (P-l);
+\node[lab, anchor=west] at (5.0,-0.95) {Memory tokens $\mathcal T$};
+\node[lab, anchor=west] at (5.0,-1.75) {Pixel embedding $\mathbf Z$};
+\begin{scope}[on background layer]
+  \node[group, fit={(4.4,-0.62) (7.05,-2.05)}, inner sep=0pt] (ctx) {};
+\end{scope}
+\node[lab, anchor=south, text=muted] at (5.72,-0.6) {Shared context};
+
+% layer count
+\slotbank{slots}{7.85}{-1.55}
+\node[dim, anchor=north] at ($(slots.south)+(0,-0.01)$) {slot queries $+\,W$};
+\stack{dA}{9.95}{-1.25}{2.4}{0.6}{cQ}{Transformer decoder}
+\draw[arr] (ctx.east |- 0,-1.1) -- ($(dA.west)+(0,0.15)$);
+\draw[arr] (slots.east) -- ++(0.08,0) |- ($(dA.west)+(0,-0.15)$);
+\draw[arr] ($(dA.north east)+(-0.3,0.12)$) -- ++(0,0.22) -| ($(dA.north west)+(0.3,0.12)$);
+\node[dim, anchor=south] at ($(dA.north)+(0.06,0.34)$) {refine};
+\node[block, minimum width=1.25cm, minimum height=0.55cm] (cnt) at (12.35,-1.25) {Count head};
+\draw[arr] ($(dA.east)+(0.12,0)$) -- (cnt.west);
+\node[lab] (Rh) at (13.5,-1.25) {$\hat R$};
+\draw[arr] (cnt.east) -- (Rh.west);
+
+% unrolled layer extraction t = 1 ... R_hat
+\foreach \t/\kx/\rx/\tl in {1/2.75/4.75/1, 2/6.45/8.45/2, 3/10.15/12.4/\hat R}{
+  \node[block, minimum width=1.3cm, minimum height=0.28cm, inner sep=1pt] (kq\t) at (\kx,{\yII+0.42}) {Query $q_{\tl}$};
+  \node[block, minimum width=1.3cm, minimum height=0.28cm, inner sep=1pt] (kd\t) at (\kx,\yII) {Decoder};
+  \node[block, minimum width=1.3cm, minimum height=0.28cm, inner sep=1pt] (km\t) at (\kx,{\yII-0.42}) {Mask head};
+  \draw[->, draw=flow, line width=0.45pt] (kq\t) -- (kd\t);
+  \draw[->, draw=flow, line width=0.45pt] (kd\t) -- (km\t);
+  \begin{scope}[on background layer]
+    \node[draw=black!40, fill=none, rounded corners=2pt, line width=0.45pt,
+          fit=(kq\t)(km\t), inner xsep=3pt, inner ysep=3pt] (k\t) {};
+  \end{scope}
+  \node[img] (r\t) at (\rx,\yII) {\includegraphics[width=0.82cm]{panels/stu_residual_\t.png}};
+  \node[idx] at (r\t.north west) {$r_{\tl}$};
+  \draw[arr] (k\t.east) -- (r\t.west);
+  \node[img, line width=0.5pt, anchor=south] (m\t)
+        at ($(k\t.east)!0.5!(r\t.west)+(0,0.07)$) {\includegraphics[width=0.46cm]{panels/student_mask_\t.png}};
+  \node[dim, anchor=north] at ($(k\t.east)!0.5!(r\t.west)+(0,-0.05)$) {$-\hat a_{\tl}M_{\tl}$};}
+\draw[arr] (yinl.south) |- node[dim, above, pos=0.75] {$r_0=y_W$} (k1.west);
+\draw[arr] (r1.east) -- (k2.west);
+\draw[arr] (r2.east) -- (k3.west);
+% shared context into every step
+\draw[wire] (6.0,-2.05) -- (6.0,-2.72);
+\draw[wire] (2.75,-2.72) -- (10.15,-2.72);
+\foreach \t in {1,2,3}{\draw[arr] (k\t.north |- 0,-2.72) -- (k\t.north);}
+\node[dim, anchor=south west] at (6.05,-2.72) {$\mathcal T,\,\mathbf Z$};
+% recurrent state
+\draw[arr] (k1.south) -- ++(0,-0.28) -| node[dim, below, pos=0.25] {state $h_1$} (k2.south);
+\draw[arr] (k2.south) -- ++(0,-0.28) -| node[dim, below, pos=0.25] {state $h_2$} (k3.south);
+% repetition and peeling rule
+\draw[decorate, decoration={brace, mirror, amplitude=4pt}, draw=muted, line width=0.5pt]
+     (1.95,-4.82) -- (12.85,-4.82)
+     node[midway, below=5pt, lab] {$j=1,\dots,\hat R$};
+
+% conservation check and output
+\node[block, minimum width=1.35cm, minimum height=0.72cm] (chk) at (14.3,\yII) {Conservation\\check};
+\draw[arr] (r3.east) -- node[dim, above] {$r_{\hat R}=0$} (chk.west);
+\coordinate (of) at (15.2,\yII);
+\draw[wire] (chk.east) -- (of);
+\foreach \i/\y in {1/-3.15,2/-3.65,3/-4.15}{
+  \node[img] (o\i) at (15.65,\y) {\includegraphics[width=0.44cm]{panels/student_mask_\i.png}};
+  \draw[arr] (of) |- (o\i.west);}
+\node[lab, anchor=west] at (15.93,\yII) {Output\\$\{M_j,\hat a_j\}$};
+
+\begin{scope}[on background layer]
+  % (outer frame removed)
+\end{scope}
+
+\end{tikzpicture}
+\end{document}

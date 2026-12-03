@@ -174,6 +174,7 @@ def make_model(config, world_size, device, initialize):
         model_class = SequentialCountShapeField
         extra['roundoff_ulps'] = model_config.get('roundoff_ulps',8)
         extra['residual_gradient'] = model_config.get('residual_gradient','none')
+        extra['strength_refit'] = model_config.get('strength_refit','scaled_least_squares')
         extra['adaptive_checkpoint_min_layers'] = training.get('adaptive_checkpoint_min_layers',0)
     model = model_class(
         max_slots=model_config["max_slots"], backbone_config=backbone,
@@ -686,7 +687,10 @@ def main():
         raise ValueError('inventory-only configuration cannot train; finish the inventory and choose a size first')
     if args.command in ("index", "all"):
         if masks_only:
-            if config.get('training_expansion'):
+            if config.get('r4_focus'):
+                from r4_focus import prepare
+                index = prepare(config)
+            elif config.get('training_expansion'):
                 if not inventory_only:
                     checkpoint = resolve(config['training']['initial_decomposition_checkpoint'])
                     if not checkpoint.is_file():

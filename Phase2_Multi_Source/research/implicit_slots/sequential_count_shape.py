@@ -11,6 +11,7 @@ from torch.nn import functional as F
 from torch.utils.checkpoint import checkpoint
 from boundary_refined_model import edge_channels, pooled_tokens, _ConvBlock
 from disentangled_model import DisentangledDecompositionField
+from constrained_refit import constrained_strengths
 
 
 def error_tokens(feature,sides):
@@ -110,8 +111,11 @@ class SequentialCountShapeField(DisentangledDecompositionField):
     The old intensity head is frozen and used only in the warm-started count
     encoder's internal refinement. Final strengths satisfy the known-response feasibility check.
     """
-    def __init__(self, *, roundoff_ulps=8,residual_gradient='none',adaptive_checkpoint_min_layers=0, **kwargs):
+    def __init__(self, *, roundoff_ulps=8,residual_gradient='none',adaptive_checkpoint_min_layers=0,
+                 strength_refit='scaled_least_squares', **kwargs):
         super().__init__(**kwargs)
+        if strength_refit not in ('scaled_least_squares','constrained'):raise ValueError('unknown strength refit')
+        self.strength_refit=strength_refit
         if not isinstance(roundoff_ulps,int) or not 0<=roundoff_ulps<=64:
             raise ValueError('roundoff_ulps must be an integer in [0,64]')
         if type(adaptive_checkpoint_min_layers) is not int or adaptive_checkpoint_min_layers<0:
@@ -254,7 +258,8 @@ class SequentialCountShapeField(DisentangledDecompositionField):
         a=pack(strengths,(),torch.float64)
         active=torch.arange(self.max_slots,device=response.device)[None]<predicted_count[:,None]
         if verify_constraints:
-            fit,fit_residual,accepted=conserved_strengths(hard,active,response,tolerance,a)
+            refit=constrained_strengths if self.strength_refit=='constrained' else conserved_strengths
+            fit,fit_residual,accepted=refit(hard,active,response,tolerance,a)
             final_a=torch.where(accepted[:,None],fit,a)
             final_residual=torch.where(accepted[:,None,None],fit_residual,residual)
         else:

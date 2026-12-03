@@ -26,10 +26,6 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT / "src") not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT / "src"))
 
-from rind_phase1.data import Phase1Dataset
-from rind_phase1.teacher import load_teacher_record
-
-
 DEFAULT_OUTPUT = Path("outputs/experiments/phase1_100k_multiscale_h20_memmap")
 TINY = np.finfo(np.float64).tiny
 CORE_MASSES = (0.5, 0.75, 0.9, 0.95)
@@ -422,6 +418,9 @@ def evaluate(
     max_observations: int | None,
     compatibility_threshold: float | None,
 ) -> dict[str, Any]:
+    from rind_phase1.data import Phase1Dataset
+    from rind_phase1.teacher import load_teacher_record
+
     root = output_root.expanduser().resolve()
     protocol = _read_json(root / "protocol.json")
     config = protocol["config"]

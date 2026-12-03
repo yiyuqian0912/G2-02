@@ -68,7 +68,7 @@ worker() {
   shift 2
   local log="$run_dir/training.log"
   export PYTHONFAULTHANDLER=1
-  export TORCH_SHOW_CPP_STACKTRACES=1
+  export TORCH_SHOW_CPP_STACKTRACES="${RIND_TMUX_CPP_STACKTRACES:-1}"
   set +e
   (
     echo "[$(date '+%Y-%m-%d %H:%M:%S')] tmux worker started | session=$session | pid=$$"
@@ -135,7 +135,7 @@ case "$action" in
     printf '%s\n' "$run_dir" > "$LATEST_POINTER"
     printf '%s\n' "$OUTPUT_ROOT" > "$run_dir/results_path.txt"
     worker_environment=(env "RIND_TMUX_OUTPUT_ROOT=$OUTPUT_ROOT" "RIND_TMUX_RUNNER=$RUNNER" "RIND_TMUX_TASK=$TASK")
-    for variable in RIND_TMUX_JOB_LABEL RIND_PYTHON RIND_MASKS_CONFIG RIND_DECOMPOSITION_CONFIG RIND_SEARCH_CONFIG NUMBA_CACHE_DIR; do
+    for variable in CUDA_VISIBLE_DEVICES RIND_TMUX_JOB_LABEL RIND_PYTHON RIND_MASKS_CONFIG RIND_DECOMPOSITION_CONFIG RIND_SEARCH_CONFIG NUMBA_CACHE_DIR RIND_TMUX_CPP_STACKTRACES TORCH_DISABLE_ADDR2LINE RIND_RL_CONTROL_TIMEOUT_MINUTES NCCL_DEBUG TORCH_DISTRIBUTED_DEBUG; do
       if [[ -n "${!variable:-}" ]]; then
         worker_environment+=("$variable=${!variable}")
       fi
