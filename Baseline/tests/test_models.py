@@ -89,6 +89,25 @@ def test_nearly_uniform_native_probability_is_stable():
     assert p.double().sum() == pytest.approx(1, abs=2e-6)
 
 
+def test_tfno_formal_voxel_input_preserves_subcell_placement_before_projection():
+    pytest.importorskip("neuralop")
+    source = config(HERE/"TFNO"/"config.json", "TFNO")["model"]
+    raw = config(HERE/"TFNO"/"voxel-input.json", "TFNO")["model"]
+    assert raw == dict(source, bin_side=1)
+    stripes = np.broadcast_to(np.arange(8, dtype=np.uint8) % 2, (8, 8, 8))
+    readings = [Reading((0, 0, 0), np.array(x), np.array([0., 1.]))
+                for x in (stripes, stripes.transpose(0, 2, 1))]
+    p, q = (patch_grid(r, 8, 2, DEVICE) for r in readings)
+    assert torch.equal(p.channels, q.channels)
+    # Select voxel (x=1,y=0,z=0) of the raw scalar channel with the actual TFNO projector.
+    model = model_from("TFNO", raw, DEVICE).eval()
+    with torch.no_grad():
+        model.measure.weight.zero_()
+        model.measure.weight[0, 0, 1, 0, 0] = 1
+        x, y = (model.encode_window(patch_grid(r, 8, 1, DEVICE))[1] for r in readings)
+    assert x[2, 0] == 0.25 and y[2, 0] == 0
+
+
 @pytest.mark.parametrize("architecture", ["PerceiverIO", "TFNO"])
 def test_trainable_full_history_and_exact_checkpoint(architecture, tmp_path):
     if architecture == "TFNO":

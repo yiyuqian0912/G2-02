@@ -12,11 +12,11 @@
 
 三项均在全部 2,097,152 个格子上计算训练损失。建议正式对照优先训练 `voxel-input.json`，用相同快照、种子、样本数和评估路径比较另外两种配置。这样可以检验细小界面的位置和逐格查询分别带来多少收益。每种配置使用独立输出目录，归档、多窗和 PPO 接续使用同一配置及其定位器权重。配置间的质量差异仍需训练和验证。
 
-在 G2-02 根目录运行。先按共有说明设置 `DATA`、`RUN` 并准备快照。下列命令演示原分块配置。运行逐体素输入对照时，将 `CFG` 设为 `Baseline/PerceiverIO/voxel-input.json`、`DIR` 设为 `"$RUN/PerceiverIO-voxel-input"`，在共有拓展命令组装 `COMMON` 之前也设置这两个值。
+在 G2-02 根目录运行。先按共有说明设置 `DATA`、`RUN` 并准备快照。以下使用正式推荐的逐体素输入。运行另外两种配置时，在独立的 `RUN` 目录中保存对应配置的归档、多窗和 PPO 权重。
 
 ~~~bash
 DIR="$RUN/PerceiverIO"
-CFG=Baseline/PerceiverIO/config.json
+CFG=Baseline/PerceiverIO/voxel-input.json
 COMMON=(--root "$DATA" --snapshot "$RUN/teacher_snapshot.npz" --device cuda)
 python -m Baseline.PerceiverIO.train archive "${COMMON[@]}" --config "$CFG" --output "$DIR/archive"
 python -m Baseline.PerceiverIO.infer "${COMMON[@]}" --checkpoint "$DIR/archive/best.pt" \
@@ -35,4 +35,4 @@ python -m Baseline.PerceiverIO.training_probe --config "$CFG" \
 
 使用已有测量时，给 `infer` 重复传入 `--window FILE.npz`。文件字段为 `origin_xyz`（长度 3 的整数数组）、`response_zyx`（实测标量立方体）、`solid_zyx`（同形布尔立方体）。原点可为任意合法整数，当前拓展协议要求窗口无重叠。多个文件依序输出 `prefix-0001.npz` 等累计概率场。Python 接口为 `ObservationMemory.add(Reading)` 和 `log_probability()`，正式拓展环境传入 `zone=704`。
 
-已通过真实样本的 CPU 训练与恢复、双进程 Gloo、独立 PPO 更新、同路径回放、认证 CUDA 拓展和一条正式 128³ 的 CUDA 前向与反向。高性能 GPU 环境还需验证完整预算的长历史吞吐、多卡 NCCL 和训练收敛。
+真实样本已通过训练与恢复、独立 PPO 更新、认证 CUDA 拓展和同路径回放。正式容量模型在三条实际 5%/10%/15% 历史上完成 128³ 终点推理；多卡 NCCL、正式长历史反向训练和多场景精度仍需在训练集群测量。[三档预算验收](../VALIDATION.md#三档实际预算)

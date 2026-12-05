@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 import torch
 
-from Baseline.acquisition import episode, protocol_for, random_path
+from Baseline.acquisition import Histories, episode, protocol_for, random_path
 from Baseline.data import Reading
 from Baseline.policy_train import ppo_update, returns
 from Baseline.runtime import Runtime, config, model_from
@@ -17,6 +17,9 @@ HERE = Path(__file__).resolve().parents[1]
 class Sensor:
     # Represent the scene only in the teacher / evaluation side of the boundary.
     xyz = np.array([[816.0, 512.0, 770.0], [625.0, 750., 475.]])
+
+    def load(self, row):
+        pass
 
     def measurement(self, origin, side):
         x = np.arange(side)[None, None, :]
@@ -33,6 +36,27 @@ def test_registered_budgets_remain_reference_budgets():
         path = random_path(29, protocol, p)
         assert path[-1]["used"] == voxel_budget(p)
         assert sum(w["side"]**3 for w in path) == voxel_budget(p)
+
+
+def test_history_balances_training_cycles_and_validates_every_scene_at_every_budget():
+    protocol = protocol_for(config(HERE/"PerceiverIO"/"smoke.json", "PerceiverIO"))
+    rows = [{"slot": 738}, {"slot": 29}]
+    train = Histories(rows, protocol, Sensor(), train=True)
+    val = Histories(rows, protocol, Sensor(), train=False)
+    assert len(train) == 2 and len(val) == 6
+    for cycle in (0, 1):
+        draws = {row["slot"]: [] for row in rows}
+        for epoch in range(cycle*3+1, cycle*3+4):
+            train.epoch = epoch
+            for i in range(len(train)):
+                slot, budget, _ = train[i].key
+                draws[slot].append(budget)
+        assert all(sorted(x) == [5, 10, 15] for x in draws.values())
+    keys = [val[i].key for i in range(len(val))]
+    assert [k[:2] for k in keys] == [(r["slot"], b) for r in rows for b in (5, 10, 15)]
+    val.epoch = 99
+    assert [val[i].key for i in range(len(val))] == keys
+    assert not train[-1].valid and not val[-1].valid
 
 
 def test_common_paths_active_update_and_invalid_replay():

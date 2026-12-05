@@ -19,6 +19,8 @@ def frozen_snapshot(path):
     data = Path(path).read_bytes()
     with np.load(io.BytesIO(data), allow_pickle=False) as store:
         table = store["scenes"]
+        if "report" not in store or json.loads(str(store["report"])).get("complete_windows_only") is not True:
+            raise ValueError("the direct mixed-response baseline requires a complete-window Teacher snapshot")
     if (table.dtype != SCENE or table.ndim != 1 or len(np.unique(table["slot"])) != len(table)
             or len(np.unique(table["id"])) != len(table) or np.any(table["split"] >= len(SPLITS))):
         raise ValueError("invalid frozen locator snapshot")
@@ -116,12 +118,20 @@ def cohorts(root, table, *, seed, limit=0):
     return folds
 
 
-def read_cohorts(path, table, protocol):
+def read_cohorts(path, table, protocol, signature):
     """Accept both the shared Baseline output and the main model's scenes.json."""
     saved = json.loads(Path(path).read_text())
+    if saved.get("snapshot_sha256", signature) != signature:
+        raise ValueError("cohort and Teacher snapshot differ")
+    # Main hashes the SCENE table; Baseline additionally pins the complete NPZ bytes.
+    if "snapshot" in saved["protocol"] and saved["protocol"]["snapshot"] != hashlib.sha256(table.tobytes()).hexdigest():
+        raise ValueError("cohort and Teacher snapshot table differ")
     for name in ("side", "initial", "max_tile", "seed", "zone"):
         if saved["protocol"].get(name) != protocol[name]:
             raise ValueError(f"cohort acquisition parameter differs: {name}")
+    for name in ("budget_percents", "budget_voxels"):
+        if name in saved["protocol"] and saved["protocol"][name] != protocol[name]:
+            raise ValueError(f"cohort budget differs: {name}")
     folds = saved["folds"]
     if set(folds) != set(SPLITS):
         raise ValueError("unexpected acquisition splits")

@@ -48,7 +48,8 @@ def batch_losses(wrapped, model, rows, ctx, *, amp, zone):
 def pass_epoch(model, wrapped, loader, ctx, *, amp, zone, accum, optimizer=None):
     training = optimizer is not None
     model.train(training)
-    total = torch.zeros(2, device=ctx.device, dtype=torch.float64)
+    budgets = getattr(loader.dataset, "budgets", ())
+    total = torch.zeros((len(budgets) or 1, 2), device=ctx.device, dtype=torch.float64)
     real = len(loader.dataset)
     global_batch = loader.batch_sampler.batch * ctx.world
     for i, rows in enumerate(loader):
@@ -64,15 +65,24 @@ def pass_epoch(model, wrapped, loader, ctx, *, amp, zone, accum, optimizer=None)
             if training:
                 n = min(real - start * global_batch, accum * global_batch)
                 (subtotal * ctx.world / n).backward()
-        total += torch.stack((subtotal.detach(), valid.sum())).double()
+        if budgets:
+            groups = torch.tensor([budgets.index(r.key[1]) for r in rows], device=ctx.device)
+            total.index_add_(0, groups, torch.stack((loss.detach() * valid, valid), dim=1).double())
+        else:
+            total[0] += torch.stack((subtotal.detach(), valid.sum())).double()
         if training and end:
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1., error_if_nonfinite=True)
             optimizer.step()
             optimizer.zero_grad(set_to_none=True)
     total = ctx.sum(total)
-    if int(total[1]) != real or not real:
+    sums, counts = total.T
+    if int(counts.sum()) != real or not real:
         raise ValueError("invalid distributed epoch coverage")
-    return float(total[0] / total[1])
+    if budgets and not training and (counts != len(loader.dataset.rows)).any():
+        raise ValueError("incomplete per-budget history validation")
+    by_budget = {str(b): {"examples": int(n), "ce": float(s/n) if n else None}
+                 for b, (s, n) in zip(budgets, total.tolist())}
+    return float(sums.sum() / counts.sum()), by_budget
 
 
 def add_devices(parser):
@@ -136,11 +146,11 @@ def train(architecture):
                 if args.renderer == "rows" and cfg["profile"] != "smoke":
                     raise ValueError("the non-certified CPU renderer is for smoke tests only")
                 protocol = protocol_for(cfg)
-                folds = read_cohorts(args.scenes, table, protocol)
+                folds = read_cohorts(args.scenes, table, protocol, signature)
                 initial = args.initialize.read_bytes()
                 recipe.update(scenes=hashlib.sha256(args.scenes.read_bytes()).hexdigest(),
                               initialization=hashlib.sha256(initial).hexdigest(), protocol=protocol,
-                              renderer=args.renderer)
+                              renderer=args.renderer, history_sampling="scene_budget_cycle_v2")
                 zone = protocol["zone"]
                 renderer = Renderer(args.root, args.renderer, ctx.device, args.renderer_python, args.renderer_env)
                 tr = Histories(folds["train"], protocol, renderer, train=True)
@@ -191,9 +201,9 @@ def fit(args, cfg, recipe, settings, ctx, tr, va, epochs, zone, initial):
         train_batches.batch_sampler.epoch = epoch
         if zone is not None:
             tr.epoch = epoch
-        train_ce = pass_epoch(model, wrapped, train_batches, ctx, amp=cfg["amp"], zone=zone,
-                              accum=settings["accumulate"], optimizer=optimizer)
-        val_ce = pass_epoch(model, model, val_batches, ctx, amp=cfg["amp"], zone=zone, accum=1)
+        train_ce, train_budgets = pass_epoch(model, wrapped, train_batches, ctx, amp=cfg["amp"], zone=zone,
+                                             accum=settings["accumulate"], optimizer=optimizer)
+        val_ce, val_budgets = pass_epoch(model, model, val_batches, ctx, amp=cfg["amp"], zone=zone, accum=1)
         if ctx.rank == 0:
             state = dict(recipe=recipe, model=model.state_dict(), optimizer=optimizer.state_dict(),
                          epoch=epoch, best_val_ce=min(best, val_ce))
@@ -203,6 +213,8 @@ def fit(args, cfg, recipe, settings, ctx, tr, va, epochs, zone, initial):
             checkpoint(last, state)
             row = dict(epoch=epoch, train_ce=train_ce, val_ce=val_ce, train_examples=len(tr), val_examples=len(va),
                        parameters=sum(p.numel() for p in model.parameters()), **performance(t0, ctx.device))
+            if val_budgets:
+                row.update(train_by_budget=train_budgets, val_by_budget=val_budgets)
             save_json(args.output / "epochs" / f"{epoch:04d}.json", row)
             print(json.dumps(row), flush=True)
         ctx.barrier()

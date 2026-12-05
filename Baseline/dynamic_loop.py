@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from Baseline.acquisition import Renderer, episode, protocol_for
+from Baseline.acquisition import Renderer, episode, protocol_for, record_directory
 from Baseline.data import frozen_snapshot, read_cohorts
 from Baseline.policy_train import train_policy
 from Baseline.runtime import config, load_predictor, runtime
@@ -61,7 +61,7 @@ def dynamic(architecture):
     protocol = protocol_for(cfg)
     budgets = check_args(args, cfg, protocol)
     table, signature = frozen_snapshot(args.snapshot)
-    folds = read_cohorts(args.scenes, table, protocol)
+    folds = read_cohorts(args.scenes, table, protocol, signature)
     with runtime(args) as ctx, exclusive(args.output, ctx.rank):
         model, saved, locator_hash = load_predictor(args.checkpoint, architecture, ctx.device)
         if saved["snapshot"] != signature or saved["model"] != cfg["model"] or saved["profile"] != cfg["profile"]:
@@ -83,6 +83,8 @@ def dynamic(architecture):
                 train_policy(model, renderer, folds, dict(**recipe, optimization=settings, world=ctx.world),
                              args, ctx)
             else:
+                recipe.update(model_profile=saved["profile"], prediction_grid=model.grid, locator_stage=saved["stage"],
+                              snapshot_table_sha256=hashlib.sha256(table.tobytes()).hexdigest())
                 evaluate(model, renderer, folds["test"], recipe, args, ctx)
         finally:
             renderer.close()
@@ -90,7 +92,7 @@ def dynamic(architecture):
 
 def replay_actions(path, pct, row, key, budget):
     folder = path / f"budget_{pct:02d}"
-    file = (folder if folder.is_dir() else path) / f"{row['slot']:06d}.json"
+    file = record_directory(folder if folder.is_dir() else path) / f"{row['slot']:06d}.json"
     record = json.loads(file.read_text())
     if (record["slot"] != row["slot"] or record["id"] != row["id"] or record["voxels_per_arm"] != budget
             or record.get("budget_percent", pct) != pct or record.get("scene_sha", row["sha"]) != row["sha"]):

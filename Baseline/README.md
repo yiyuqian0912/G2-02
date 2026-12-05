@@ -37,10 +37,10 @@ python -m Baseline.prepare --root "$DATA" --snapshot "$RUN/teacher_snapshot.npz"
 
 ### 拓展训练与比较
 
-先从各模型 README 的命令完成归档预训练，然后设置 `ARCH` 为 `PerceiverIO` 或 `TFNO`。
+先从各模型 README 的命令完成归档预训练，然后分别设置 `ARCH=PerceiverIO` 和 `ARCH=TFNO` 运行下面的命令组。两个正式首选配置都把观测保留到单体素再做可学习的块投影。归档接收 L64/L128/L256；拓展从 L64 起步，环境在面相邻的合法位置中按剩余预算依次尝试 L256/L128/L64/L32。每次决策所用边长由环境确定，两种策略都从该边长的合法位置中选取下一窗。
 
 ~~~bash
-CFG="Baseline/$ARCH/config.json"
+CFG="Baseline/$ARCH/voxel-input.json"
 DIR="$RUN/$ARCH"
 SNAP="$RUN/teacher_snapshot.npz"
 SCENES="$RUN/scenes.json"
@@ -49,33 +49,42 @@ COMMON=(--root "$DATA" --snapshot "$SNAP" --scenes "$SCENES" --config "$CFG" --d
 python -m "Baseline.$ARCH.train" history "${COMMON[@]}" \
   --initialize "$DIR/archive/best.pt" --output "$DIR/history"
 python -m "Baseline.$ARCH.dynamic" train-ppo "${COMMON[@]}" \
-  --checkpoint "$DIR/history/best.pt" --output "$DIR/ppo"
+  --checkpoint "$DIR/history/best.pt" --output "$DIR/ppo" --budgets 5 10 15
 python -m "Baseline.$ARCH.dynamic" evaluate "${COMMON[@]}" \
   --checkpoint "$DIR/history/best.pt" --output "$DIR/active" \
-  --mode active --policy "$DIR/ppo/best.pt" --random-control
+  --mode active --policy "$DIR/ppo/best.pt" --random-control --budgets 5 10 15
 ~~~
 
 `--resume` 从上次原子保存的 epoch 或 PPO update 继续，可提高同一配方的 `--epochs` 或 `--updates`。多卡将训练命令中的 `python -m` 换成 `torchrun --standalone --nproc_per_node=4 -m`，续训时使用同样的卡数。CUDA 渲染由每张卡自己的子进程负责，history 阶段的 DataLoader workers 为 0。
 
-比较推理能力时，先用 `--mode random` 生成公共路径，或使用主实验的测试记录。另一模型以 `--mode shared --replay "$PATH_DIR"` 回放。多预算路径根目录包含 `budget_05`、`budget_10`、`budget_15`，也可用 `--budgets 5` 指定一档并直接传入该档的逐场景目录。默认读取 `path`，跟随随机对照时指定 `--path-key random_path`。回放检查场景、起点、动作合法性、顺序及累计预算。基线路径记录还带每窗观测哈希。已有主实验记录按同一场景和渲染协议重建测量。
+多窗微调每个训练场景每轮取一个随机路径前缀，训练每三轮为一组，组内每档各一次。每轮验证为每个场景、每个预算取固定前缀，记录样本数和 CE。同一架构使用一套预算条件化 PPO，每次更新对三个预算等权，最佳策略按验证集三档终点平均 Mass@128 选择。最终测试分别报告三档完整路径的终点。
 
-~~~bash
-python -m "Baseline.$ARCH.dynamic" evaluate "${COMMON[@]}" \
-  --checkpoint "$DIR/history/best.pt" --mode random --output "$DIR/shared-control"
-~~~
-
-当公共路径由 Perceiver IO 生成，切换 `ARCH` 为 `TFNO` 并按上文重新设置 `CFG`、`DIR` 与 `COMMON`，运行回放及配对比较。
+上面的 `--random-control` 已经保存两条路径及各自的终点指标。比较推理能力时，TFNO 回放 Perceiver IO 保存的公共随机路径。此时 `COMMON` 使用 TFNO 的配置。比较独立主动系统时，两边使用各自 PPO 选择的路径。以下命令逐档核对场景、起点、合法动作与完整预算，生成两个三档报告。
 
 ~~~bash
 python -m Baseline.TFNO.dynamic evaluate "${COMMON[@]}" \
-  --checkpoint "$DIR/history/best.pt" --mode shared --replay "$RUN/PerceiverIO/shared-control" \
-  --output "$DIR/shared-control"
-python -m Baseline.compare_paths "$RUN/PerceiverIO/shared-control/budget_05" \
-  "$RUN/TFNO/shared-control/budget_05" --output "$RUN/paired-budget05.json"
+  --checkpoint "$RUN/TFNO/history/best.pt" --mode shared --replay "$RUN/PerceiverIO/active" \
+  --path-key random_path --budgets 5 10 15 --output "$RUN/TFNO/shared"
+python -m Baseline.compare_paths "$RUN/PerceiverIO/active" "$RUN/TFNO/shared" \
+  --left-path random_path --left-arm random --all-budgets --output "$RUN/paired-shared.json"
+python -m Baseline.compare_paths "$RUN/PerceiverIO/active" "$RUN/TFNO/active" \
+  --independent-policies --all-budgets --output "$RUN/paired-active.json"
 ~~~
+
+主模型的多预算 `evaluation/` 目录也可充当 `--replay` 或配对输入。工具能定位 `budget_XX/summary.json` 指向的哈希子目录。两份基线记录的共同观测逐步核对 SHA256；旧主模型记录没有测量哈希时，配对报告记录实际核对数量。独立策略只要求起始测量相同。报告中 A 为命令左侧，B 为右侧。
 
 归档包含交叉熵、相对均匀场的信息增益、KL、90% HDR Dice、近源概率质量和场景宏平均。动态每步记录所有真实源的平均和最弱源 Mass@32/64/128。动态 `summary.json` 沿用现行报告的 `C`、`initial`、`uniform` 和可选 `random` 字段，`C` 对应当前基线指定拓展模式的终点。用 `--save-fields` 保存指定数量的终点场。
 
+### 参数与公平比较
+
+首轮保留每卡等效 batch 8 的归档训练、等效 batch 4 的多窗训练、AdamW 学习率 3e−4 / 1e−4，以及相同的 PPO 设置。正式训练前先锁定分割、配置、种子、两边相同的样本数与调参次数。在验证集比较归档学习率 1e−4 与 3e−4；记录归档 CE、固定公共路径三档 Mass@128 和最弱源 Mass@32/64/128。训练曲线和验证误差显示容量可能受限时，再单独比较 Perceiver 的 256/512 个 latent 或 TFNO 的 16/24 个谱模式。TFNO 的 `config.json` 可隔离 2³ 固定聚合带来的影响。模型参数数目与显存实测用于描述容量和资源，训练精度需要用冻结协议的多场景结果判断。
+
 ### 有限资源的验证
 
-`smoke.json` 使用紧凑架构、较小预测网格和较短拓展路径，允许 `--renderer rows` 作诊断。运行 `python -m pytest -q Baseline/tests` 复核模型和拓展接口。执行 `bash Baseline/smoke.sh "$DATA" "$RUN/smoke"` 跑小样本端到端验收，输出目录须是新目录。可用 `python -m Baseline.probe` 对一条真实验证窗测输出、梯度和显存，参数见各模型 README。正式实验使用保持 128³ 输出的 `config.json`。
+`smoke.json` 使用紧凑架构、较小预测网格和缩短的三档路径，允许 `--renderer rows` 作诊断。运行 `python -m pytest -q Baseline/tests` 复核模型和拓展接口。执行 `bash Baseline/smoke.sh "$DATA" "$RUN/smoke"` 跑 CPU 短路径验收。使用下面的命令对同样的紧凑模型实际花完三个世界体积预算，包括两个独立 PPO、恢复与同路径回放。每次选择新的输出目录。
+
+~~~bash
+bash Baseline/smoke.sh "$DATA" "$RUN/three-budgets" --physical-budgets
+~~~
+
+若认证渲染环境位于其他目录，可用 `R3D_RENDER_PYTHON` 和 `R3D_RENDER_ENV` 指定 Phase4 的 Python 与 `r3d_env.sh`，用 `PYTHON` 指定训练环境。正式模型的两种输入配置均维持 128³ 输出。[真实三档预算记录](VALIDATION.md#三档实际预算)

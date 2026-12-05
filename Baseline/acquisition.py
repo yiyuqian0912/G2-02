@@ -1,8 +1,10 @@
 """Model-independent acquisition using the 3D reference simulator and frontier."""
 from contextlib import suppress
 from hashlib import sha256
+import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 
@@ -111,23 +113,48 @@ def measurement_sha(reading):
     return digest.hexdigest()
 
 
+def record_directory(folder):
+    """Resolve the reference locator's hashed run directory even after moving an experiment."""
+    summary = folder / "summary.json"
+    if summary.is_file():
+        stored = json.loads(summary.read_text()).get("records")
+        if stored is not None:
+            tag = Path(stored).name
+            if not re.fullmatch(r"[0-9a-f]{16}", tag) or not (folder / tag).is_dir():
+                raise ValueError(f"invalid or missing reference record directory in {summary}")
+            return folder / tag
+    return folder
+
+
 class Histories(Dataset):
     """Sample prefixes from legal random paths. Only a prefix is rendered per sample."""
     def __init__(self, rows, protocol, renderer, *, train):
         self.rows, self.protocol, self.renderer, self.train = rows, protocol, renderer, train
+        self.budgets = tuple(protocol["budget_percents"])
         self.epoch = 0
-        self.keys = np.arange(len(rows))[:, None]
+        self.keys = np.arange(len(self))[:, None]
 
     def __len__(self):
-        return len(self.rows)
+        return len(self.rows) if self.train else len(self.rows) * len(self.budgets)
 
     def __getitem__(self, index):
-        row = self.rows[max(index, 0)]
+        i = max(index, 0)
+        j = i
+        if not self.train:
+            j, group = divmod(i, len(self.budgets))
+        row = self.rows[j]
         self.renderer.load(row)
         slot = row["slot"]
-        epoch = self.epoch if self.train else 0
-        rng = np.random.default_rng([self.protocol["seed"], slot, epoch, 231 if self.train else 177])
-        budget = int(rng.choice(self.protocol["budget_percents"]))
+        epoch = max(self.epoch, 1) if self.train else 0
+        seed = self.protocol["seed"]
+        if self.train:
+            # Keep one prefix per scene/epoch. Each complete cycle visits every budget.
+            cycle, position = divmod(epoch - 1, len(self.budgets))
+            order = np.random.default_rng([seed, slot, cycle, 231]).permutation(self.budgets)
+            budget = int(order[position])
+        else:
+            budget = self.budgets[group]
+        rng = np.random.default_rng([seed, slot, epoch, budget, 177])
         path = random_path(slot, self.protocol, budget, seed_offset=1021 + epoch)
         # Draw early and late prefixes without making any claim about a joint Teacher label.
         n = int(rng.integers(1, len(path) + 1))

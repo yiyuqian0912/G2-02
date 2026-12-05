@@ -37,7 +37,8 @@
   "active": {
     "budgets": [
       5,
-      10
+      10,
+      15
     ],
     "smoke_extra_tiles": 2
   },
