@@ -1,0 +1,50 @@
+{
+  "architecture": "PerceiverIO",
+  "profile": "formal",
+  "seed": 17,
+  "amp": true,
+  "model": {
+    "grid": 128,
+    "bin_side": 1,
+    "patch_side": 8,
+    "width": 256,
+    "latent_count": 256,
+    "depth": 8,
+    "heads": 8,
+    "bands": 8,
+    "query_grid": 128,
+    "query_chunk": 4096,
+    "checkpoint_decoder": true
+  },
+  "archive": {
+    "epochs": 20,
+    "batch_size": 2,
+    "accumulate": 4,
+    "workers": 2,
+    "lr": 0.0003,
+    "weight_decay": 0.01
+  },
+  "history": {
+    "epochs": 8,
+    "batch_size": 1,
+    "accumulate": 4,
+    "workers": 0,
+    "lr": 0.0001,
+    "weight_decay": 0.01
+  },
+  "active": {
+    "budgets": [
+      5,
+      10,
+      15
+    ]
+  },
+  "ppo": {
+    "updates": 64,
+    "episodes_per_rank": 2,
+    "epochs": 4,
+    "lr": 0.0003,
+    "validate_every": 8,
+    "validation_scenes": 24
+  }
+}
