@@ -49,6 +49,7 @@ See the [v6 guide](Phase2_Multi_Source/docs/SEQUENTIAL_COUNT_SHAPE.zh-CN.md), [P
 * The pipeline includes certified physical rendering, efficient probabilistic labelling with FastLabel, and Student training.
 * See [`Phase4_Multi_Source_3D/README.md`](Phase4_Multi_Source_3D/README.md). Handoff: [`HANDOFF.md`](Phase4_Multi_Source_3D/HANDOFF.md); operator commands: [`PRODUCTION_RUNBOOK.md`](Phase4_Multi_Source_3D/PRODUCTION_RUNBOOK.md); contract: [`RIND3D_100K_V3_CONTRACT.md`](Phase4_Multi_Source_3D/RIND3D_100K_V3_CONTRACT.md).
 * Status: the v3 production pipeline (FastLabel v3.4 statistical labels) is validated on a laptop; the 100K dataset has not been generated yet.
+* [External 3D baselines](Baseline/README.md) provide Perceiver IO and TFNO for the current mixed-response localization and active acquisition experiments.
 
 ## Repository
 

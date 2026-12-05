@@ -1,0 +1,52 @@
+{
+  "architecture": "TFNO",
+  "profile": "smoke",
+  "seed": 17,
+  "amp": false,
+  "model": {
+    "grid": 16,
+    "bin_side": 16,
+    "hidden_channels": 8,
+    "memory_channels": 4,
+    "n_modes": [
+      6,
+      6,
+      6
+    ],
+    "n_layers": 2,
+    "rank": 0.25,
+    "domain_padding": 0.0625,
+    "checkpoint_blocks": true
+  },
+  "archive": {
+    "epochs": 1,
+    "batch_size": 1,
+    "accumulate": 2,
+    "workers": 0,
+    "lr": 0.0003,
+    "weight_decay": 0.01
+  },
+  "history": {
+    "epochs": 1,
+    "batch_size": 1,
+    "accumulate": 1,
+    "workers": 0,
+    "lr": 0.0001,
+    "weight_decay": 0.01
+  },
+  "active": {
+    "budgets": [
+      5,
+      10
+    ],
+    "smoke_extra_tiles": 2
+  },
+  "ppo": {
+    "updates": 1,
+    "episodes_per_rank": 1,
+    "epochs": 2,
+    "lr": 0.0003,
+    "validate_every": 1,
+    "validation_scenes": 1
+  }
+}

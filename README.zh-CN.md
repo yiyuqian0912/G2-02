@@ -23,6 +23,7 @@
 **Phase4：RIND3D-100K 三维多源。** 研究在三维多源世界中如何仅凭有限的局部观测推断源的全局位置。
 * 流水线包括认证的物理渲染、FastLabel 高效概率标注和 Student 训练。
 * 详见 [`Phase4_Multi_Source_3D/README.md`](Phase4_Multi_Source_3D/README.md)。
+* [外部三维基线](Baseline/README.md) 提供 Perceiver IO 和 TFNO 的归档训练、多窗推理与动态拓展对照。
 
 ## 目录职责
 
